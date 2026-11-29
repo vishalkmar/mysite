@@ -1,21 +1,15 @@
-
 import Header from "../../header"
 import Footer from "../../footer"
-import SocialFAQ from "./socialfaqs"
-import SocialMediaMarketingExpertise from "./socialmediamarketingexperties"
 import HeroSocialMediaBanner from "./socialmediamarketingbanner"
-import SMMShowcase from "./socialmediashowcase"
-import SocialMediaMarketingInfoSection from "./socialmediainfo"
+import SocialExperience from "./SocialExperience"
+
 export default function SocialMediaMarketing(){
-      return(
+     return(
         <>
         <Header/>
         <HeroSocialMediaBanner/>
-        <SocialMediaMarketingExpertise/>
-        <SocialMediaMarketingInfoSection/>
-        <SMMShowcase/>
-         <SocialFAQ/>
+        <SocialExperience/>
         <Footer/>
         </>
-      )
+     )
 }

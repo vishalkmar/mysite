@@ -120,7 +120,7 @@ const portfolio = {
   '/softwaredevelopment': ['cyphermind', 'seychelles', 'xclusiveoman', 'mcti', 'reconnct'],
   '/webdesign': ['shriyamuna', 'cyphermind', 'devshay', 'seychelles', 'mcti', 'callingkaro', 'talklink', 'xclusiveoman'],
   '/appdevelopment': ['callingkaro', 'talklink', 'reconnct', 'seychelles', 'cyphermind', 'mcti'],
-  '/uiuxdesign': ['callingkaro', 'talklink', 'reconnct', 'seychelles', 'cyphermind', 'mcti'],
+  '/uiuxdesign': ['cyphermind', 'seychelles', 'shriyamuna', 'devshay', 'mcti'],
 };
 for (const r of routes) r.portfolio = portfolio[r.path] || [];
 
