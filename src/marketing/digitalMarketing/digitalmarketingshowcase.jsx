@@ -1,6 +1,6 @@
 /* Restyled with the shared service kit (src/serviceKit). Content unchanged. */
 import { FaBullseye, FaGlobe, FaEnvelopeOpenText, FaPoll } from 'react-icons/fa';
-import showcase from '../../serviceImages/software/digitalmarketingtwo.jpg';
+import showcase from '../../serviceImages/software/digital-marketing-showcase.webp';
 import { SkShowcase } from "../../serviceKit/ServiceKit";
 
 const features = [

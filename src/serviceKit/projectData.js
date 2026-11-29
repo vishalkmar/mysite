@@ -11,4 +11,7 @@ export const webProjects = [
   { id: "talklink", name: "TalkLink", category: "Product site · Calling & chat app", image: "/projects/talklink.webp", tags: ["Illustrated UI", "Storytelling", "APK"], accent: "#1f8a8a" },
 ];
 
+/* Responsive sources: a 720px copy (…-720.webp) for cards and phones, the full screenshot for wide screens. */
+export const projectSrcSet = (p) => `${p.image.replace(/\.webp$/, "-720.webp")} 720w, ${p.image} 1890w`;
+
 export const byIds = (ids) => ids.map((id) => webProjects.find((p) => p.id === id)).filter(Boolean);

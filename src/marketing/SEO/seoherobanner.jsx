@@ -1,4 +1,4 @@
-import seobanner from "../../serviceImages/software/seo.jpg";
+import seobanner from "../../serviceImages/software/seo-services-hero.webp";
 import ServiceHero from "../../Ui/ServiceHero";
 
 export default function HeroSEOBanner() {

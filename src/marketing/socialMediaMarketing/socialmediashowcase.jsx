@@ -1,6 +1,6 @@
 /* Restyled with the shared service kit (src/serviceKit). Content unchanged. */
 import { FaFacebookF, FaInstagram, FaTwitter, FaBullhorn } from 'react-icons/fa';
-import showcase from '../../serviceImages/software/socialmediatwo.jpg';
+import showcase from '../../serviceImages/software/social-media-marketing-showcase.webp';
 import { SkShowcase } from "../../serviceKit/ServiceKit";
 
 const features = [

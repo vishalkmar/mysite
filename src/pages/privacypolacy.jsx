@@ -20,7 +20,7 @@ const PrivacyPolicy = () => {
       icon: <FiUser style={{ color: '#4facfe', fontSize: '1.2rem' }} />,
       content: (
         <div>
-          <p>At Software Solution, we are committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website.</p>
+          <p>At NexaTech Innovation, we are committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website.</p>
           <p>By using our services, you agree to the collection and use of information in accordance with this policy.</p>
         </div>
       )
@@ -164,7 +164,7 @@ const PrivacyPolicy = () => {
         <div>
           <p>We may update our Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page.</p>
           <p>You are advised to review this Privacy Policy periodically for any changes. Changes are effective when posted.</p>
-          <p><strong>Last updated:</strong> January 2023</p>
+          <p><strong>Last updated:</strong> November 2026</p>
         </div>
       )
     },
@@ -176,9 +176,9 @@ const PrivacyPolicy = () => {
         <div>
           <p>If you have any questions about this Privacy Policy, please contact us:</p>
           <ul>
-            <li>By email: privacy@softwaresolution.com</li>
-            <li>By phone: +91 9876543210</li>
-            <li>By mail: 123 Tech Park, Bangalore, India - 560001</li>
+            <li>By email: info@nexatechinnovation.in</li>
+            <li>By phone: +91 95407 92427</li>
+            <li>By mail: R-11 Welcome, Shahdara, North East Delhi - 110053, India</li>
           </ul>
         </div>
       )
@@ -215,7 +215,7 @@ const PrivacyPolicy = () => {
           maxWidth: '800px',
           margin: '0 auto'
         }}>
-          This Privacy Policy describes how Software Solution collects, uses, and discloses your information when you use our services.
+          This Privacy Policy describes how NexaTech Innovation collects, uses, and discloses your information when you use our services.
         </p>
       </div>
 
@@ -239,7 +239,7 @@ const PrivacyPolicy = () => {
               >
                 <div className="d-flex align-items-center">
                   {section.icon}
-                  <h3 className="mb-0 ms-3" style={{ 
+                  <h2 className="mb-0 ms-3" style={{ 
                     fontSize: '1.25rem',
                     fontWeight: '600',
                     color: 'white',
@@ -247,7 +247,7 @@ const PrivacyPolicy = () => {
                    
                   }}>
                     {section.title}
-                  </h3>
+                  </h2>
                 </div>
                 <motion.div
                   animate={{ rotate: activeSection === section.id ? 180 : 0 }}

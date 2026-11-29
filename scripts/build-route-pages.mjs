@@ -4,6 +4,7 @@ import path from 'node:path';
 import { routes, notFoundRoute, legacyRedirects } from '../src/seo/routes.js';
 import { renderHead } from '../src/seo/head.js';
 import { site } from '../src/seo/site.js';
+import { byIds } from '../src/serviceKit/projectData.js';
 
 /*
  * Post-build step (runs after `vite build`):
@@ -84,13 +85,16 @@ function lastModified(source) {
     return out || buildDate;
   } catch { return buildDate; }
 }
+// Image sitemap entries: the page's share card plus the portfolio screenshots it shows.
+const imagesFor = (r) => [r.image.path, ...byIds(r.portfolio).map((p) => p.image)]
+  .map((src) => `\n    <image:image><image:loc>${site.url}${src}</image:loc></image:image>`).join('');
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${routes.filter((r) => !r.noindex).map((r) => `  <url>
     <loc>${site.url}${r.path === '/' ? '/' : r.path}</loc>
     <lastmod>${lastModified(r.source)}</lastmod>
     <changefreq>${r.changefreq}</changefreq>
-    <priority>${r.priority.toFixed(1)}</priority>
+    <priority>${r.priority.toFixed(1)}</priority>${imagesFor(r)}
   </url>`).join('\n')}
 </urlset>
 `;
@@ -114,6 +118,16 @@ const lines = [
   '/*  /404.html  404',
 ];
 await writeFile(path.join(dist, '_redirects'), lines.join('\n') + '\n');
-await rm(path.join(dist, '.vite'), { recursive: true, force: true }); // build manifest is not public
+// Netlify deploy previews and branch deploys must never be indexed (only CONTEXT=production is).
+const context = process.env.CONTEXT;
+if (context && context !== 'production') {
+  await writeFile(path.join(dist, '_headers'), '/*\n  X-Robots-Tag: noindex, nofollow\n');
+  console.log(`SEO: ${context} build — every response is sent with X-Robots-Tag: noindex.`);
+}
+
+// The build manifest is not public: keep a private copy for scripts/seo-audit.mjs, then remove it.
+await mkdir(path.resolve('node_modules/.cache/nexa-seo'), { recursive: true });
+await writeFile(path.resolve('node_modules/.cache/nexa-seo/manifest.json'), JSON.stringify(manifest));
+await rm(path.join(dist, '.vite'), { recursive: true, force: true });
 
 console.log(`SEO: ${routes.length} route documents, 404.html, sitemap.xml (${routes.length} URLs), robots.txt, _redirects.`);

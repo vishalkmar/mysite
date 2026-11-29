@@ -2,10 +2,10 @@ import { useRef } from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight, Sparkles } from "lucide-react";
 
-import one from "../src/serviceImages/office/one.jpg";
-import two from "../src/serviceImages/office/two.jpg";
-import three from "../src/serviceImages/office/three.jpg";
-import four from "../src/serviceImages/office/four.jpg";
+import one from "./serviceImages/office/nexatech-open-studio.webp";
+import two from "./serviceImages/office/nexatech-build-floor.webp";
+import three from "./serviceImages/office/nexatech-strategy-room.webp";
+import four from "./serviceImages/office/nexatech-client-lounge.webp";
 
 import MaskView from "./ApexUI-Kit/MaskView/MaskView";
 import SectionHeading from "./Ui/SectionHeading";

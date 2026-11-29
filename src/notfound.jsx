@@ -1,5 +1,5 @@
 
-import notFoundImage from './serviceImages/office/notfound.jpg'; // apna image path sahi lagao
+import notFoundImage from './serviceImages/office/page-not-found.webp'; // apna image path sahi lagao
 
 const NotFound = () => {
   return (

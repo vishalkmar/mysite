@@ -22,7 +22,7 @@ const Footer = () => {
         <div className="row d-flex justify-content-center">
           {/* About Company */}
           <div className="col-12 col-md-6 col-lg-3 mb-4">
-            <h5 className="mb-4 d-flex align-items-center" style={{
+            <h2 className="h5 mb-4 d-flex align-items-center" style={{
               background: 'linear-gradient(90deg, #4facfe 0%, #00f2fe 100%)',
               WebkitBackgroundClip: 'text',
               WebkitTextFillColor: 'transparent',
@@ -30,7 +30,7 @@ const Footer = () => {
                     fontFamily:'orbitron'
             }}>
               <FiArrowRight className="me-2" /> About Us
-            </h5>
+            </h2>
             <p className="text-white">
              We are a growing software and digital solutions company, building thoughtful products and experiences since early 2025. Our compact team combines design, engineering and marketing expertise to help brands launch faster, operate smoother and scale confidently.
             </p>
@@ -56,7 +56,7 @@ const Footer = () => {
 
           {/* Quick Links */}
           <div className="col-6 col-md-3 col-lg-2 mb-4">
-            <h5 className="mb-4 d-flex align-items-center" style={{
+            <h2 className="h5 mb-4 d-flex align-items-center" style={{
               background: 'linear-gradient(90deg, #4facfe 0%, #00f2fe 100%)',
               WebkitBackgroundClip: 'text',
               WebkitTextFillColor: 'transparent',
@@ -64,7 +64,7 @@ const Footer = () => {
               fontFamily:'orbitron'
             }}>
               <FiArrowRight className="me-2" /> Quick Links
-            </h5>
+            </h2>
             <ul className="list-unstyled">
               <li className="mb-2"><Link to="/" className="text-white text-decoration-none">Home</Link></li>
               <li className="mb-2"><Link to="/about" className="text-white text-decoration-none">About</Link></li>
@@ -77,7 +77,7 @@ const Footer = () => {
 
           {/* Services */}
           <div className="col-6 col-md-3 col-lg-2 mb-4">
-            <h5 className="mb-4 d-flex align-items-center" style={{
+            <h2 className="h5 mb-4 d-flex align-items-center" style={{
               background: 'linear-gradient(90deg, #4facfe 0%, #00f2fe 100%)',
               WebkitBackgroundClip: 'text',
               WebkitTextFillColor: 'transparent',
@@ -85,7 +85,7 @@ const Footer = () => {
               fontFamily:'orbitron'
             }}>
               <FiArrowRight className="me-2" /> Services
-            </h5>
+            </h2>
             <ul className="list-unstyled">
               <li className="mb-2"><Link to="/webdevelopment" className="text-white text-decoration-none">Website Development</Link></li>
               <li className="mb-2"><Link to="/appdevelopment" className="text-white  text-decoration-none">Mobile App Development</Link></li>
@@ -98,7 +98,7 @@ const Footer = () => {
 
           {/* Get in Touch */}
           <div className="col-12 col-md-6 col-lg-4 mb-4">
-            <h5 className="mb-4 d-flex align-items-center" style={{
+            <h2 className="h5 mb-4 d-flex align-items-center" style={{
               background: 'linear-gradient(90deg, #4facfe 0%, #00f2fe 100%)',
               WebkitBackgroundClip: 'text',
               WebkitTextFillColor: 'transparent',
@@ -106,7 +106,7 @@ const Footer = () => {
               fontFamily:'orbitron'
             }}>
               <FiArrowRight className="me-2" /> Get in Touch
-            </h5>
+            </h2>
             <ul className="list-unstyled">
               <li className="mb-3 d-flex align-items-start">
                 <FaEnvelope className="me-3 mt-1" style={{ color: '#4facfe', minWidth: '20px' }} />

@@ -1,6 +1,6 @@
 /* Restyled with the shared service kit (src/serviceKit). Content unchanged. */
 import { FaPencilRuler, FaProjectDiagram, FaAccessibleIcon, FaLayerGroup } from 'react-icons/fa';
-import showcase from '../serviceImages/software/uiuxtwo.jpg';
+import showcase from '../serviceImages/software/ui-ux-design-showcase.webp';
 import { SkShowcase } from "../serviceKit/ServiceKit";
 
 const features = [

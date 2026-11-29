@@ -51,7 +51,7 @@ for (const r of routes) {
   if (blocks.length !== 1) errors.push(`${where}: expected one JSON-LD block, found ${blocks.length}`);
   for (const [, json] of blocks) {
     try {
-      const types = JSON.parse(json)['@graph'].map((n) => n['@type']);
+      const types = JSON.parse(json)['@graph'].flatMap((n) => [].concat(n['@type']));
       for (const t of ['Organization', 'WebSite', r.type || 'WebPage']) if (!types.includes(t)) errors.push(`${where}: JSON-LD missing ${t}`);
       if (r.path !== '/' && !types.includes('BreadcrumbList')) errors.push(`${where}: JSON-LD missing BreadcrumbList`);
       if (r.service && !types.includes('Service')) errors.push(`${where}: JSON-LD missing Service`);
@@ -74,6 +74,27 @@ if (!redirects.trimEnd().endsWith('/*  /404.html  404')) errors.push('_redirects
 const app = await readFile(path.resolve('src/App.jsx'), 'utf8');
 const known = new Set([...routes.map((r) => r.path), ...legacyRedirects.map(([from]) => from), '*']);
 for (const [, p] of app.matchAll(/<Route\s+path="([^"]+)"/g)) if (!known.has(p)) errors.push(`src/App.jsx: route ${p} has no entry in src/seo/routes.js`);
+
+// Broken internal links: every literal internal URL in the source must resolve to a page,
+// a legacy redirect, an in-page anchor or a file in public/ (only files the build imports count).
+const { execFileSync } = await import('node:child_process');
+const { existsSync } = await import('node:fs');
+const sources = execFileSync('git', ['ls-files', '-co', '--exclude-standard', 'src'], { encoding: 'utf8' }).trim().split('\n').filter((f) => /\.(jsx|js)$/.test(f));
+const pages = new Set(routes.map((r) => r.path));
+const redirectSources = new Set(legacyRedirects.map(([from]) => from));
+let checked = 0;
+for (const file of sources) {
+  // (all source files are checked: links in unused components would break as soon as they are used)
+  const code = await readFile(file, 'utf8');
+  for (const m of code.matchAll(/(?:\bto|\bhref|\bpath|\burl)\s*[=:]\s*\{?\s*["'`](\/[^"'`\s${}]*)["'`]/g)) {
+    const url = m[1].split(/[?#]/)[0].replace(/\/+$/, '') || '/';
+    if (/\.[a-z0-9]{2,5}$/i.test(url)) { if (!existsSync(path.resolve('public' + url))) errors.push(`${file}: links to missing file ${m[1]}`); checked++; continue; }
+    if (url.startsWith('/.netlify/')) continue;
+    if (!pages.has(url.toLowerCase()) && !redirectSources.has(url)) errors.push(`${file}: broken internal link ${m[1]}`);
+    checked++;
+  }
+}
+console.log(`Link check: ${checked} internal links verified.`);
 
 warnings.forEach((w) => console.warn(`SEO warning: ${w}`));
 if (errors.length) {

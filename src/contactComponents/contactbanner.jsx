@@ -1,5 +1,4 @@
 import React, { useEffect } from 'react';
-import { Link } from 'react-router-dom';
 import { useState } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -127,7 +126,7 @@ const ContactUsBanner = () => {
               </p>
               <div className="d-flex flex-column gap-4">
                 {/* Contact Item 1 */}
-                <Link
+                <a
                   href="mailto:info@nexatechinnovation.in"
                   className="contact-item d-flex align-items-center gap-3 p-4 rounded-3 text-decoration-none text-white"
                   style={{
@@ -159,11 +158,11 @@ const ContactUsBanner = () => {
                     </span>
                     <p className="m-0 opacity-90">info@nexatechinnovation.in</p>
                   </div>
-                </Link>
+                </a>
 
                 {/* Contact Item 2 */}
-                <Link
-                  to="tel:+919540792427"
+                <a
+                  href="tel:+919540792427"
                   className="contact-item d-flex align-items-center gap-3 p-4 rounded-3 text-decoration-none text-white"
                   style={{
                     background: 'rgba(255,255,255,0.1)',
@@ -194,7 +193,7 @@ const ContactUsBanner = () => {
                     </span>
                     <p className="m-0 opacity-90">+91 9540 792 427</p>
                   </div>
-                </Link>
+                </a>
 
                 
                 {/* Contact Item 3 */}
@@ -237,7 +236,7 @@ const ContactUsBanner = () => {
                 boxShadow: '0 30px 60px rgba(0,0,0,0.3)'
               }}
             >
-              <h3
+              <h2
                 className="fs-2 fw-bold mb-4 form-element"
                 style={{
                   fontFamily: 'Orbitron',
@@ -248,7 +247,7 @@ const ContactUsBanner = () => {
                 }}
               >
                 Send Us a Message
-              </h3>
+              </h2>
 
               <form className="d-flex flex-column gap-4" onSubmit={handleSubmit}>
                 {/* Name Input */}

@@ -20,7 +20,7 @@ const TermsAndConditions = () => {
       icon: <FiFileText style={{ color: '#4facfe', fontSize: '1.2rem' }} />,
       content: (
         <div>
-          <p>By accessing or using Software Solution's services, you agree to comply with and be bound by these Terms and Conditions. If you do not agree, please do not use our services.</p>
+          <p>By accessing or using NexaTech Innovation's services, you agree to comply with and be bound by these Terms and Conditions. If you do not agree, please do not use our services.</p>
           <p>We reserve the right to modify these terms at any time. Continued use after changes constitutes acceptance.</p>
         </div>
       )
@@ -31,7 +31,7 @@ const TermsAndConditions = () => {
       icon: <FiTerminal style={{ color: '#4facfe', fontSize: '1.2rem' }} />,
       content: (
         <div>
-          <p>Software Solution provides:</p>
+          <p>NexaTech Innovation provides:</p>
           <ul>
             <li>Custom software development</li>
             <li>Web and mobile application development</li>
@@ -105,7 +105,7 @@ const TermsAndConditions = () => {
       icon: <FiShield style={{ color: '#4facfe', fontSize: '1.2rem' }} />,
       content: (
         <div>
-          <p>Software Solution shall not be liable for:</p>
+          <p>NexaTech Innovation shall not be liable for:</p>
           <ul>
             <li>Any indirect, incidental or consequential damages</li>
             <li>Loss of profits or business opportunities</li>
@@ -156,11 +156,11 @@ const TermsAndConditions = () => {
         <div>
           <p>For questions about these Terms:</p>
           <ul>
-            <li>Email: vk722413@gmail.com</li>
-            <li>Phone: +91 9540792427</li>
-            <li>Address: 123 Tech Park, Bangalore, Karnataka - 560001</li>
+            <li>Email: info@nexatechinnovation.in</li>
+            <li>Phone: +91 95407 92427</li>
+            <li>Address: R-11 Welcome, Shahdara, North East Delhi - 110053, India</li>
           </ul>
-          <p><strong>Last Updated:</strong> January 2023</p>
+          <p><strong>Last Updated:</strong> November 2026</p>
         </div>
       )
     }
@@ -195,7 +195,7 @@ const TermsAndConditions = () => {
           maxWidth: '800px',
           margin: '0 auto'
         }}>
-          Legal terms governing your use of Software Solution services.
+          Legal terms governing your use of NexaTech Innovation services.
         </p>
       </div>
 
@@ -219,7 +219,7 @@ const TermsAndConditions = () => {
               >
                 <div className="d-flex align-items-center">
                   {section.icon}
-                  <h3 className="mb-0 ms-3" style={{ 
+                  <h2 className="mb-0 ms-3" style={{ 
                     fontSize: '1.25rem',
                     fontWeight: '600',
                     color: 'white',
@@ -227,7 +227,7 @@ const TermsAndConditions = () => {
 
                   }}>
                     {section.title}
-                  </h3>
+                  </h2>
                 </div>
                 <motion.div
                   animate={{ rotate: activeSection === section.id ? 180 : 0 }}

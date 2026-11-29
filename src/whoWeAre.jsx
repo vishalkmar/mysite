@@ -33,7 +33,7 @@ const WhoWeAre = () => (
 
     <div className="h1-who-grid">
       <div className="h1-who-copy" data-reveal>
-        <MaskView as="h2" variant="window" text={"NexaTech\nInnovation"} image="/stateimages/whoweare.jpg" />
+        <MaskView as="h2" variant="window" text={"NexaTech\nInnovation"} image="/stateimages/who-we-are-nexatech.webp" />
         <MaskView
           variant="wipe"
           className="h1-who-lead"
@@ -55,7 +55,7 @@ const WhoWeAre = () => (
       <div className="h1-who-visual" data-reveal>
         <div className="h2-art-glow" />
         <div className="h1-who-portrait">
-          <img src="/stateimages/whoweare.jpg" alt="NexaTech Innovation team member" loading="lazy" decoding="async" />
+          <img src="/stateimages/who-we-are-nexatech.webp" alt="NexaTech Innovation team member" loading="lazy" decoding="async" />
           <div className="h1-who-orb" aria-hidden="true">
             <Orb hoverIntensity={0.5} rotateOnHover hue={0} forceHoverState />
           </div>

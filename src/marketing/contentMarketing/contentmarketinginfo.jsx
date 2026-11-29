@@ -1,6 +1,6 @@
 /* Restyled with the shared service kit (src/serviceKit). Content unchanged. */
 import { FaPenNib, FaBullhorn, FaChartBar, FaLightbulb } from 'react-icons/fa';
-import cmImg from '../../serviceImages/software/contentmarketingthree.jpg';
+import cmImg from '../../serviceImages/software/content-marketing-overview.webp';
 import { SkTabs } from "../../serviceKit/ServiceKit";
 
 const content = {

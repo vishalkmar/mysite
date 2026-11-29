@@ -1,6 +1,6 @@
 /* Restyled with the shared service kit (src/serviceKit). Content unchanged. */
 import { FaHashtag, FaHeart, FaComments, FaSearch } from 'react-icons/fa';
-import smmImg from '../../serviceImages/software/socialmediathree.jpg';
+import smmImg from '../../serviceImages/software/social-media-marketing-overview.webp';
 import { SkTabs } from "../../serviceKit/ServiceKit";
 
 const content = {

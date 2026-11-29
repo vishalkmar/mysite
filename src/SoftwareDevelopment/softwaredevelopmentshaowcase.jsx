@@ -1,6 +1,6 @@
 /* Restyled with the shared service kit (src/serviceKit). Content unchanged. */
 import { FaLaptopCode, FaCogs, FaNetworkWired, FaBug } from 'react-icons/fa';
-import showcase from '../serviceImages/software/softwaretwo.jpg';
+import showcase from '../serviceImages/software/software-development-showcase.webp';
 import { SkShowcase } from "../serviceKit/ServiceKit";
 
 const features = [

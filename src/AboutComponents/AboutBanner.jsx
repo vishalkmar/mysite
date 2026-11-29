@@ -1,6 +1,6 @@
 import React from "react";
 
-import aboutbannerone from '../New folder/aboutbanner1.jpg'
+import aboutbannerone from '../serviceImages/about/nexatech-team-about.webp'
 
 const AboutHeroBanner = () => {
 

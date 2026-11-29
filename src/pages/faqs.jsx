@@ -237,13 +237,13 @@ const FAQPage = () => {
               }}>
                 <div className="d-flex align-items-center">
                   {category.icon}
-                  <h3 className="mb-0 ms-3" style={{ 
+                  <h2 className="mb-0 ms-3" style={{ 
                     fontSize: '1.5rem',
                     fontWeight: '600',
                     color: 'white'
                   }}>
                     {category.title}
-                  </h3>
+                  </h2>
                 </div>
               </div>
               <div className="card-body" style={{ padding: '0', background: 'var(--site-surface)', }}>

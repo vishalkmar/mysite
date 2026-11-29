@@ -6,11 +6,11 @@ import "./homeTwo/HomeOneSections.css";
 /* Bento grid: one feature image + alternating stat and image tiles. */
 const tiles = [
   { type: "stat", value: "50+", title: "Satisfied Customers", copy: "Brands and startups who trusted us for their digital growth." },
-  { type: "image", src: "/stateimages/sixtyplus.jpg", alt: "NexaTech developer in the office" },
+  { type: "image", src: "/stateimages/nexatech-developer-at-work.webp", alt: "NexaTech developer in the office" },
   { type: "stat", value: "4+", title: "Years of Experience", copy: "Consistently delivering modern, reliable digital solutions.", tone: "blue" },
-  { type: "image", src: "/stateimages/fifyplus.jpg", alt: "NexaTech team member celebrating a launch" },
+  { type: "image", src: "/stateimages/nexatech-team-launch.webp", alt: "NexaTech team member celebrating a launch" },
   { type: "stat", value: "60+", title: "Projects Completed", copy: "Websites, web apps, mobile apps, and campaigns delivered across industries.", tone: "light" },
-  { type: "image", src: "/stateimages/exp.jpg", alt: "NexaTech project lead" },
+  { type: "image", src: "/stateimages/nexatech-project-lead.webp", alt: "NexaTech project lead" },
 ];
 
 /* Rendered inside <HomeTwoScope> on the home page, so h2-* styles and [data-reveal] motion apply. */
@@ -37,7 +37,7 @@ const NexaStatsSection = () => (
 
       <div className="h1-bento">
         <figure className="h1-bento-feature" data-reveal>
-          <img src="/stateimages/statemain.jpg" alt="NexaTech Innovation presenting digital solutions" loading="lazy" decoding="async" />
+          <img src="/stateimages/nexatech-team-workspace.webp" alt="NexaTech Innovation presenting digital solutions" loading="lazy" decoding="async" />
           <figcaption>BUILT FOR<br />WHAT’S NEXT.</figcaption>
         </figure>
 

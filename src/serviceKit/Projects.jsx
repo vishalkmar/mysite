@@ -1,5 +1,6 @@
 import { Phone, Search, Send, Mic, MapPin, Star, Shield, Terminal, Calendar, BedDouble, GraduationCap, CheckCircle2, Delete } from "lucide-react";
 import { SkSection, SkHead } from "./ServiceKit";
+import { projectSrcSet } from "./projectData";
 
 /* ================= Web: browser-framed screenshots ================= */
 function Browser({ project, eager }) {
@@ -10,7 +11,7 @@ function Browser({ project, eager }) {
         <span>{project.name.toLowerCase().replace(/[^a-z]+/g, "")}.com</span>
       </div>
       <div className="sk-browser__shot">
-        <img src={project.image} alt={`${project.name} website designed and built by NexaTech Innovation`} loading={eager ? "eager" : "lazy"} decoding="async" />
+        <img src={project.image} srcSet={projectSrcSet(project)} sizes="(max-width: 760px) 92vw, 50vw" alt={`${project.name} website designed and built by NexaTech Innovation`} loading={eager ? "eager" : "lazy"} decoding="async" />
       </div>
     </div>
   );
@@ -101,7 +102,7 @@ function ReconnctScreen() {
     <div className="ph-screen ph-rc">
       <Status />
       <div className="ph-rc__brand">reconnct<small>Delhi <MapPin size={10} /></small></div>
-      <h4>Explore.<br /><span>Together.</span></h4>
+      <p className="ph-rc-title">Explore.<br /><span>Together.</span></p>
       <div className="ph-rc__search"><Search size={12} /> Experiences, destinations…</div>
       <div className="ph-rc__card big"><span>Santorini sunsets</span><small><Star size={10} /> 4.9 · 3 days</small></div>
       <div className="ph-rc__row">

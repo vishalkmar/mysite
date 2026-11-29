@@ -4,8 +4,8 @@
 import { useEffect, useMemo, useRef, useCallback } from 'react';
 import { useGesture } from '@use-gesture/react';
 import './DomeGallery.css';
-import appFallback from '../serviceImages/mobileapp.png';
-import seoFallback from '../serviceImages/seo.png';
+import appFallback from '../serviceImages/service-mobile-app-development.webp';
+import seoFallback from '../serviceImages/service-seo.webp';
 
 
 const DEFAULT_IMAGES = [

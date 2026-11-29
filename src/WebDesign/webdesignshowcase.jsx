@@ -1,6 +1,6 @@
 /* Restyled with the shared service kit (src/serviceKit). Content unchanged. */
 import { FaPalette, FaDesktop, FaUserAlt, FaCogs } from 'react-icons/fa';
-import showcase from '.././serviceImages/software/webdesigntwo.jpg';
+import showcase from '../serviceImages/software/web-design-showcase.webp';
 import { SkShowcase } from "../serviceKit/ServiceKit";
 
 const features = [

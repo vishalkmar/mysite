@@ -113,6 +113,17 @@ export const routes = [
   },
 ];
 
+// Portfolio screenshots shown on each page (for the image sitemap). Keep in sync with the
+// page components: ProductExperience (productContent workIds), DesignExperience, AppWork, UiUxDevelopment.
+const portfolio = {
+  '/webdevelopment': ['seychelles', 'cyphermind', 'callingkaro', 'devshay', 'shriyamuna', 'xclusiveoman', 'mcti', 'reconnct', 'talklink'],
+  '/softwaredevelopment': ['cyphermind', 'seychelles', 'xclusiveoman', 'mcti', 'reconnct'],
+  '/webdesign': ['shriyamuna', 'cyphermind', 'devshay', 'seychelles', 'mcti', 'callingkaro', 'talklink', 'xclusiveoman'],
+  '/appdevelopment': ['callingkaro', 'talklink', 'reconnct', 'seychelles', 'cyphermind', 'mcti'],
+  '/uiuxdesign': ['callingkaro', 'talklink', 'reconnct', 'seychelles', 'cyphermind', 'mcti'],
+};
+for (const r of routes) r.portfolio = portfolio[r.path] || [];
+
 // Each page shares its own 1200×630 card from public/og/ (scripts/generate-og-images.mjs).
 export const ogSlug = (path) => (path === '/' ? 'home' : path.slice(1));
 for (const r of routes) {

@@ -1,6 +1,6 @@
 /* Restyled with the shared service kit (src/serviceKit). Content unchanged. */
 import { FaBullhorn, FaGlobe, FaUsers, FaChartPie } from 'react-icons/fa';
-import dmImg from '../../serviceImages/software/digitalmarketingthree.jpg';
+import dmImg from '../../serviceImages/software/digital-marketing-overview.webp';
 import { SkTabs } from "../../serviceKit/ServiceKit";
 
 const content = {

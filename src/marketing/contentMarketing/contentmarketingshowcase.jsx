@@ -1,6 +1,6 @@
 /* Restyled with the shared service kit (src/serviceKit). Content unchanged. */
 import { FaPenNib, FaBullhorn, FaSearch, FaChartLine } from 'react-icons/fa';
-import showcase from '../../serviceImages/software/contentmarketingtwo.jpg';
+import showcase from '../../serviceImages/software/content-marketing-showcase.webp';
 import { SkShowcase } from "../../serviceKit/ServiceKit";
 
 const features = [

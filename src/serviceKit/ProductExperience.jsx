@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, ArrowRight, Check, Sparkles, Search, LayoutGrid, ShoppingBag, Headphones, Watch, Camera, MapPin, ShieldCheck, Layers, Monitor, Smartphone, SlidersHorizontal, Send, Plus } from 'lucide-react';
 import { productPages } from './productContent';
-import { byIds } from './projectData';
+import { byIds, projectSrcSet } from './projectData';
 import './productExperience.css';
 
 function Heading({eyebrow,title,accent,copy,id}) {
@@ -91,7 +91,7 @@ function Technology({config}) {
 function Work({config}) {
   const projects=byIds(config.workIds);
   return <section className="px-shell px-section" aria-labelledby="product-work-title"><Heading eyebrow="Selected work / existing portfolio" title={config.workTitle} copy={config.workCopy} id="product-work-title"/>
-    <div className="px-work-grid">{projects.map((project,i)=><article className="px-work-card" key={project.id} style={{'--work-accent':project.accent}}><div className="px-work-bar"><span><i/><i/><i/></span><small>{project.name} / WEBSITE</small><ArrowUpRight size={14}/></div><div className="px-work-image"><img src={project.image} alt={`${project.name} — existing NexaTech Innovation portfolio website`} loading="lazy" decoding="async" width="1440" height="1000"/></div><div className="px-work-info"><small>{String(i+1).padStart(2,'0')} / {project.category}</small><h3>{project.name}</h3><div>{project.tags.map(tag=><span key={tag}>{tag}</span>)}</div></div></article>)}</div>
+    <div className="px-work-grid">{projects.map((project,i)=><article className="px-work-card" key={project.id} style={{'--work-accent':project.accent}}><div className="px-work-bar"><span><i/><i/><i/></span><small>{project.name} / WEBSITE</small><ArrowUpRight size={14}/></div><div className="px-work-image"><img src={project.image} srcSet={projectSrcSet(project)} sizes="(max-width: 640px) 92vw, (max-width: 1100px) 44vw, 400px" alt={`${project.name} — existing NexaTech Innovation portfolio website`} loading="lazy" decoding="async" width="1440" height="1000"/></div><div className="px-work-info"><small>{String(i+1).padStart(2,'0')} / {project.category}</small><h3>{project.name}</h3><div>{project.tags.map(tag=><span key={tag}>{tag}</span>)}</div></div></article>)}</div>
     <div className="px-more-work"><span>Different businesses. More possibilities.</span><Link to="/contact">Have something else in mind? <ArrowUpRight size={17}/></Link></div>
   </section>;
 }

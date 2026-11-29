@@ -132,7 +132,7 @@ export default function HeroCarousel() {
             </div>
             <h2 className="hero-title">{currentData.seoTitle}</h2>
             <p className="hero-description">{currentData.seoDescription}</p>
-            <Link className="hero-btn" to={currentData.path}>View Service</Link>
+            <Link className="hero-btn" to={currentData.path}>View<span className="visually-hidden"> {currentData.title}</span> Service</Link>
           </div>
         </div>
 

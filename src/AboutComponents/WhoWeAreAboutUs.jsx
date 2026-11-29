@@ -17,7 +17,7 @@ const WhoWeAreAboutUs = () => {
                 width: "360px",
                 height: "360px",
                 borderRadius: "50%",
-                backgroundImage: 'url("/stateimages/whoweare.jpg")',
+                backgroundImage: 'url("/stateimages/who-we-are-nexatech.webp")',
                 backgroundSize: "cover",
                 backgroundPosition: "center",
                 backgroundRepeat: "no-repeat",

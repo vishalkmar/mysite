@@ -1,6 +1,6 @@
 /* Restyled with the shared service kit (src/serviceKit). Content unchanged. */
 import { FaSearch, FaChartLine, FaLink, FaBullseye } from 'react-icons/fa';
-import seoImg from '../../serviceImages/software/seothree.png';
+import seoImg from '../../serviceImages/software/seo-results-overview.webp';
 import { SkTabs } from "../../serviceKit/ServiceKit";
 
 const content = {

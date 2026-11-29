@@ -29,12 +29,14 @@ export function seoData(route) {
 
 function organization() {
   return {
-    '@type': 'Organization',
+    // ProfessionalService is a LocalBusiness: makes the address eligible for local results.
+    '@type': ['Organization', 'ProfessionalService'],
     '@id': ORG_ID,
     name: site.name,
     alternateName: site.alternateNames,
     url: `${site.url}/`,
     logo: { '@type': 'ImageObject', url: absoluteUrl(site.logo) },
+    image: absoluteUrl(site.defaultImage.path),
     description: site.description,
     email: site.email,
     telephone: site.telephone,
