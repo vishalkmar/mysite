@@ -5,7 +5,7 @@
  *     so Google, WhatsApp, LinkedIn and Facebook see it without running JavaScript;
  *   - run time: SeoManager applies the same data on client-side navigation.
  */
-import { site, absoluteUrl } from './site.js';
+import { site, sameAs, absoluteUrl } from './site.js';
 import { notFoundRoute } from './routes.js';
 
 const ROBOTS_INDEX = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
@@ -41,7 +41,8 @@ function organization() {
     foundingDate: site.foundingDate,
     address: { '@type': 'PostalAddress', ...site.address },
     knowsAbout: site.knowsAbout,
-    ...(site.sameAs.length ? { sameAs: site.sameAs } : {}),
+    sameAs,
+    founder: { '@type': 'Person', name: site.founder.name, url: site.founder.url, sameAs: site.founder.sameAs },
     contactPoint: [{
       '@type': 'ContactPoint',
       contactType: 'customer support',

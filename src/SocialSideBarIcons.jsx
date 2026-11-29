@@ -1,5 +1,6 @@
 import React from "react";
-import { Link, useLocation } from "react-router-dom";
+import { useLocation } from "react-router-dom";
+import { site } from "./seo/site";
 
 const SocialSidebar = () => {
   const { pathname } = useLocation();
@@ -14,15 +15,15 @@ const SocialSidebar = () => {
   const whatsappNumber = "919540792427"; // country code + number, space nahi
   const whatsappHref = `https://wa.me/${whatsappNumber}?text=Hi%20NexaTech%2C%20I%20would%20like%20to%20discuss%20a%20project.`;
 
-  const instagramHref = "https://www.instagram.com/nexatechinnovation"; // apna insta
-  const facebookHref = "https://www.facebook.com/nexatechinnovation";   // apna fb
+  // Profile links live in src/seo/site.js (also used for Google's sameAs).
+  const { instagram: instagramHref, facebook: facebookHref, linkedin: linkedinHref, youtube: youtubeHref } = site.social;
 
   return (
     <>
       <div className="social-sidebar d-none d-sm-flex flex-column align-items-center">
         {/* Facebook */}
-        <Link
-          to={facebookHref}
+        <a
+          href={facebookHref}
           className="social-icon-btn"
           target="_blank"
           rel="noopener noreferrer"
@@ -40,11 +41,11 @@ const SocialSidebar = () => {
               fill="#e5e7eb"
             />
           </svg>
-        </Link>
+        </a>
 
         {/* Instagram */}
-        <Link
-          to={instagramHref}
+        <a
+          href={instagramHref}
           className="social-icon-btn"
           target="_blank"
           rel="noopener noreferrer"
@@ -69,10 +70,36 @@ const SocialSidebar = () => {
             <circle cx="12" cy="12" r="3.4" stroke="#e5e7eb" strokeWidth="1.4" />
             <circle cx="17" cy="7" r="1" fill="#e5e7eb" />
           </svg>
-        </Link>
+        </a>
+
+        {/* LinkedIn */}
+        <a
+          href={linkedinHref}
+          className="social-icon-btn"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="LinkedIn"
+        >
+          <svg viewBox="0 0 24 24" width="17" height="17" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path fill="#e5e7eb" d="M6.94 8.5H3.56V20h3.38V8.5ZM5.25 3A1.97 1.97 0 1 0 5.27 6.94 1.97 1.97 0 0 0 5.25 3ZM20.44 13.4c0-3.06-1.63-4.48-3.8-4.48a3.3 3.3 0 0 0-2.98 1.64V8.5h-3.38c.04.97 0 11.5 0 11.5h3.38v-6.42c0-.34.03-.69.12-.93.27-.69.9-1.4 1.94-1.4 1.37 0 1.92 1.05 1.92 2.58V20h3.38v-6.6Z"/>
+          </svg>
+        </a>
+
+        {/* YouTube */}
+        <a
+          href={youtubeHref}
+          className="social-icon-btn"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="YouTube"
+        >
+          <svg viewBox="0 0 24 24" width="19" height="19" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path fill="#e5e7eb" d="M21.6 7.2a2.5 2.5 0 0 0-1.77-1.77C18.27 5 12 5 12 5s-6.27 0-7.83.43A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.77 1.77C5.73 19 12 19 12 19s6.27 0 7.83-.43a2.5 2.5 0 0 0 1.77-1.77A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8ZM10 15V9l5.2 3L10 15Z"/>
+          </svg>
+        </a>
 
         {/* WhatsApp */}
-        <Link
+        <a
           href={whatsappHref}
           className="social-icon-btn"
           target="_blank"
@@ -97,11 +124,11 @@ const SocialSidebar = () => {
               fill="#e5e7eb"
             />
           </svg>
-        </Link>
+        </a>
 
         {/* Phone call */}
-        <Link
-          to={phoneHref}
+        <a
+          href={phoneHref}
           className="social-icon-btn"
           aria-label="Call us"
         >
@@ -120,11 +147,11 @@ const SocialSidebar = () => {
               strokeLinejoin="round"
             />
           </svg>
-        </Link>
+        </a>
 
         {/* Email */}
-        <Link
-          to={emailHref}
+        <a
+          href={emailHref}
           className="social-icon-btn"
           aria-label="Email us"
         >
@@ -152,7 +179,7 @@ const SocialSidebar = () => {
               strokeLinejoin="round"
             />
           </svg>
-        </Link>
+        </a>
       </div>
 
       <style>{`
@@ -193,6 +220,12 @@ const SocialSidebar = () => {
         }
         .social-icon-btn:nth-child(5) {
           animation-delay: 0.8s;
+        }
+        .social-icon-btn:nth-child(6) {
+          animation-delay: 1s;
+        }
+        .social-icon-btn:nth-child(7) {
+          animation-delay: 1.2s;
         }
 
         .social-icon-btn:hover {

@@ -28,14 +28,24 @@ export const site = {
     addressCountry: 'IN',
   },
   knowsAbout: ['Web development', 'Website design', 'Mobile app development', 'Custom software development', 'UI/UX design', 'Search engine optimization', 'Social media marketing', 'Content marketing', 'Digital marketing'],
-  // Brand profiles for Organization.sameAs and the social sidebar. Add YouTube, X and a
-  // LinkedIn company page here once they exist (e.g. 'https://www.youtube.com/@nexatechinnovation').
-  sameAs: [
-    'https://www.instagram.com/nexatechinnovation',
-    'https://www.facebook.com/nexatechinnovation',
-  ],
+  // Official brand profiles: Organization.sameAs (Google's "associated profiles") and the
+  // footer / social sidebar icons. Add X here once the profile exists.
+  social: {
+    linkedin: 'https://www.linkedin.com/company/110428582/',
+    instagram: 'https://www.instagram.com/nexatechinnovation',
+    facebook: 'https://www.facebook.com/nexatechinnovation',
+    youtube: 'https://www.youtube.com/@NexaTechinnovation',
+  },
+  whatsapp: 'https://wa.me/919540792427',
+  founder: {
+    name: 'Vishal Kumar',
+    url: 'https://www.linkedin.com/in/vishal-kumar-839490327/',
+    sameAs: ['https://www.linkedin.com/in/vishal-kumar-839490327/', 'https://github.com/vishalkmar'],
+  },
   twitterHandle: '', // e.g. '@nexatechinnovation' once the X profile exists
   themeColor: '#020617',
 };
+
+export const sameAs = Object.values(site.social);
 
 export const absoluteUrl = (pathname = '/') => site.url + (pathname === '/' ? '/' : pathname);

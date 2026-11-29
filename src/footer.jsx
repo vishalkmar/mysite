@@ -1,6 +1,7 @@
 import React from 'react';
 import 'bootstrap/dist/css/bootstrap.min.css';
-import { FaLinkedin, FaGithub, FaWhatsapp, FaPhone, FaEnvelope, FaMapMarkerAlt } from 'react-icons/fa';
+import { FaLinkedin, FaGithub, FaWhatsapp, FaPhone, FaEnvelope, FaMapMarkerAlt, FaInstagram, FaFacebook, FaYoutube } from 'react-icons/fa';
+import { site } from './seo/site';
 import { FiArrowRight } from 'react-icons/fi';
 import { Link } from 'react-router-dom';
 
@@ -33,16 +34,23 @@ const Footer = () => {
             <p className="text-white">
              We are a growing software and digital solutions company, building thoughtful products and experiences since early 2025. Our compact team combines design, engineering and marketing expertise to help brands launch faster, operate smoother and scale confidently.
             </p>
-            <div className="d-flex mt-4">
-              <Link to="https://www.linkedin.com/in/vishal-kumar-839490327/" className="me-3" style={{ color: '#4facfe', fontSize: '2rem' }}>
-                <FaLinkedin />
-              </Link>
-              <Link to="https://github.com/vishalkmar" className="me-3" style={{ color: '#4facfe', fontSize: '2rem' }}>
-                <FaGithub />
-              </Link>
-              <Link to="https://wa.me/919540792427" style={{ color: '#4facfe', fontSize: '2rem' }}>
-                <FaWhatsapp />
-              </Link>
+            {/* Official profiles — same list as Organization.sameAs in src/seo/site.js */}
+            <div className="d-flex flex-wrap mt-4" style={{ gap: '14px' }}>
+              {[
+                [site.social.linkedin, FaLinkedin, 'NexaTech Innovation on LinkedIn'],
+                [site.social.instagram, FaInstagram, 'NexaTech Innovation on Instagram'],
+                [site.social.facebook, FaFacebook, 'NexaTech Innovation on Facebook'],
+                [site.social.youtube, FaYoutube, 'NexaTech Innovation on YouTube'],
+                [site.founder.sameAs[1], FaGithub, 'Founder on GitHub'],
+                [site.whatsapp, FaWhatsapp, 'Chat with NexaTech Innovation on WhatsApp'],
+              ].map((item) => {
+                const [href, Icon, label] = item;
+                return (
+                  <a key={href} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label} style={{ color: '#4facfe', fontSize: '1.9rem', lineHeight: 1 }}>
+                    <Icon aria-hidden="true" />
+                  </a>
+                );
+              })}
             </div>
           </div>
 
@@ -61,9 +69,9 @@ const Footer = () => {
               <li className="mb-2"><Link to="/" className="text-white text-decoration-none">Home</Link></li>
               <li className="mb-2"><Link to="/about" className="text-white text-decoration-none">About</Link></li>
               <li className="mb-2"><Link to="termsandconditions" className="text-white text-decoration-none">Terms & Conditions</Link></li>
-              <li className="mb-2"><Link to="/privacy" className="text-white text-decoration-none">privacy polacy</Link></li>
+              <li className="mb-2"><Link to="/privacy" className="text-white text-decoration-none">Privacy Policy</Link></li>
               <li className="mb-2"><Link to="/contact" className="text-white text-decoration-none">Contact</Link></li>
-              <li className="mb-2"><Link to="/faqs" className="text-white text-decoration-none">faqs</Link></li>
+              <li className="mb-2"><Link to="/faqs" className="text-white text-decoration-none">FAQs</Link></li>
             </ul>
           </div>
 
@@ -83,7 +91,7 @@ const Footer = () => {
               <li className="mb-2"><Link to="/appdevelopment" className="text-white  text-decoration-none">Mobile App Development</Link></li>
               <li className="mb-2"><Link to="/softwaredevelopment" className="text-white  text-decoration-none">Software Development</Link></li>
               <li className="mb-2"><Link to="/webdesign" className="text-white  text-decoration-none">Web Designing</Link></li>
-              <li className="mb-2"><Link to="/seo" className="text-white small text-decoration-none">SEO Services</Link></li>
+              <li className="mb-2"><Link to="/seo" className="text-white text-decoration-none">SEO Services</Link></li>
               <li className="mb-2"><Link to="/digitalmarketing" className="text-white  text-decoration-none">Digital Marketing</Link></li>
             </ul>
           </div>
@@ -120,7 +128,7 @@ const Footer = () => {
         <div className="row mt-5 pt-3 border-top border-secondary">
           <div className="col-12 text-center">
             <p className="text-white-50 small mb-0">
-              &copy; {new Date().getFullYear()} Your Company Name. All Rights Reserved.
+              &copy; {new Date().getFullYear()} {site.name}. All Rights Reserved.
             </p>
           </div>
         </div>
