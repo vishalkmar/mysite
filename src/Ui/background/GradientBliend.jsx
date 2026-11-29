@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { Renderer, Program, Mesh, Triangle } from 'ogl';
 import './Gradientbliend.css';
 import watchVisibility from '../watchVisibility';
+import { canvasPixelRatio } from '../perf';
 
 const MAX_COLORS = 8;
 const hexToRGB = hex => {
@@ -54,7 +55,7 @@ const GradientBlinds = ({
     if (!container) return;
 
     const renderer = new Renderer({
-      dpr: dpr ?? (typeof window !== 'undefined' ? window.devicePixelRatio || 1 : 1),
+      dpr: dpr ?? canvasPixelRatio(1.5),
       alpha: true,
       antialias: true
     });

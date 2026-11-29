@@ -8,14 +8,21 @@ const Header = () => {
    const [isScrolled, setIsScrolled] = useState(false);
 
    useEffect(() => {
-    const handleScroll = () => {
-      // 10px se zyada scroll hote hi transparent mode
-      setIsScrolled(window.scrollY > 10);
+    // 10px se zyada scroll hote hi transparent mode.
+    // Performance: check at most once per frame and update React only when the value flips,
+    // instead of scheduling a header render on every scroll event.
+    let frame = 0;
+    let current = null;
+    const check = () => {
+      frame = 0;
+      const next = window.scrollY > 10;
+      if (next !== current) { current = next; setIsScrolled(next); }
     };
+    const handleScroll = () => { if (!frame) frame = requestAnimationFrame(check); };
 
-    handleScroll(); // initial call (page refresh ke case me)
+    check(); // initial call (page refresh ke case me)
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    return () => { window.removeEventListener("scroll", handleScroll); cancelAnimationFrame(frame); };
   }, []);
 
 

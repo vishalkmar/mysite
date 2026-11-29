@@ -1,4 +1,5 @@
 import { useRef, useEffect } from 'react';
+import { canvasPixelRatio } from '../perf';
 import {
   Clock as e,
   PerspectiveCamera as t,
@@ -169,7 +170,8 @@ class x {
   #b() {
     this.renderer.setSize(this.size.width, this.size.height);
     this.#t?.setSize(this.size.width, this.size.height);
-    let e = window.devicePixelRatio;
+    // Capped resolution (src/Ui/perf.js): same scene, a fraction of the GPU work on high-DPR phones.
+    let e = canvasPixelRatio(this.maxPixelRatio || 1.5);
     if (this.maxPixelRatio && e > this.maxPixelRatio) {
       e = this.maxPixelRatio;
     } else if (this.minPixelRatio && e < this.minPixelRatio) {

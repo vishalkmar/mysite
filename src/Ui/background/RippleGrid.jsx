@@ -1,5 +1,6 @@
 import { useRef, useEffect } from 'react';
 import watchVisibility from './../watchVisibility';
+import { canvasPixelRatio } from '../perf';
 import { Renderer, Program, Triangle, Mesh } from 'ogl';
 // import './RippleGrid.css';
 
@@ -34,7 +35,7 @@ const RippleGrid = ({
     };
 
     const renderer = new Renderer({
-      dpr: Math.min(window.devicePixelRatio, 2),
+      dpr: canvasPixelRatio(1.5),
       alpha: true
     });
     const gl = renderer.gl;

@@ -1,42 +1,58 @@
 // Adapted from ApexUI's RainBackground (MIT); see LICENSE.
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
-function createRainEffectWithCollision(container, dropCount = 0, dropColor, collisionColor, dropGradient, collisionGradient) {
+/*
+ * Performance: drops never read layout while animating. Each drop's top, height and
+ * horizontal position are known numbers, the container size is cached (updated only by
+ * ResizeObserver), and the fall distance comes from GSAP's own `y` value. The original
+ * version called getBoundingClientRect twice per drop per frame (~3,800 forced layouts
+ * a second with 32 drops), which froze low-end phones.
+ */
+function createRainEffectWithCollision(container, size, dropCount = 0, dropColor, collisionColor, dropGradient, collisionGradient) {
     if (!container) return;
     for (let i = 0; i < dropCount; i++) {
         const drop = document.createElement('div');
         drop.className = 'rain-drop';
         drop.style.position = 'absolute';
-        drop.style.left = Math.random() * 98 + '%';
-        drop.style.top = Math.random() * -100 - 20 + 'px';
         drop.style.width = '2px';
-        drop.style.height = Math.random() * 32 + 16 + 'px';
-        drop.style.background = dropGradient ? dropGradient : `linear-gradient(to bottom, ${dropColor} 60%, ${collisionColor} 100%)`;
-        drop.style.opacity = Math.random() * 0.3 + 0.3;
         drop.style.borderRadius = '1px';
         drop.style.zIndex = 1;
+        drop.style.willChange = 'transform';
         container.appendChild(drop);
-        animateRainDropWithCollision(drop, container, collisionColor, dropGradient, collisionGradient, dropColor, Math.random() * 2);
+        placeDrop(drop, dropColor, collisionColor, dropGradient, true);
+        animateRainDropWithCollision(drop, container, size, collisionColor, dropGradient, collisionGradient, dropColor, Math.random() * 2);
     }
 }
 
-function animateRainDropWithCollision(drop, container, collisionColor, dropGradient, collisionGradient, dropColor, delay = 0) {
+function placeDrop(drop, dropColor, collisionColor, dropGradient, first = false) {
+    drop._leftPct = Math.random() * 98;
+    drop._height = Math.random() * 32 + 16;
+    if (first) drop._top = Math.random() * -100 - 20;
+    drop.style.left = drop._leftPct + '%';
+    drop.style.top = drop._top + 'px';
+    drop.style.height = drop._height + 'px';
+    drop.style.opacity = Math.random() * 0.3 + 0.3;
+    drop.style.background = dropGradient ? dropGradient : `linear-gradient(to bottom, ${dropColor} 60%, ${collisionColor} 100%)`;
+}
+
+function animateRainDropWithCollision(drop, container, size, collisionColor, dropGradient, collisionGradient, dropColor, delay = 0) {
     const duration = Math.random() * 1.2 + 0.8;
+    const getProperty = gsap.getProperty(drop);
     gsap.fromTo(drop, {
         y: 0,
     }, {
-        y: container.offsetHeight - drop.offsetTop + 40,
+        y: size.height - drop._top + 40,
         delay,
         duration,
         ease: 'power1.in',
         onUpdate: function () {
-            const rect = drop.getBoundingClientRect();
-            const parentRect = container.getBoundingClientRect();
-            if (!drop._collided && rect.bottom >= parentRect.bottom - 8) {
+            if (drop._collided) return;
+            // Same test as before (drop bottom reaches the container bottom - 8px), from numbers only.
+            if (drop._top + getProperty('y') + drop._height >= size.height - 8) {
                 drop._collided = true;
                 drop.style.background = collisionGradient ? collisionGradient : collisionColor;
-                const relX = rect.left - parentRect.left + rect.width / 2;
-                createRainCollisionExplosion(relX, container.offsetHeight - 8, container, collisionColor, collisionGradient);
+                const relX = (drop._leftPct / 100) * size.width + 1;
+                createRainCollisionExplosion(relX, size.height - 8, container, collisionColor, collisionGradient);
             }
         },
         onStart: function () {
@@ -44,12 +60,9 @@ function animateRainDropWithCollision(drop, container, collisionColor, dropGradi
             drop.style.background = dropGradient ? dropGradient : `linear-gradient(to bottom, ${dropColor} 60%, ${collisionColor} 100%)`;
         },
         onComplete: () => {
-            drop.style.left = Math.random() * 98 + '%';
-            drop.style.height = Math.random() * 32 + 16 + 'px';
-            drop.style.opacity = Math.random() * 0.3 + 0.3;
-            drop.style.background = dropGradient ? dropGradient : `linear-gradient(to bottom, ${dropColor} 60%, ${collisionColor} 100%)`;
+            placeDrop(drop, dropColor, collisionColor, dropGradient);
             gsap.set(drop, { y: 0, opacity: drop.style.opacity });
-            animateRainDropWithCollision(drop, container, collisionColor, dropGradient, collisionGradient, dropColor);
+            animateRainDropWithCollision(drop, container, size, collisionColor, dropGradient, collisionGradient, dropColor);
         }
     });
 }
@@ -103,6 +116,8 @@ const RainBackground = ({ dropCount = 32, dropColor = '#fff', collisionColor = '
         const container = rainRef.current;
         if (!container) return;
         const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        // Cached container size: read once per resize, never inside the animation.
+        const size = { width: container.clientWidth, height: container.clientHeight };
         const clearRain = () => {
             // Stop recursive drop animations as well as any in-flight splashes.
             gsap.killTweensOf(container.querySelectorAll('*'));
@@ -110,11 +125,19 @@ const RainBackground = ({ dropCount = 32, dropColor = '#fff', collisionColor = '
         };
         const refreshRain = () => {
             clearRain();
-            if (!reducedMotion.matches && !document.hidden && container.offsetHeight > 0) {
-                createRainEffectWithCollision(container, dropCount, dropColor, collisionColor, dropGradient, collisionGradient);
+            if (!reducedMotion.matches && !document.hidden && size.height > 0) {
+                createRainEffectWithCollision(container, size, dropCount, dropColor, collisionColor, dropGradient, collisionGradient);
             }
         };
-        const observer = new ResizeObserver(refreshRain);
+        let builtWidth = size.width;
+        const observer = new ResizeObserver(([entry]) => {
+            const { width, height } = entry.contentRect;
+            size.height = height;
+            size.width = width;
+            // Height-only changes (mobile address bar) keep the running drops; they pick up the
+            // new height on their next fall. Rebuild only when the width really changes.
+            if (Math.abs(width - builtWidth) > 40 || !container.firstChild) { builtWidth = width; refreshRain(); }
+        });
         observer.observe(container);
         reducedMotion.addEventListener('change', refreshRain);
         document.addEventListener('visibilitychange', refreshRain);

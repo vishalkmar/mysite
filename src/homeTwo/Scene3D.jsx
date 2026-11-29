@@ -88,6 +88,7 @@ export default function Scene3D() {
         camera.aspect = width / height;
         camera.updateProjectionMatrix();
         renderer.setSize(width, height);
+        measureHero();
         render();
         host.dataset.ready = 'true';
       }
@@ -98,9 +99,13 @@ export default function Scene3D() {
         y = (event.clientY - bounds.top) / bounds.height - .5;
       }
       function leave() { x = 0; y = 0; }
-      function scroll() { if (visible) progress = Math.min(1, Math.max(0, -hero.getBoundingClientRect().top / innerHeight)); }
+      // Hero position is cached (measured when the scene becomes visible or resizes),
+      // so scrolling never forces a layout.
+      let heroTop = 0;
+      function measureHero() { heroTop = hero.getBoundingClientRect().top + scrollY; }
+      function scroll() { if (visible) progress = Math.min(1, Math.max(0, (scrollY - heroTop) / innerHeight)); }
       function onLost(event) { event.preventDefault(); lost = true; delete host.dataset.ready; sync(); }
-      const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); });
+      const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; if (visible) { measureHero(); scroll(); } sync(); });
       observer.observe(host);
       const sizeObserver = new ResizeObserver(resize); sizeObserver.observe(host);
       host.addEventListener('pointermove', pointer, { passive: true });
