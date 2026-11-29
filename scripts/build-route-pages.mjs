@@ -6,7 +6,6 @@ import path from 'node:path';
 // still handles all in-app navigation. Keep entries in sync with src/App.jsx.
 const routes = [
   ['', 'src/Home.jsx', 'Web, App, Software Development & Digital Marketing'],
-  ['hometwo', 'src/homeTwo/HomeTwo.jsx', 'Digital Experiences'],
   ['about', 'src/AboutComponents/About.jsx', 'About Us'],
   ['webdevelopment', 'src/webDevelopment/webDevelopment.jsx', 'Web Development'],
   ['webdesign', 'src/WebDesign/webDesign.jsx', 'Web Design'],

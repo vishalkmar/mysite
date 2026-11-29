@@ -55,14 +55,14 @@ const chapter = (name, title, copy, screen, color, points) => ({name,title,copy,
 
 export const productPages = {
   webdevelopment: {
-    label:'Web development', accent:'#58d9ff', title:'From a first click.', emphasis:'To a working product.',
+    label:'Web development', accent:'#82d8ff', title:'From a first click.', emphasis:'To a working product.',
     intro:'Websites that tell your story. Web apps that run your business. Explore the experiences, engineering and real work behind both.',
     chapters:[
-      chapter('AI & SaaS','A useful product, inside the browser.','From the first prompt to a recurring subscription, we build the interface, application logic and integrations around the actual user journey.','ai','#58d9ff',['Account and workspace flows','AI responses with loading and error states','APIs, subscriptions and product analytics']),
-      chapter('Commerce','Make discovery feel effortless.','Help customers find the right product, understand their choices and complete their purchase across screen sizes.','commerce','#b4a0ff',['Search, filters and product variants','Checkout and payment integrations','Catalogue and order administration']),
-      chapter('Booking','Turn a search into a plan.','Connect destinations, services or appointments with availability, enquiries and a clear booking flow.','booking','#6ce2bf',['Search and availability journeys','Booking confirmation and status','Customer and partner workspaces']),
-      chapter('Business','A website with something to say.','Give your business a distinctive presence with clear service pages, fast content delivery and useful ways to get in touch.','editorial','#ffc58b',['Responsive content and case studies','Editable content where it is needed','Search-friendly structure and enquiry forms']),
-      chapter('Web apps & PWA','Your everyday tools. One URL.','Bring dashboards and repeat-use workflows to the browser. Add installability and scoped offline behaviour when the product needs them.','dashboard','#83aaff',['Role-based portals and dashboards','PWA support for suitable use cases','Testing, monitoring and maintainable delivery']),
+      chapter('AI & SaaS','A useful product, inside the browser.','From the first prompt to a recurring subscription, we build the interface, application logic and integrations around the actual user journey.','ai','#82d8ff',['Account and workspace flows','AI responses with loading and error states','APIs, subscriptions and product analytics']),
+      chapter('Commerce','Make discovery feel effortless.','Help customers find the right product, understand their choices and complete their purchase across screen sizes.','commerce','#a9d4ff',['Search, filters and product variants','Checkout and payment integrations','Catalogue and order administration']),
+      chapter('Booking','Turn a search into a plan.','Connect destinations, services or appointments with availability, enquiries and a clear booking flow.','booking','#78b7ff',['Search and availability journeys','Booking confirmation and status','Customer and partner workspaces']),
+      chapter('Business','A website with something to say.','Give your business a distinctive presence with clear service pages, fast content delivery and useful ways to get in touch.','editorial','#8abfff',['Responsive content and case studies','Editable content where it is needed','Search-friendly structure and enquiry forms']),
+      chapter('Web apps & PWA','Your everyday tools. One URL.','Bring dashboards and repeat-use workflows to the browser. Add installability and scoped offline behaviour when the product needs them.','dashboard','#5aa2ff',['Role-based portals and dashboards','PWA support for suitable use cases','Testing, monitoring and maintainable delivery']),
     ],
     categoryTitle:'One web. Many possibilities.',categoryCopy:'24 directions to explore, from a focused brand website to a connected product platform. The feature set is shaped around your business.',categories:websites,
     stacks:[
@@ -77,14 +77,14 @@ export const productPages = {
     cta:'What should your next website do?',ctaCopy:'A brand launch, an online store or a complete web platform. Let’s define the right first release.'
   },
   webdesign: {
-    label:'Web design',accent:'#b9a3ff',title:'Designed to be felt.',emphasis:'Built to be used.',
+    label:'Web design',accent:'#a9d4ff',title:'Designed to be felt.',emphasis:'Built to be used.',
     intro:'A clear story, a confident visual identity and interactions that make sense. Explore how we shape modern websites around people and the products they use.',
     chapters:[
-      chapter('Brand & story','Give the brand a world of its own.','Typography, space, colour and motion work together to make your message recognisable from the first screen.','editorial','#b9a3ff',['Distinctive visual direction','Content hierarchy and storytelling','Responsive layouts and purposeful motion']),
-      chapter('AI product UX','Make a new interaction feel familiar.','Design the full AI journey: a helpful starting point, clear progress, readable answers and a way to recover when things go wrong.','ai','#58d9ff',['Prompt starters and context','Sources, feedback and response states','Human review and handoff patterns']),
-      chapter('Shopping','Let the product do the talking.','Create a considered shopping experience with useful product detail, intuitive discovery and a clear next step.','commerce','#ffc58b',['Collections and product detail','Filters, comparison and cart states','Checkout and mobile buying flows']),
-      chapter('Booking UX','Less uncertainty. A clearer journey.','Help people compare choices, understand availability and move from browsing to a confident enquiry or reservation.','booking','#6ce2bf',['Search and comparison layouts','Helpful forms and confirmation states','Desktop, tablet and phone behaviour']),
-      chapter('Dashboards','Complex information. Clear decisions.','Bring order to busy workspaces with readable data, consistent controls and hierarchy that guides attention.','dashboard','#83aaff',['Navigation and information architecture','Reusable component systems','Empty, loading, error and success states']),
+      chapter('Brand & story','Give the brand a world of its own.','Typography, space, colour and motion work together to make your message recognisable from the first screen.','editorial','#a9d4ff',['Distinctive visual direction','Content hierarchy and storytelling','Responsive layouts and purposeful motion']),
+      chapter('AI product UX','Make a new interaction feel familiar.','Design the full AI journey: a helpful starting point, clear progress, readable answers and a way to recover when things go wrong.','ai','#82d8ff',['Prompt starters and context','Sources, feedback and response states','Human review and handoff patterns']),
+      chapter('Shopping','Let the product do the talking.','Create a considered shopping experience with useful product detail, intuitive discovery and a clear next step.','commerce','#8abfff',['Collections and product detail','Filters, comparison and cart states','Checkout and mobile buying flows']),
+      chapter('Booking UX','Less uncertainty. A clearer journey.','Help people compare choices, understand availability and move from browsing to a confident enquiry or reservation.','booking','#78b7ff',['Search and comparison layouts','Helpful forms and confirmation states','Desktop, tablet and phone behaviour']),
+      chapter('Dashboards','Complex information. Clear decisions.','Bring order to busy workspaces with readable data, consistent controls and hierarchy that guides attention.','dashboard','#5aa2ff',['Navigation and information architecture','Reusable component systems','Empty, loading, error and success states']),
     ],
     categoryTitle:'A different purpose. A different design.',categoryCopy:'24 website categories, each with its own audience and journey. We shape the visual direction and interaction design around that context.',categories:websites,
     stacks:[
@@ -99,14 +99,14 @@ export const productPages = {
     cta:'Make the next impression count.',ctaCopy:'Tell us about the brand, audience and experience you want people to remember.'
   },
   softwaredevelopment: {
-    label:'Software development',accent:'#6ce2bf',title:'Less busywork.',emphasis:'More possibility.',
+    label:'Software development',accent:'#78b7ff',title:'Less busywork.',emphasis:'More possibility.',
     intro:'Custom software for the way your business actually works. Connected operations, useful AI and product platforms with a clear path from idea to everyday use.',
     chapters:[
-      chapter('AI workspaces','Give your team a capable copilot.','Bring approved knowledge and repeatable tasks into one workspace, with permissions, review and visible sources designed into the flow.','ai','#6ce2bf',['Knowledge search and assisted responses','Scoped data access and usage controls','Review steps for important actions']),
-      chapter('Operations','One view of the work that matters.','Replace scattered handoffs with connected workflows, clear ownership and the information your team needs to act.','dashboard','#83aaff',['CRM, inventory and operational dashboards','Roles, approvals and activity history','Notifications and exception handling']),
-      chapter('Booking systems','Connect customers, partners and availability.','Build the workflows behind travel, appointments or experiences, from the initial search to partner fulfilment.','booking','#58d9ff',['Availability and reservation rules','Partner and administrator portals','Payments and status integrations']),
-      chapter('Commerce systems','Keep the business moving behind the store.','Connect the catalogue, orders and stock with the tools your team uses to fulfil, support and reconcile.','commerce','#ffc58b',['Catalogue and order workflows','Inventory and billing integrations','Customer service and reporting tools']),
-      chapter('Product platforms','Start with a focused release. Build forward.','Turn a business idea into a maintainable product with useful onboarding, clear roles and an architecture that can evolve.','dashboard','#b9a3ff',['Account and workspace architecture','APIs and third-party integrations','Tests, deployment and operational visibility']),
+      chapter('AI workspaces','Give your team a capable copilot.','Bring approved knowledge and repeatable tasks into one workspace, with permissions, review and visible sources designed into the flow.','ai','#78b7ff',['Knowledge search and assisted responses','Scoped data access and usage controls','Review steps for important actions']),
+      chapter('Operations','One view of the work that matters.','Replace scattered handoffs with connected workflows, clear ownership and the information your team needs to act.','dashboard','#5aa2ff',['CRM, inventory and operational dashboards','Roles, approvals and activity history','Notifications and exception handling']),
+      chapter('Booking systems','Connect customers, partners and availability.','Build the workflows behind travel, appointments or experiences, from the initial search to partner fulfilment.','booking','#82d8ff',['Availability and reservation rules','Partner and administrator portals','Payments and status integrations']),
+      chapter('Commerce systems','Keep the business moving behind the store.','Connect the catalogue, orders and stock with the tools your team uses to fulfil, support and reconcile.','commerce','#8abfff',['Catalogue and order workflows','Inventory and billing integrations','Customer service and reporting tools']),
+      chapter('Product platforms','Start with a focused release. Build forward.','Turn a business idea into a maintainable product with useful onboarding, clear roles and an architecture that can evolve.','dashboard','#a9d4ff',['Account and workspace architecture','APIs and third-party integrations','Tests, deployment and operational visibility']),
     ],
     categoryTitle:'Software shaped around your work.',categoryCopy:'24 starting points for a custom system. These are solution areas we can scope—not a claim that every system is already in our portfolio.',categories:systems,
     stacks:[

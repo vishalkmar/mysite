@@ -1,14 +1,14 @@
 import Header from "../header"
 import Footer from "../footer"
 import GalaxyHeroBanner from "./banner"
-import SoftwareExperience from "./SoftwareExperience"
+import ProductExperience from "../serviceKit/ProductExperience"
 
 export default function SoftwareDevelopment(){
      return(
         <>
         <Header/>
         <GalaxyHeroBanner/>
-        <SoftwareExperience/>
+        <ProductExperience kind="softwaredevelopment"/>
         <Footer/>
         </>
      )

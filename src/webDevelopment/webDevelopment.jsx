@@ -1,14 +1,14 @@
 import HeroBanner from "./Herobanner"
 import Header from "../header"
 import Footer from "../footer"
-import DevExperience from "./DevExperience"
+import ProductExperience from "../serviceKit/ProductExperience"
 
 export default function WebDevelopment(){
      return(
         <>
         <Header/>
         <HeroBanner/>
-        <DevExperience/>
+        <ProductExperience kind="webdevelopment"/>
         <Footer/>
         </>
      )
