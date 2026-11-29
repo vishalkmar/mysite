@@ -113,6 +113,12 @@ export const routes = [
   },
 ];
 
+// Each page shares its own 1200×630 card from public/og/ (scripts/generate-og-images.mjs).
+export const ogSlug = (path) => (path === '/' ? 'home' : path.slice(1));
+for (const r of routes) {
+  r.image = { path: `/og/${ogSlug(r.path)}.jpg`, width: 1200, height: 630, alt: `${r.name} — NexaTech Innovation` };
+}
+
 // Shown for unknown URLs. Served with a real 404 status and never indexed.
 export const notFoundRoute = {
   path: null, name: 'Page not found', type: 'WebPage', noindex: true,

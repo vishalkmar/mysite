@@ -8,6 +8,8 @@
 /* Copy ignores the pointer so interactive backgrounds keep reacting; links opt back in. */
 .svh__inner{position:relative;max-width:1060px;display:flex;flex-direction:column;align-items:center;pointer-events:none}
 .svh__inner a{pointer-events:auto}
+.svh__crumbs{margin-bottom:22px;animation:svh-rise .8s both cubic-bezier(.16,1,.3,1)}
+.svh__crumbs ol{justify-content:center}
 .svh__eyebrow{display:flex;width:fit-content;align-items:center;gap:10px;margin:0 auto 30px;line-height:1.4;text-shadow:none;font-family:'Rubik',system-ui,sans-serif;padding:8px 16px;border:1px solid #82d8ff33;border-radius:999px;background:#070a10a6;backdrop-filter:blur(10px);font-size:11.5px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#8abfff;animation:svh-rise .8s both cubic-bezier(.16,1,.3,1)}
 .svh__eyebrow span{width:7px;height:7px;border-radius:50%;background:#82d8ff;box-shadow:0 0 12px #82d8ff}
 .svh__title{margin:0;font-family:'Rubik',system-ui,sans-serif;font-weight:600;font-size:clamp(44px,6.6vw,104px);line-height:.98;letter-spacing:-.06em;text-shadow:0 4px 30px rgba(2,6,23,.55)}

@@ -51,6 +51,7 @@
     "eslint-plugin-react-refresh": "^0.4.24",
     "globals": "^16.5.0",
     "netlify-cli": "^21.6.0",
+    "playwright": "^1.58.2",
     "vite": "^7.2.4"
   }
 }

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, ArrowDown } from "lucide-react";
+import Breadcrumbs from "../seo/Breadcrumbs";
 import "./serviceHero.css";
 
 /*
@@ -43,6 +44,7 @@ export default function ServiceHero({
       {background && <div className="svh__bg">{background}</div>}
       <div className="svh__shade" aria-hidden="true" />
       <div className="svh__inner">
+        <Breadcrumbs className="svh__crumbs" />
         {/* The eyebrow carries the page's primary keyword, so it is part of the H1. */}
         <h1 className="svh__title">
           {eyebrow && <span className="svh__eyebrow"><span aria-hidden="true" />{eyebrow}</span>}

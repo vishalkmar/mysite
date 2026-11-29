@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { Link } from "react-router-dom";
 import MarketingStream from "../../Ui/background/MarketingStream";
+import Breadcrumbs from "../../seo/Breadcrumbs";
 import "./digitalmarketingbanner.css";
 
 export default function DigitalMarketingHeroBanner() {
@@ -11,6 +12,7 @@ export default function DigitalMarketingHeroBanner() {
       <MarketingStream interactionRef={heroRef} />
       <div className="dm-hero__shade" aria-hidden="true" />
       <div className="dm-hero__content">
+        <Breadcrumbs className="dm-hero__crumbs" />
         <h1 id="dm-hero-title" className="dm-hero__title">
           Digital Marketing That
           <span>Drives Real Business Growth</span>

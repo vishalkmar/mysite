@@ -127,9 +127,10 @@ export default function HeroCarousel() {
                 {String(currentIndex + 1).padStart(2, "0")} / {String(SERVICES.length).padStart(2, "0")}
               </span>
               <span className="hero-meta-line" />
-              <span className="hero-meta-brand">NexaTechInnovation.in</span>
+              {/* One stable H1 for the home page; the rotating slide titles are H2s. */}
+              <h1 className="hero-meta-brand">NexaTech Innovation · Web, App &amp; Software Development</h1>
             </div>
-            <h1 className="hero-title">{currentData.seoTitle}</h1>
+            <h2 className="hero-title">{currentData.seoTitle}</h2>
             <p className="hero-description">{currentData.seoDescription}</p>
             <Link className="hero-btn" to={currentData.path}>View Service</Link>
           </div>

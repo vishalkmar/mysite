@@ -44,8 +44,25 @@ function preloadsFor(source) {
   ];
 }
 
+/*
+ * Server-rendered first paint inside #root: the page's H1, description and crawlable links
+ * to every page. Crawlers that don't run JavaScript (and users on slow connections) get
+ * real content instead of an empty div; React replaces it on mount with the full page.
+ * It mirrors the page's own metadata, so it is the same content, not alternate content.
+ */
+const shellNav = routes.filter((r) => r.path !== '/').map((r) => `<li><a href="${r.path}">${escape(r.name)}</a></li>`).join('');
+function shellFor(route) {
+  const heading = (route.title || '').replace(/\s*\|\s*NexaTech Innovation$/, '').replace(/^NexaTech Innovation\s*\|\s*/, '').replace(/\s*\|\s*/g, ' — ');
+  const crumbs = route.path && route.path !== '/' ? `<nav class="ssr-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">${escape(route.name)}</span></nav>` : '';
+  return `<div class="ssr-shell"><header class="ssr-top"><a href="/" class="ssr-brand">NexaTech <span>Innovation</span></a></header><main class="ssr-main">${crumbs}<p class="ssr-eyebrow">${escape(route.path === '/' ? 'NexaTech Innovation' : route.name)}</p><h1>${escape(heading)}</h1><p class="ssr-desc">${escape(route.description)}</p><a class="ssr-cta" href="/contact">Start your project</a></main><nav class="ssr-nav" aria-label="Pages"><ul><li><a href="/">Home</a></li>${shellNav}</ul></nav></div>`;
+}
+const SHELL_CSS = `<style id="ssr-shell-css">.ssr-shell{min-height:100svh;display:flex;flex-direction:column;background:#020617;color:#f4f6fa;font-family:Rubik,system-ui,sans-serif;padding:28px max(20px,6vw)}.ssr-shell a{color:inherit;text-decoration:none}.ssr-brand{font-size:22px;font-weight:600;letter-spacing:-.02em}.ssr-brand span{color:#82d8ff}.ssr-main{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;max-width:900px;margin:0 auto;padding:60px 0}.ssr-crumbs{font-size:13px;color:#929aaa;margin-bottom:18px}.ssr-eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#8abfff;margin:0 0 18px}.ssr-shell h1{font-size:clamp(34px,6vw,72px);line-height:1.02;letter-spacing:-.05em;font-weight:600;margin:0}.ssr-desc{max-width:620px;font-size:17px;line-height:1.7;color:#aebbd0;margin:22px 0 0}.ssr-cta{margin-top:30px;padding:14px 26px;border-radius:999px;background:#368bff;color:#fff!important;font-weight:500}.ssr-nav ul{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;list-style:none;margin:0;padding:24px 0 0;border-top:1px solid #ffffff14;font-size:13px;color:#929aaa}</style>`;
+
 const documentFor = (route, source) =>
-  template.replace(SEO_BLOCK, renderHead(route)).replace('</head>', `${preloadsFor(source).join('\n    ')}\n  </head>`);
+  template
+    .replace(SEO_BLOCK, renderHead(route))
+    .replace('</head>', `${preloadsFor(source).join('\n    ')}\n    ${SHELL_CSS}\n  </head>`)
+    .replace('<div id="root"></div>', `<div id="root">${shellFor(route)}</div>`);
 
 // 1. Route documents
 for (const route of routes) {

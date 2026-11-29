@@ -40,6 +40,13 @@ for (const r of routes) {
     if (!new RegExp(`<meta name="${n}" content="[^"]+"`).test(html)) errors.push(`${where}: missing ${n}`);
   }
   if (attr(html, /<meta property="og:url" content="([^"]*)"/) !== expected) errors.push(`${where}: og:url does not match canonical`);
+  const ogImage = attr(html, /<meta property="og:image" content="([^"]*)"/);
+  if (ogImage) {
+    const file = path.join(dist, new URL(ogImage).pathname);
+    try { await readFile(file); } catch { errors.push(`${where}: og:image file not found (${new URL(ogImage).pathname}); run node scripts/generate-og-images.mjs`); }
+  }
+  const root = html.slice(html.indexOf('<div id="root">'), html.indexOf('</body>'));
+  if ((root.match(/<h1>/g) || []).length !== 1) errors.push(`${where}: pre-rendered shell must contain exactly one <h1>`);
   const blocks = [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)];
   if (blocks.length !== 1) errors.push(`${where}: expected one JSON-LD block, found ${blocks.length}`);
   for (const [, json] of blocks) {

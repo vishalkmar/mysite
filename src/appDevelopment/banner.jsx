@@ -4,12 +4,14 @@ import { FaReact } from 'react-icons/fa';
 import { SiFlutter } from 'react-icons/si';
 import GradientBlinds from '../Ui/background/GradientBliend';
 import PhonePreview from './PhonePreview';
+import Breadcrumbs from '../seo/Breadcrumbs';
 
 const colors=['#FF9FFC','#5227FF'];
 export default function HeroBanner() {
   return <section className="ap-hero" aria-labelledby="app-title">
     <div className="ap-hero-background" aria-hidden="true"><GradientBlinds gradientColors={colors} blindCount={12} mouseDampening={.15} mixBlendMode="lighten"/></div>
     <div className="ap-hero-copy">
+      <Breadcrumbs className="ap-crumbs" />
       <p className="ap-eyebrow"><span/> MOBILE PRODUCT STUDIO</p>
       <h1 id="app-title">Big ideas.<br/>Small screens.<br/><em>New possibilities.</em></h1>
       <p className="ap-hero-description">We design and develop mobile apps for the way people live now. AI-powered experiences, thoughtful interfaces and the engineering to bring it all together.</p>
