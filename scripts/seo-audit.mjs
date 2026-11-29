@@ -11,6 +11,7 @@ import { site } from '../src/seo/site.js';
 const dist = path.resolve('dist');
 const errors = [], warnings = [];
 const seen = { title: new Map(), description: new Map() };
+let prerendered = 0;
 const attr = (html, re) => (html.match(re) || [])[1];
 
 for (const r of routes) {
@@ -46,7 +47,8 @@ for (const r of routes) {
     try { await readFile(file); } catch { errors.push(`${where}: og:image file not found (${new URL(ogImage).pathname}); run node scripts/generate-og-images.mjs`); }
   }
   const root = html.slice(html.indexOf('<div id="root">'), html.indexOf('</body>'));
-  if ((root.match(/<h1>/g) || []).length !== 1) errors.push(`${where}: pre-rendered shell must contain exactly one <h1>`);
+  if ((root.match(/<h1[\s>]/g) || []).length !== 1) errors.push(`${where}: pre-rendered HTML must contain exactly one <h1>`);
+  if (!root.includes('class="ssr-shell"')) prerendered++;
   const blocks = [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)];
   if (blocks.length !== 1) errors.push(`${where}: expected one JSON-LD block, found ${blocks.length}`);
   for (const [, json] of blocks) {
@@ -101,4 +103,5 @@ if (errors.length) {
   errors.forEach((e) => console.error(`SEO error: ${e}`));
   process.exit(1);
 }
+console.log(`Pre-rendered with full content: ${prerendered}/${routes.length} pages.`);
 console.log(`SEO audit passed: ${routes.length} pages, unique titles and descriptions, canonical, Open Graph, Twitter, JSON-LD, sitemap and 404.`);

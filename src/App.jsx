@@ -1,42 +1,8 @@
 
-import { lazy, Suspense, useEffect, useLayoutEffect } from "react";
+import { Suspense, useEffect, useLayoutEffect } from "react";
 import { BrowserRouter, Routes, Route, useLocation, Navigate } from "react-router-dom"
-// Route code-splitting: each page is its own chunk, so the first load stays small.
-// Production HTML preloads only the requested route (scripts/build-route-pages.mjs).
-const pageImports = {
-  Home: () => import("./Home"),
-  About: () => import("./AboutComponents/About"),
-  WebDevelopment: () => import("./webDevelopment/webDevelopment"),
-  AppDevelopment: () => import("./appDevelopment/AppDevelopment"),
-  SoftwareDevelopment: () => import("./SoftwareDevelopment/softwareDevelopment"),
-  WebDesign: () => import("./WebDesign/webDesign"),
-  UiUxdDevelopment: () => import("./UiUxDesign/UiUxDevelopment"),
-  Contact: () => import("./contactComponents/contact"),
-  SEO: () => import("./marketing/SEO/SEO"),
-  SocialMediaMarketing: () => import("./marketing/socialMediaMarketing/socialMediaMarketing"),
-  ContentMarketing: () => import("./marketing/contentMarketing/contentMarketing"),
-  DigitalMarketing: () => import("./marketing/digitalMarketing/digitalMarketing"),
-  FAQPage: () => import("./pages/faqs"),
-  PrivacyPolicy: () => import("./pages/privacypolacy"),
-  TermsAndConditions: () => import("./pages/termsandconditions"),
-  NotFound: () => import("./notfound"),
-};
-const Home = lazy(pageImports.Home);
-const About = lazy(pageImports.About);
-const WebDevelopment = lazy(pageImports.WebDevelopment);
-const AppDevelopment = lazy(pageImports.AppDevelopment);
-const SoftwareDevelopment = lazy(pageImports.SoftwareDevelopment);
-const WebDesign = lazy(pageImports.WebDesign);
-const UiUxdDevelopment = lazy(pageImports.UiUxdDevelopment);
-const Contact = lazy(pageImports.Contact);
-const SEO = lazy(pageImports.SEO);
-const SocialMediaMarketing = lazy(pageImports.SocialMediaMarketing);
-const ContentMarketing = lazy(pageImports.ContentMarketing);
-const DigitalMarketing = lazy(pageImports.DigitalMarketing);
-const FAQPage = lazy(pageImports.FAQPage);
-const PrivacyPolicy = lazy(pageImports.PrivacyPolicy);
-const TermsAndConditions = lazy(pageImports.TermsAndConditions);
-const NotFound = lazy(pageImports.NotFound);
+import { pages, pagesByPath } from "./routePages";
+const { Home, About, WebDevelopment, AppDevelopment, SoftwareDevelopment, WebDesign, UiUxdDevelopment, Contact, SEO, SocialMediaMarketing, ContentMarketing, DigitalMarketing, FAQPage, PrivacyPolicy, TermsAndConditions, NotFound } = pages;
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import SocialSidebar from "./SocialSideBarIcons";
@@ -45,24 +11,6 @@ import PageCursor from "./Ui/cursurs/PageCursor";
 import SeoManager from "./seo/SeoManager";
 import RouteCursorEffects from "./Ui/cursurs/RouteCursorEffects";
 // import Ribbons from "./Ui/cursurs/PattaRibbon";
-// Path -> chunk, used to warm a page's code before the user clicks its link.
-const importsByPath = {
-  "/": pageImports.Home,
-  "/about": pageImports.About,
-  "/webdevelopment": pageImports.WebDevelopment,
-  "/appdevelopment": pageImports.AppDevelopment,
-  "/softwaredevelopment": pageImports.SoftwareDevelopment,
-  "/webdesign": pageImports.WebDesign,
-  "/uiuxdesign": pageImports.UiUxdDevelopment,
-  "/contact": pageImports.Contact,
-  "/seo": pageImports.SEO,
-  "/socialmediamarketing": pageImports.SocialMediaMarketing,
-  "/contentmarketing": pageImports.ContentMarketing,
-  "/digitalmarketing": pageImports.DigitalMarketing,
-  "/faqs": pageImports.FAQPage,
-  "/privacy": pageImports.PrivacyPolicy,
-  "/termsandconditions": pageImports.TermsAndConditions,
-};
 
 /*
  * Makes page-to-page navigation feel instant:
@@ -74,10 +22,10 @@ function PrefetchPages() {
   useEffect(() => {
     const warmed = new Set();
     const warm = (path) => {
-      const load = importsByPath[path];
-      if (!load || warmed.has(path)) return;
+      const page = pagesByPath[path];
+      if (!page || warmed.has(path)) return;
       warmed.add(path);
-      load().catch(() => warmed.delete(path));
+      page.load().catch(() => warmed.delete(path));
     };
     const onIntent = (e) => {
       const conn = navigator.connection;
@@ -117,6 +65,9 @@ function ScrollToTop() {
 
 
 export default function App() {
+    // After the first commit, entrance animations may run. Before that, the pre-rendered
+    // snapshot shows the page in its final state (scripts/prerender.mjs).
+    useEffect(() => { document.documentElement.classList.add("app-ready"); }, []);
   
     return (
         <BrowserRouter>

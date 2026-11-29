@@ -14,14 +14,16 @@ How search, social sharing and structured data work on this site, and what to do
 | Per-route HTML, 404 page, sitemap, robots.txt, Netlify redirects | `scripts/build-route-pages.mjs` |
 | Build-time checks (fails the build on SEO regressions) | `scripts/seo-audit.mjs` |
 | Social share images (`public/og/*.jpg`) | `scripts/generate-og-images.mjs` |
+| Full-page pre-rendering (SSG) | `scripts/prerender.mjs` + `src/routePages.jsx` |
 
 `index.html` contains a `<!--seo-->` placeholder. Never hard-code titles, descriptions, canonical URLs or JSON-LD in components — they would conflict with the central data.
 
 ## What the build produces
 
-`npm run build` runs `vite build`, then `build-route-pages.mjs`, then `seo-audit.mjs`.
+`npm run build` runs `vite build`, then `build-route-pages.mjs`, then `prerender.mjs`, then `seo-audit.mjs`.
 
 - **One HTML document per page** (`dist/<page>/index.html`) with that page's title, description, robots, canonical, Open Graph and Twitter tags, one JSON-LD graph, preloads for only that page's JS/CSS, and a pre-rendered shell inside `#root` (H1, description, breadcrumb, links to every page). React replaces the shell on load, so crawlers that do not run JavaScript still see real content.
+- **Full pre-rendered content** (`prerender.mjs`): headless Chromium opens every built page, scrolls through it and writes the complete `#root` HTML into that page's file — the same result as Next.js static generation. Google gets all text, headings and links in the first response. In the browser, `main.jsx` loads the current page's code first and React replaces the snapshot with the same page in one step (no blank state). Until React is ready, entrance animations are disabled (`html:not(.app-ready)`), so the snapshot shows the final state. If Chromium is missing, or a page fails, the build continues and that page keeps the shell. Netlify installs Chromium in the build command (`netlify.toml`).
 - **`404.html`** — `noindex`, served with a real 404 status for unknown URLs.
 - **`sitemap.xml`** — every page with `lastmod` from git history, plus image entries (share card and portfolio screenshots).
 - **`robots.txt`** — allows everything except `/.netlify/`, points to the sitemap.

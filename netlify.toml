@@ -1,7 +1,13 @@
 [build]
-  command = "npm run build"
+  # Chromium is used at build time to pre-render every page (scripts/prerender.mjs).
+  # If the download fails the site still builds; pages then keep the lightweight shell.
+  command = "npx playwright install chromium || echo 'Chromium install failed: skipping pre-render'; npm run build"
   publish = "dist"
   functions = "functions/sendEmail"
+
+[build.environment]
+  # Keep the browser inside node_modules so Netlify's dependency cache reuses it.
+  PLAYWRIGHT_BROWSERS_PATH = "0"
 
 # Vite hashes these filenames, so repeat visits can reuse the exact asset.
 [[headers]]
