@@ -15,10 +15,9 @@ import AppWork from "./AppWork"
 import { useEffect } from "react"
 export default function AppDevelopment(){
      useEffect(() => {
-       const previous = document.title;
+       // Title and meta tags come from src/seo (SeoManager).
        document.documentElement.classList.add('app-development-active');
-       document.title = "AI & Mobile App Development | Flutter, React Native & PWA | NexaTech Innovation";
-       return () => { document.title = previous; document.documentElement.classList.remove('app-development-active'); };
+       return () => { document.documentElement.classList.remove('app-development-active'); };
      }, []);
 
      return(

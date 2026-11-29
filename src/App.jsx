@@ -42,6 +42,7 @@ import 'react-toastify/dist/ReactToastify.css';
 import SocialSidebar from "./SocialSideBarIcons";
 import GlobalPointerEffects from "./Ui/GlobalPointerEffects";
 import PageCursor from "./Ui/cursurs/PageCursor";
+import SeoManager from "./seo/SeoManager";
 import RouteCursorEffects from "./Ui/cursurs/RouteCursorEffects";
 // import Ribbons from "./Ui/cursurs/PattaRibbon";
 // Path -> chunk, used to warm a page's code before the user clicks its link.
@@ -137,6 +138,7 @@ export default function App() {
   />
 </div> */}
 <ScrollToTop />
+<SeoManager />
 <PrefetchPages />
 <GlobalPointerEffects />
 <RouteCursorEffects />

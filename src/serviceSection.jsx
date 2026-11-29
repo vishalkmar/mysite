@@ -161,21 +161,6 @@ const ServicesSection = () => {
     if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
   };
 
-  const servicesSchema = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "NexaTech Innovation",
-    url: "https://nexatechinnovation.in/",
-    makesOffer: services.map((s) => ({
-      "@type": "Offer",
-      itemOffered: {
-        "@type": "Service",
-        name: s.title,
-        description: s.description,
-        url: `https://nexatechinnovation.in/${s.url}`,
-      },
-    })),
-  };
 
   return (
     <>
@@ -183,10 +168,6 @@ const ServicesSection = () => {
         className="pb-5 nx-services"
         style={{ backgroundColor: "var(--site-bg)", color: "#e5e7eb" }}
       >
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(servicesSchema) }}
-        />
 
         <div className="container pb-5">
           {/* Services: 3D coverflow carousel (same cards, new showcase) */}

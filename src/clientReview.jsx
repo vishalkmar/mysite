@@ -66,28 +66,6 @@ const reviews = [
   },
 ];
 
-const reviewSchema = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "NexaTech Innovation",
-  "url": "https://nexatechinnovation.in/",
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "5.0",
-    "reviewCount": String(reviews.length)
-  },
-  "review": reviews.map((r) => ({
-    "@type": "Review",
-    "reviewRating": {
-      "@type": "Rating",
-      "ratingValue": String(r.rating),
-      "bestRating": "5"
-    },
-    "author": { "@type": "Person", "name": r.name },
-    "name": r.service,
-    "reviewBody": r.text
-  }))
-};
 
 
 
@@ -167,9 +145,6 @@ const ClientReviewsCarousel = () => {
         className="reviews-wrapper"
         style={{ backgroundColor: "var(--site-bg)", color: "#0f172a" }}
       >
-        <script type="application/ld+json">
-  {JSON.stringify(reviewSchema)}
-</script>
 
         <div className="reviews-inner">
           <h2 className="reviews-title" data-aos="zoom-in">

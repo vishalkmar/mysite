@@ -19,25 +19,9 @@ const steps = [
 ]
 
 const HowWeWorkStrip = () => {
-  const howToSchema = {
-    "@context": "https://schema.org",
-    "@type": "HowTo",
-    "name": "How We Work: NexaTech Innovation Project Delivery Process",
-    "description": "Our three-step process from discovery to launch.",
-    "step": steps.map((step, index) => ({
-      "@type": "HowToStep",
-      "position": index + 1,
-      "name": step.title,
-      "text": step.description,
-    })),
-  }
 
   return (
     <section className="nexa-work-section" style={{ backgroundColor: "var(--site-bg)" }}>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }}
-      />
 
       <div className="nexa-work-container">
         <header className="nexa-work-heading">

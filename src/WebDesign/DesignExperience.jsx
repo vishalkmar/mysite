@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, ArrowRight, Plus, Monitor, Smartphone } from 'lucide-react';
 import { productPages } from '../serviceKit/productContent';
@@ -39,7 +39,6 @@ function DesignToolkit(){
 }
 
 export default function DesignExperience(){
-  useEffect(()=>{const previous=document.title;document.title='Web Design | NexaTech Innovation';return()=>{document.title=previous;};},[]);
   return <main className="wd-page"><DesignStudio/><DesignDirectory/><DesignWork/><DesignToolkit/>
     <section className="wd-process wd-wrap"><div><span className="wd-kicker">05 / THE PROCESS</span><h2>Good design<br/>is a <em>conversation.</em></h2></div><div>{content.steps.map(([title,copy],i)=><article key={title}><span>0{i+1}</span><h3>{title}</h3><p>{copy}</p></article>)}</div></section>
     <section className="wd-faq wd-wrap"><span className="wd-kicker">06 / A FEW GOOD QUESTIONS</span>{content.faqs.map(([question,answer],i)=><details key={question}><summary><small>0{i+1}</small>{question}<Plus size={21}/></summary><p>{answer}</p></details>)}</section>

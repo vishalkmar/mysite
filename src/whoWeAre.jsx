@@ -5,22 +5,6 @@ import Orb from "./Ui/Orbit";
 import "./homeTwo/HomeTwo.css";
 import "./homeTwo/HomeOneSections.css";
 
-const whoWeAreSchema = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: "NexaTech Innovation",
-  url: "https://nexatechinnovation.in/",
-  description:
-    "IT service provider offering web development, app development, custom software, UI/UX design, SEO and digital marketing.",
-  makesOffer: [
-    "Web Development",
-    "App Development",
-    "Software Development",
-    "UI/UX Design",
-    "SEO Optimization",
-    "Digital Marketing",
-  ].map((name) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name } })),
-};
 
 const services = [
   "Web Development",
@@ -41,10 +25,6 @@ const pillars = [
 /* Rendered inside <HomeTwoScope> on the home page, so h2-* styles and [data-reveal] motion apply. */
 const WhoWeAre = () => (
   <section className="h2-section h1-who" id="who-we-are">
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(whoWeAreSchema) }}
-    />
 
     <div className="h2-section-meta" data-reveal>
       <p className="h2-eyebrow">WHO WE ARE</p>

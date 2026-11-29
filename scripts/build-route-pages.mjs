@@ -1,62 +1,102 @@
-import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, rm } from 'node:fs/promises';
+import { execFileSync } from 'node:child_process';
 import path from 'node:path';
+import { routes, notFoundRoute, legacyRedirects } from '../src/seo/routes.js';
+import { renderHead } from '../src/seo/head.js';
+import { site } from '../src/seo/site.js';
 
-// Static route entry documents let a Google/direct visit discover the correct
-// JS + CSS immediately, without downloading/evaluating Home first. React Router
-// still handles all in-app navigation. Keep entries in sync with src/App.jsx.
-const routes = [
-  ['', 'src/Home.jsx', 'Web, App, Software Development & Digital Marketing'],
-  ['about', 'src/AboutComponents/About.jsx', 'About Us'],
-  ['webdevelopment', 'src/webDevelopment/webDevelopment.jsx', 'Web Development'],
-  ['webdesign', 'src/WebDesign/webDesign.jsx', 'Web Design'],
-  ['appdevelopment', 'src/appDevelopment/AppDevelopment.jsx', 'App Development'],
-  ['softwaredevelopment', 'src/SoftwareDevelopment/softwareDevelopment.jsx', 'Software Development'],
-  ['uiuxdesign', 'src/UiUxDesign/UiUxDevelopment.jsx', 'UI/UX Design'],
-  ['contact', 'src/contactComponents/contact.jsx', 'Contact Us'],
-  ['seo', 'src/marketing/SEO/SEO.jsx', 'SEO Services'],
-  ['socialmediamarketing', 'src/marketing/socialMediaMarketing/socialMediaMarketing.jsx', 'Social Media Marketing'],
-  ['contentmarketing', 'src/marketing/contentMarketing/contentMarketing.jsx', 'Content Marketing'],
-  ['digitalmarketing', 'src/marketing/digitalMarketing/digitalMarketing.jsx', 'Digital Marketing'],
-  ['faqs', 'src/pages/faqs.jsx', 'Frequently Asked Questions'],
-  ['privacy', 'src/pages/privacypolacy.jsx', 'Privacy Policy'],
-  ['termsandconditions', 'src/pages/termsandconditions.jsx', 'Terms and Conditions'],
-];
-const dist=path.resolve('dist');
-const manifest=JSON.parse(await readFile(path.join(dist,'.vite/manifest.json'),'utf8'));
-const template=await readFile(path.join(dist,'index.html'),'utf8');
-const escape=value=>value.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
-for(const [route,source,title] of routes){
+/*
+ * Post-build step (runs after `vite build`):
+ *  1. one HTML document per route, with that route's own SEO head and JS/CSS preloads,
+ *     so Google and link previews see the right title, description, canonical and schema
+ *     without running JavaScript, and a direct visit never downloads Home first;
+ *  2. 404.html (noindex, served with a real 404 status);
+ *  3. sitemap.xml with lastmod from git history, and robots.txt;
+ *  4. Netlify _redirects: legacy 301s, route rewrites and the 404 fallback.
+ * All URLs and metadata come from src/seo — edit them there.
+ */
+const dist = path.resolve('dist');
+const manifest = JSON.parse(await readFile(path.join(dist, '.vite/manifest.json'), 'utf8'));
+const template = await readFile(path.join(dist, 'index.html'), 'utf8');
+const escape = (v) => v.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
+const SEO_BLOCK = /<!--seo:start-->[\s\S]*?<!--seo:end-->/;
+if (!SEO_BLOCK.test(template)) throw new Error('index.html is missing the <!--seo--> placeholder');
+
+function preloadsFor(source) {
   // Rollup may represent a shared dynamic facade (e.g. Home) by its chunk name.
-  const candidates=Object.keys(manifest).filter(key=>manifest[key].isDynamicEntry&&manifest[key].name===path.basename(source,'.jsx'));
-  const entry=manifest[source]?source:candidates.length===1?candidates[0]:null;
-  if(!entry) throw new Error(`Missing or ambiguous route build entry: ${source}`);
-  const visited=new Set(),scripts=new Set(),styles=new Set();
-  function collect(key){
-    if(visited.has(key))return;
+  const candidates = Object.keys(manifest).filter((k) => manifest[k].isDynamicEntry && manifest[k].name === path.basename(source, '.jsx'));
+  const entry = manifest[source] ? source : candidates.length === 1 ? candidates[0] : null;
+  if (!entry) throw new Error(`Missing or ambiguous route build entry: ${source}`);
+  const visited = new Set(), scripts = new Set(), styles = new Set();
+  (function collect(key) {
+    if (visited.has(key)) return;
     visited.add(key);
-    const chunk=manifest[key];
-    if(!chunk)throw new Error(`Missing chunk: ${key}`);
+    const chunk = manifest[key];
+    if (!chunk) throw new Error(`Missing chunk: ${key}`);
     scripts.add(chunk.file);
-    (chunk.css||[]).forEach(file=>styles.add(file));
-    (chunk.imports||[]).forEach(collect);
-    // Never walk dynamicImports: these include deferred 3D and other routes.
-  }
-  collect(entry);
-  const tags=[...scripts].filter(file=>!template.includes(`href="/${file}"`)).map(file=>`<link rel="modulepreload" crossorigin href="/${escape(file)}">`);
-  tags.push(...[...styles].filter(file=>!template.includes(`href="/${file}"`)).map(file=>`<link rel="stylesheet" crossorigin href="/${escape(file)}">`));
-  const url=`https://nexatechinnovation.in/${route}`;
-  const fullTitle=route?`${title} | NexaTech Innovation`:`NexaTech Innovation | ${title}`;
-  let html=template.replace('</head>',`${tags.join('\n    ')}\n  </head>`)
-    .replace(/<title>[^<]*<\/title>/,`<title>${escape(fullTitle)}</title>`)
-    .replace(/(<link rel="canonical" href=")[^"]*/,`$1${url}`)
-    .replace(/(<meta property="og:url" content=")[^"]*/,`$1${url}`)
-    .replace(/(<meta property="og:title" content=")[^"]*/,`$1${escape(fullTitle)}`);
-  const directory=path.join(dist,route);
-  await mkdir(directory,{recursive:true});
-  await writeFile(path.join(directory,'index.html'),html);
+    (chunk.css || []).forEach((f) => styles.add(f));
+    (chunk.imports || []).forEach(collect); // never dynamicImports: deferred 3D and other routes
+  })(entry);
+  const fresh = (f) => !template.includes(`href="/${f}"`);
+  return [
+    ...[...scripts].filter(fresh).map((f) => `<link rel="modulepreload" crossorigin href="/${escape(f)}">`),
+    ...[...styles].filter(fresh).map((f) => `<link rel="stylesheet" crossorigin href="/${escape(f)}">`),
+  ];
 }
-// Netlify reads _redirects before netlify.toml, so each route is rewritten (200, no extra
-// round trip) to its own document instead of falling through to the Home-preloading SPA fallback.
-const rewrites=routes.filter(([route])=>route).flatMap(([route])=>[`/${route}  /${route}/index.html  200`,`/${route}/  /${route}/index.html  200`]);
-await writeFile(path.join(dist,'_redirects'),rewrites.join('\n')+'\n');
-console.log(`Prepared ${routes.length} route documents with targeted JS/CSS preloads.`);
+
+const documentFor = (route, source) =>
+  template.replace(SEO_BLOCK, renderHead(route)).replace('</head>', `${preloadsFor(source).join('\n    ')}\n  </head>`);
+
+// 1. Route documents
+for (const route of routes) {
+  const directory = route.path === '/' ? dist : path.join(dist, route.path.slice(1));
+  await mkdir(directory, { recursive: true });
+  await writeFile(path.join(directory, 'index.html'), documentFor(route, route.source));
+}
+
+// 2. Not-found document
+await writeFile(path.join(dist, '404.html'), documentFor(notFoundRoute, 'src/notfound.jsx'));
+
+// 3. Sitemap + robots
+const buildDate = new Date().toISOString();
+function lastModified(source) {
+  try {
+    // A page folder changes with its sections; a root-level page (src/Home.jsx) only with itself.
+    const target = path.dirname(source) === 'src' ? source : path.dirname(source);
+    const out = execFileSync('git', ['log', '-1', '--format=%cI', '--', target], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+    return out || buildDate;
+  } catch { return buildDate; }
+}
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${routes.filter((r) => !r.noindex).map((r) => `  <url>
+    <loc>${site.url}${r.path === '/' ? '/' : r.path}</loc>
+    <lastmod>${lastModified(r.source)}</lastmod>
+    <changefreq>${r.changefreq}</changefreq>
+    <priority>${r.priority.toFixed(1)}</priority>
+  </url>`).join('\n')}
+</urlset>
+`;
+await writeFile(path.join(dist, 'sitemap.xml'), sitemap);
+await writeFile(path.join(dist, 'robots.txt'), `User-agent: *
+Allow: /
+Disallow: /.netlify/
+
+Sitemap: ${site.url}/sitemap.xml
+`);
+
+// 4. Netlify redirects. Netlify reads _redirects before netlify.toml and matches
+// "/path" and "/path/" alike. Real files (assets, images, sitemap) are served first.
+const host = new URL(site.url).host;
+const lines = [
+  '# Generated by scripts/build-route-pages.mjs — edit src/seo/routes.js instead.',
+  `https://www.${host}/*  ${site.url}/:splat  301!`,
+  `http://www.${host}/*  ${site.url}/:splat  301!`,
+  ...legacyRedirects.map(([from, to]) => `${from}  ${to}  301!`),
+  ...routes.filter((r) => r.path !== '/').map((r) => `${r.path}  ${r.path}/index.html  200`),
+  '/*  /404.html  404',
+];
+await writeFile(path.join(dist, '_redirects'), lines.join('\n') + '\n');
+await rm(path.join(dist, '.vite'), { recursive: true, force: true }); // build manifest is not public
+
+console.log(`SEO: ${routes.length} route documents, 404.html, sitemap.xml (${routes.length} URLs), robots.txt, _redirects.`);

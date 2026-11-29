@@ -4,22 +4,6 @@ import aboutbannerone from '../New folder/aboutbanner1.jpg'
 
 const AboutHeroBanner = () => {
 
-  const aboutSchema = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "NexaTech Innovation",
-  "url": "https://nexatechinnovation.in/",
-  "description":
-    "IT service provider offering web development, mobile app development, custom software solutions, UI/UX design, SEO and digital marketing.",
-  "knowsAbout": [
-    "Web Development",
-    "App Development",
-    "Software Development",
-    "UI/UX Design",
-    "SEO",
-    "Digital Marketing"
-  ]
-};
 
 
   return (
@@ -29,10 +13,6 @@ const AboutHeroBanner = () => {
 
     <section className="about-hero-section py-5 py-lg-6" style={{marginTop:'60px'}}>
       
-    <script
-  type="application/ld+json"
-  dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutSchema) }}
-/>
       <div className="container position-relative">
         {/* subtle background glow */}
         <div className="about-hero-glow" />

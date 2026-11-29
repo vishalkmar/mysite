@@ -100,8 +100,7 @@ export default function ProductExperience({kind}) {
   const config=productPages[kind];
   useEffect(()=>{
     document.documentElement.classList.add('product-experience-active');
-    const previous=document.title;document.title=`${config.label} | NexaTech Innovation`;
-    return()=>{document.documentElement.classList.remove('product-experience-active');document.title=previous;};
+    return()=>{document.documentElement.classList.remove('product-experience-active');};
   },[config]);
   return <main className="px-page" style={{'--px-accent':config.accent}}>
     <Showcase config={config}/><Categories config={config}/><Technology config={config}/><Work config={config}/>

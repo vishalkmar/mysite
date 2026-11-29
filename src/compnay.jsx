@@ -12,22 +12,6 @@ import SectionHeading from "./Ui/SectionHeading";
 import useReveal from "./Ui/useReveal";
 import "./compnay.css";
 
-const companyIntroSchema = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: "NexaTech Innovation",
-  url: "https://nexatechinnovation.in/",
-  description:
-    "IT service provider offering web development, mobile app development, UI/UX design, SEO, digital marketing and branding.",
-  knowsAbout: [
-    "Web Development",
-    "Mobile App Development",
-    "UI/UX Design",
-    "SEO",
-    "Digital Marketing",
-    "Brand Identity",
-  ],
-};
 
 const gallery = [
   { src: one, label: "Open studio", tag: "Where ideas start" },
@@ -59,10 +43,6 @@ const CompanyIntro = () => {
       />
 
       <section className="nx-company" ref={ref} aria-label="About NexaTech Innovation">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(companyIntroSchema) }}
-        />
 
         <div className="nx-company__grid">
           <div className="nx-company__gallery">

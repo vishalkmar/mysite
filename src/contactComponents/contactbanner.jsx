@@ -83,30 +83,6 @@ const ContactUsBanner = () => {
     });
   }, []);
 
-  const contactSchema = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "NexaTech Innovation",
-  "url": "https://nexatechinnovation.in/",
-  "email": "mailto:vk722413@gmail.com",
-  "telephone": "+91-9540792427",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "R-11 Welcome Shahdara",
-    "addressLocality": "North East Delhi",
-    "postalCode": "110053",
-    "addressCountry": "IN"
-  },
-  "contactPoint": [
-    {
-      "@type": "ContactPoint",
-      "contactType": "customer support",
-      "telephone": "+91-9540792427",
-      "email": "vk722413@gmail.com",
-      "availableLanguage": ["English", "Hindi"]
-    }
-  ]
-};
 
 
   return (
@@ -118,11 +94,7 @@ const ContactUsBanner = () => {
         overflow: 'hidden',
         marginTop: '60px'
       }}
-    ><script
-  type="application/ld+json"
-  dangerouslySetInnerHTML={{ __html: JSON.stringify(contactSchema) }}
-/>
-      {/* Gradient Overlay */}
+    >      {/* Gradient Overlay */}
       <div
         className="position-absolute top-0 start-0 w-100 h-100"
         style={{

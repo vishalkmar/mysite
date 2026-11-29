@@ -2,21 +2,6 @@ import ScrollMarquee from "./ApexUI-Kit/ScrollMarquee/ScrollMarquee.jsx";
 import "./homeTwo/HomeTwo.css";
 import "./homeTwo/HomeOneSections.css";
 
-const statsSchema = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: "NexaTech Innovation",
-  url: "https://nexatechinnovation.in/",
-  knowsAbout: [
-    "Web Development",
-    "Mobile App Development",
-    "Software Development",
-    "UI/UX Design",
-    "SEO",
-    "Digital Marketing",
-  ],
-  numberOfEmployees: { "@type": "QuantitativeValue", value: "10" },
-};
 
 /* Bento grid: one feature image + alternating stat and image tiles. */
 const tiles = [
@@ -31,10 +16,6 @@ const tiles = [
 /* Rendered inside <HomeTwoScope> on the home page, so h2-* styles and [data-reveal] motion apply. */
 const NexaStatsSection = () => (
   <section className="h1-stats" aria-labelledby="h1-stats-title">
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(statsSchema) }}
-    />
 
     <ScrollMarquee />
 

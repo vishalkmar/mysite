@@ -43,8 +43,9 @@ export default function ServiceHero({
       {background && <div className="svh__bg">{background}</div>}
       <div className="svh__shade" aria-hidden="true" />
       <div className="svh__inner">
-        {eyebrow && <p className="svh__eyebrow"><span aria-hidden="true" />{eyebrow}</p>}
+        {/* The eyebrow carries the page's primary keyword, so it is part of the H1. */}
         <h1 className="svh__title">
+          {eyebrow && <span className="svh__eyebrow"><span aria-hidden="true" />{eyebrow}</span>}
           <span className="svh__line">{title}</span>
           {accent && <span className="svh__line svh__line--accent">{accent}</span>}
         </h1>

@@ -23,37 +23,11 @@ import useHomeTwoDocument from "./homeTwo/useHomeTwoDocument";
 
 function Home() {
   useHomeTwoDocument();
-  const orgSchema = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "NexaTech Innovation",
-    alternateName: [
-      "NexaTechInnovation",
-      "Nexa Tech Innovation",
-      "Nexa tech innovation",
-      "nexa tech innovation",
-      "nexatech innovation",
-      "nexatechinnovation",
-      "Nexatechinnovation",
-      "Nexatech Innovation",
-    ],
-    url: "https://nexatechinnovation.in/",
-    sameAs: [
-      "https://www.linkedin.com/....",
-      "https://www.instagram.com/....",
-    ],
-  };
 
   // cosnt [darkMode, setDarkMode] = useState(true);
 
   return (
     <>
-      <script
-        id="org-schema"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }}
-      />
-
       <Header />
       <HomeBanner />
       <section className="home-particle-brand" aria-label="NexaTech Innovation" data-pause-pointer-effects>

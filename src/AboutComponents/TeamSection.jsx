@@ -53,26 +53,6 @@ const teamMembers = [
 
 const TeamCarousel = () => {
 
-  const teamSchema = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "NexaTech Innovation",
-  "url": "https://nexatechinnovation.in/",
-  "description":
-    "IT service provider offering web development, mobile app development, custom software solutions, UI/UX design, SEO and digital marketing.",
-  "employee": teamMembers.map((m) => ({
-    "@type": "Person",
-    "name": m.name,
-    "jobTitle": m.role,
-    "description": m.bio,
-    "knowsAbout": [m.specialization],
-    "worksFor": {
-      "@type": "Organization",
-      "name": "NexaTech Innovation",
-      "url": "https://nexatechinnovation.in/"
-    }
-  }))
-};
 
   const [activeIndex, setActiveIndex] = useState(2);
   const len = teamMembers.length;
@@ -127,10 +107,6 @@ const TeamCarousel = () => {
         className="reviews-wrapper"
         style={{ backgroundColor: "var(--site-bg)", color: "#0f172a" }}
       >
-         <script
-  type="application/ld+json"
-  dangerouslySetInnerHTML={{ __html: JSON.stringify(teamSchema) }}
-/>
         <div className="reviews-inner">
           <h2 className="team-title">
             Meet Our Core Team

@@ -25,9 +25,28 @@
   [headers.values]
     Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
 
-# Single-page app: let React Router handle every route (fixes 404 on refresh / direct links).
-# Real files (assets, sitemap.xml, robots.txt, /projects/*.webp) and /.netlify/functions/* are served first.
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
+# Security headers for every response.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+# Route HTML is regenerated on every deploy: always revalidate.
+[[headers]]
+  for = "/*/index.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/sitemap.xml"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+    Content-Type = "application/xml; charset=utf-8"
+
+# Routing lives in dist/_redirects (generated from src/seo/routes.js by
+# scripts/build-route-pages.mjs): www -> apex 301s, legacy 301s, one rewrite per page,
+# and a real 404 status for unknown URLs (no soft 404s).
