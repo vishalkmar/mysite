@@ -10,6 +10,23 @@
     </script>
 
     <meta charset="UTF-8" />
+    <script>
+      if (!window.__NEXA_PRERENDER__ && ['/', '/index.html', '/hometwo'].includes(location.pathname) && !location.hash && new URLSearchParams(location.search).get('intro') !== 'skip') {
+        document.documentElement.classList.add('cave-intro-active');
+      }
+    </script>
+    <style>
+      #cave-intro { display: none; }
+      html.cave-intro-active, .cave-intro-active body { overflow: hidden !important; }
+      .cave-intro-active #root { visibility: hidden; }
+      .cave-intro-active #cave-intro { display: block; position: fixed; inset: 0; z-index: 2147483647; background: #030813; color: #eefaff; font-family: Arial, sans-serif; }
+      #cave-intro iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+      #cave-intro > p { position: absolute; top: 44%; width: 100%; text-align: center; pointer-events: none; }
+      #cave-intro:has(iframe) > p { display: none; }
+      #cave-intro > button { position: absolute; top: max(6px, env(safe-area-inset-top)); right: max(6px, env(safe-area-inset-right)); padding: 5px 8px; min-height: 28px; border: 1px solid #a5c7dc35; border-radius: 6px; background: #03081399; color: #acc1cf; font-size: 11px; line-height: 16px; cursor: pointer; }
+      #cave-intro > button:hover { color: #eefaff; border-color: #a5c7dc80; }
+      #cave-intro > button:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+    </style>
 
     <!-- Viewport -->
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -68,6 +85,10 @@
   </head>
 
   <body>
+    <div id="cave-intro" role="dialog" aria-modal="true" aria-label="NexaTech guided introduction">
+      <p>Entering the innovation lab…</p>
+      <button type="button">Skip intro</button>
+    </div>
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WS9WBKNJ" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>

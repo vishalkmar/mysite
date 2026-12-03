@@ -1,0 +1,24 @@
+NexaTech cave tour - current narration
+
+Generate one separate audio file per board. Keep the stage number in each filename.
+
+stage-0 - Entrance
+Welcome to NexaTech Innovation. Follow me through our innovation lab.
+
+stage-1 - App Development
+Our mobile app team builds Android and iOS experiences with reliable backends and scalable architecture.
+
+stage-2 - Web Development
+We build fast, secure websites and web applications with modern technology.
+
+stage-3 - UI / UX Design
+Our design team creates responsive interfaces, prototypes and intuitive user experiences.
+
+stage-4 - Digital Marketing
+Our digital marketing services help brands improve visibility, generate leads and grow.
+
+stage-5 - Software Design & IT
+We create custom software, automation and IT solutions for your business.
+
+stage-6 - Innovation Hub / Exit
+Thank you for exploring NexaTech. Follow the portal to our website.

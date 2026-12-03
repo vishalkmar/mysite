@@ -13,5 +13,8 @@ const seoHead = () => ({
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), seoHead()],
-  build: { manifest: true },
+  build: {
+    manifest: true,
+    rollupOptions: { input: { main: 'index.html', cave: 'cave/index.html' } },
+  },
 })

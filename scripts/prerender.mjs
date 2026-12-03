@@ -59,6 +59,8 @@ if (!browser) {
 const PRERENDER_CSS = '<style id="prerender-css">html:not(.app-ready) #root *,html:not(.app-ready) #root *::before,html:not(.app-ready) #root *::after{animation:none!important;transition:none!important}</style>';
 
 const context = await browser.newContext({ viewport: { width: 1366, height: 900 }, reducedMotion: 'reduce', serviceWorkers: 'block' });
+// Capture the real landing page, without running the visitor's 3D introduction.
+await context.addInitScript(() => { window.__NEXA_PRERENDER__ = true; });
 // No analytics hits from the build, and no third-party calls except fonts.
 await context.route('**/*', (route) => {
   const url = new URL(route.request().url());
