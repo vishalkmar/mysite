@@ -15,11 +15,6 @@
 .seo-link{color:var(--ink)!important;font-size:14.5px;border-bottom:1px solid #75849a;padding:6px 0}
 .seo-link:hover{color:var(--cyan)!important;border-color:var(--cyan)}
 
-/* 0. WovenCloth (ThreeUI washi noren) */
-.seo-noren{width:min(1240px,86%);margin:90px auto 0}
-.seo-noren .shader-frame{position:relative;width:100%;aspect-ratio:16/8.5;border-radius:28px;overflow:hidden;background:#0d0a07;border:1px solid #ffffff14;box-shadow:0 50px 110px -60px #000}
-@media(max-width:640px){.seo-noren{width:calc(100% - 36px);margin-top:60px}.seo-noren .shader-frame{aspect-ratio:1/1;border-radius:20px}}
-
 /* 1. SERP simulator */
 .seo-serp{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center;padding:120px 0 60px}
 .seo-serp__copy>p:not(.seo-kicker){color:var(--soft);font-size:16.5px;line-height:1.75;margin-top:24px!important;max-width:480px}

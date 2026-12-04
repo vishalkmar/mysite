@@ -1,39 +1,10 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { Search, Mic, ArrowRight, ArrowUpRight, Check, AlertTriangle, Wrench, Globe, Plus, MapPin, FileText, Link2, Gauge } from "lucide-react";
 import { SiGooglesearchconsole, SiGoogleanalytics, SiGoogletagmanager, SiSemrush, SiYoast, SiGoogle } from "react-icons/si";
 import SectionHeading from "../../Ui/SectionHeading";
 import useReveal from "../../Ui/useReveal";
-import { WovenCloth } from "../../shaders/woven-cloth/WovenCloth";
-import "../../shaders/threeui.css";
 import "./seoExperience.css";
-
-/* ---------- 0. ThreeUI WovenCloth — Washi Noren ----------
-   Mounted only when the section nears the viewport: the cloth loads three.js r160
-   from a CDN inside its own sandboxed iframe, so it never slows the first paint. */
-function NorenShowcase() {
-  const ref = useRef(null);
-  const [show, setShow] = useState(false);
-  useEffect(() => {
-    const io = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) { setShow(true); io.disconnect(); } }, { rootMargin: "300px" });
-    io.observe(ref.current);
-    return () => io.disconnect();
-  }, []);
-  return (
-    <section className="seo-noren" ref={ref} aria-label="Washi noren — woven cloth animation">
-      <div className="shader-frame">
-        {show && (
-          <WovenCloth
-            variant="washi"
-            hue={0}
-            saturation={1.00}
-            brightness={1.00}
-          />
-        )}
-      </div>
-    </section>
-  );
-}
 
 /* ---------- 1. Search result simulator ---------- */
 const competitors = [
@@ -278,7 +249,6 @@ function FaqAndCta() {
 export default function SeoExperience() {
   return (
     <main className="seo-x">
-      <NorenShowcase />
       <SerpSimulator />
       <Pillars />
       <Audit />
