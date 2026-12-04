@@ -5,7 +5,8 @@ const SplashCursor = lazy(() => import("./cursurs/SplashCursor"));
 const GlobalDotParticles = lazy(() => import("./ButtonClick"));
 
 // These pages run ApexUI FluidCursor instead (see ./cursurs/RouteCursorEffects.jsx).
-const FLUID_CURSOR_ROUTES = ["/seo", "/socialmediamarketing", "/contentmarketing", "/digitalmarketing"];
+// Empty: marketing pages use the same light SplashCursor as Home and Contact.
+const FLUID_CURSOR_ROUTES = [];
 
 // Full-screen WebGL fluid + click particles only make sense with a mouse, and they are the
 // heaviest thing on the page: skip them on touch devices and low-end hardware.

@@ -83,7 +83,8 @@ export function createAboutCharacter(host, { getChapter, onStatus }) {
       const waving = !still && time < waveUntil;
       const celebrating = chapter === 3 && time - chapterSince < (actions.cheer?.getClip().duration || 8);
       const motion = chapter === 3 && !celebrating ? 'idle' : shot.motion;
-      play(still ? 'idle' : waving ? 'wave' : moving && chapter === 0 ? 'walk' : motion);
+      // Mei stays in place in the hero (no walking when the page scrolls).
+      play(still ? 'idle' : waving ? 'wave' : motion);
       if (!paused) mixer.update(dt);
       const turn = still ? shot.turn : waving ? -.08 : shot.turn + pointerX * .09 + (moving ? direction * .12 : 0);
       avatar.rotation.y = THREE.MathUtils.damp(avatar.rotation.y, turn, 5, dt || 1);

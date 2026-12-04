@@ -7,7 +7,8 @@ const FluidCursor = lazy(() => import("../../ApexUI-Kit/FluidCursor/FluidCursor.
 const CursorTrail = lazy(() => import("../../ApexUI-Kit/CursorTrail/CursorTrail.jsx"));
 
 // Keep in sync with FLUID_CURSOR_ROUTES in ../GlobalPointerEffects.jsx
-const FLUID_CURSOR_ROUTES = ["/seo", "/socialmediamarketing", "/contentmarketing", "/digitalmarketing"];
+// Marketing pages now use the lighter global SplashCursor (same as Home and Contact).
+const FLUID_CURSOR_ROUTES = [];
 const TRAIL_ROUTES = ["/about"];
 
 /*
