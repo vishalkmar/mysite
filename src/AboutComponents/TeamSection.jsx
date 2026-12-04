@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import TypedText from "./TypedText";
 
 const teamMembers = [
   {
@@ -86,16 +87,16 @@ const TeamCarousel = () => {
 />
 
       </div>
-      <h3
+      <TypedText as="h3"
         className="review-name"
         style={{ fontFamily: "Orbitron, system-ui, sans-serif", fontSize: "2rem" }}
       >
         {member.name}
-      </h3>
-      <p className="review-role">{member.role}</p>
+      </TypedText>
+      <TypedText as="p" className="review-role">{member.role}</TypedText>
       {/* ye 2 fields mobile (<600px) par hide hongi */}
-      <p className="review-service">{member.specialization}</p>
-      <p className="review-text">“{member.bio}”</p>
+      <TypedText as="p" className="review-service">{member.specialization}</TypedText>
+      <TypedText as="p" className="review-text">“{member.bio}”</TypedText>
     </article>
   );
 
@@ -108,14 +109,14 @@ const TeamCarousel = () => {
         style={{ backgroundColor: "var(--site-bg)", color: "#0f172a" }}
       >
         <div className="reviews-inner">
-          <h2 className="team-title">
+          <TypedText as="h2" className="team-title">
             Meet Our Core Team
-          </h2>
-          <p className="reviews-subtitle">
+          </TypedText>
+          <TypedText as="p" className="reviews-subtitle">
   Meet the team at <span className="accent">NexaTech Innovation</span> —
   web developers, mobile app engineers, UI/UX designers and SEO specialists
   delivering scalable digital products for businesses.
-</p>
+</TypedText>
 
           <div className="reviews-carousel">
             <button className="nav-btn nav-btn-prev" onClick={handlePrev}>
