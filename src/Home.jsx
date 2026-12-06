@@ -3,7 +3,7 @@ import Header from "./header";
 import HomeBanner from "./HomeBanner";
 import ServicesSection from "./serviceSection";
 import ClientReviews from "./clientReview";
-import CompanyIntro from "./compnay";
+import BuildShowcase from "./Ui/BuildShowcase";
 import Footer from "./footer";
 const InfiniteZoomGallery = lazy(() => import("./Ui/InfiniteZoomGallery"));
 const DomeGallery = lazy(() => import("./Ui/DomegaGallery"));
@@ -39,7 +39,7 @@ function Home() {
       </section>
       <HomeTwoScope>
         <HomeTwoHero HeadingTag="h2" />
-        <HomeTwoStory withProcess={false} />
+        <HomeTwoStory withProcess={false} beforeServices={<BuildShowcase />} />
       </HomeTwoScope>
 
       <SectionHeading
@@ -73,7 +73,6 @@ function Home() {
 
 
 
-      <CompanyIntro />
    
       <ClientReviews />
 

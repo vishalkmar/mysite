@@ -1,0 +1,9 @@
+/* Web → app build showcase: studios keep their own full size and responsive layout */
+.bs { position: relative; height: 300vh; --bs-top: 92px; }
+.bs-sticky {
+  position: sticky; top: var(--bs-top);
+  height: calc(100vh - var(--bs-top));
+  overflow: hidden;
+}
+.bs-panel { position: absolute; top: 0; left: 0; right: 0; will-change: transform, opacity; }
+.bs-panel.is-hidden { pointer-events: none; }

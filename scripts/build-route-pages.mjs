@@ -23,7 +23,7 @@ const escape = (v) => v.replaceAll('&', '&amp;').replaceAll('"', '&quot;').repla
 const SEO_BLOCK = /<!--seo:start-->[\s\S]*?<!--seo:end-->/;
 if (!SEO_BLOCK.test(template)) throw new Error('index.html is missing the <!--seo--> placeholder');
 
-function preloadsFor(source) {
+function preloadsFor(source, deferForIntro = false) {
   // Rollup may represent a shared dynamic facade (e.g. Home) by its chunk name.
   const candidates = Object.keys(manifest).filter((k) => manifest[k].isDynamicEntry && manifest[k].name === path.basename(source, '.jsx'));
   const entry = manifest[source] ? source : candidates.length === 1 ? candidates[0] : null;
@@ -39,10 +39,16 @@ function preloadsFor(source) {
     (chunk.imports || []).forEach(collect); // never dynamicImports: deferred 3D and other routes
   })(entry);
   const fresh = (f) => !template.includes(`href="/${f}"`);
-  return [
+  const links = [
     ...[...scripts].filter(fresh).map((f) => `<link rel="modulepreload" crossorigin href="/${escape(f)}">`),
     ...[...styles].filter(fresh).map((f) => `<link rel="stylesheet" crossorigin href="/${escape(f)}">`),
   ];
+  // The intro owns the initial network budget on its entry routes. Dynamic
+  // imports warm these chunks after the guide loads; direct/skip visits retain
+  // their normal preload behavior, including during static prerendering.
+  return deferForIntro
+    ? [`<script>if (!document.documentElement.classList.contains('cave-intro-active')) document.head.insertAdjacentHTML('beforeend', ${JSON.stringify(links.join(''))});</script>`]
+    : links;
 }
 
 /*
@@ -62,7 +68,7 @@ const SHELL_CSS = `<style id="ssr-shell-css">.ssr-shell{min-height:100svh;displa
 const documentFor = (route, source) =>
   template
     .replace(SEO_BLOCK, renderHead(route))
-    .replace('</head>', `${preloadsFor(source).join('\n    ')}\n    ${SHELL_CSS}\n  </head>`)
+    .replace('</head>', `${preloadsFor(source, ['/', '/hometwo'].includes(route.path)).join('\n    ')}\n    ${SHELL_CSS}\n  </head>`)
     .replace('<div id="root"></div>', `<div id="root">${shellFor(route)}</div>`);
 
 // 1. Route documents

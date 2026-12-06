@@ -3,12 +3,15 @@ import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 
 const origin = process.argv[2] || 'http://127.0.0.1:5173';
+const male = process.argv[3] === 'male';
+const audioPrefix = `/cave/audio/${male ? 'male/' : ''}`;
 const browser = await chromium.launch({ channel: 'chrome', headless: true, args: ['--autoplay-policy=user-gesture-required'] });
 try {
   const page = await browser.newPage({ viewport: { width: 1200, height: 800 }, reducedMotion: 'reduce' });
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
-  await page.addInitScript(() => {
+  await page.addInitScript(({ male }) => {
+    if (window === window.top) localStorage.setItem('nexa:cave:next-guide', male ? '2' : '0');
     window.voiceStarts = [];
     const originalPlay = HTMLMediaElement.prototype.play;
     HTMLMediaElement.prototype.play = function () {
@@ -18,7 +21,7 @@ try {
         window.voiceStarts.push({ src: player.currentSrc, at: performance.now() });
       });
     };
-  });
+  }, { male });
   await page.goto(origin, { waitUntil: 'domcontentloaded' });
   const frame = await (await page.waitForSelector('#cave-intro iframe')).contentFrame();
   await frame.waitForFunction(() => document.querySelector('#guide-status').textContent.includes('Your lab guide'), null, { timeout: 60000 });
@@ -34,6 +37,7 @@ try {
     await near(stage, stage === 6 ? -.22 : .22);
     await started(stage);
     assert.equal(await frame.evaluate(() => window.narrationPlayer.paused), false);
+    assert.ok((await frame.evaluate(() => window.narrationPlayer.src)).includes(audioPrefix), 'voice matches character gender on every board');
     console.log(`PASS: board ${stage} narration plays near its anchor`);
   }
   await near(2);
@@ -57,7 +61,7 @@ try {
   console.log('PASS: narration survives scroll jitter and replays when revisiting from either direction');
 
   // A slow old request must never play after the visitor has reached a new board.
-  await page.route('**/cave/audio/stage-3.wav', async route => {
+  await page.route(`**${audioPrefix}stage-3.wav`, async route => {
     await new Promise(resolve => setTimeout(resolve, 1800));
     await route.continue().catch(() => {});
   });

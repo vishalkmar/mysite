@@ -43,23 +43,20 @@ const InfiniteZoomGallery = ({ isDarkMode, active = true }) => {
   const COL_WIDTH = TUNNEL_WIDTH / FLOOR_COLS;
   const ROW_HEIGHT = TUNNEL_HEIGHT / WALL_ROWS;
 
-  // Unsplash images
+  // Our own work (homepage screenshots, 720px versions)
   const imageUrls = [
-    "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=600&fit=crop",
-    "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?q=80&w=600&fit=crop",
-    "https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=600&fit=crop",
-    "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=600&fit=crop",
-    "https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=600&fit=crop",
-    "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=600&fit=crop",
-    "https://images.unsplash.com/photo-1488161628813-99c974c76949?q=80&w=600&fit=crop",
-    "https://images.unsplash.com/photo-1521119989659-a83eee488058?q=80&w=600&fit=crop",
-    "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=600&fit=crop",
-    "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=600&fit=crop",
-    "https://images.unsplash.com/photo-1664575602276-acd073f104c1?q=80&w=600&fit=crop",
-    "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=600&fit=crop",
-    "https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=600&fit=crop",
-    "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?q=80&w=600&fit=crop",
+    "/projects/xclusive-oman-720.webp",
+    "/projects/shri-yamuna-infra-720.webp",
+    "/projects/devshay-healthcare-720.webp",
+    "/projects/callingkaro-720.webp",
+    "/projects/holidays-seychelles-720.webp",
+    "/projects/reconnct-720.webp",
+    "/projects/cyphermind-ai-720.webp",
+    "/projects/talklink-720.webp",
+    "/projects/global-india-720.webp",
   ];
+  // Cycle through the projects so every one keeps showing up
+  const imgCursorRef = useRef(0);
 
   // Helper: Populate images in a segment
   const populateImages = (group, w, h, d) => {
@@ -67,8 +64,10 @@ const InfiniteZoomGallery = ({ isDarkMode, active = true }) => {
     const cellMargin = 0.4;
 
     const addImg = (pos, rot, wd, ht) => {
-      const url = imageUrls[Math.floor(Math.random() * imageUrls.length)];
-      const geom = new THREE.PlaneGeometry(wd - cellMargin, ht - cellMargin);
+      const url = imageUrls[imgCursorRef.current++ % imageUrls.length];
+      const planeW = wd - cellMargin;
+      const planeH = ht - cellMargin;
+      const geom = new THREE.PlaneGeometry(planeW, planeH);
       const mat = new THREE.MeshBasicMaterial({
         transparent: true,
         opacity: 0,
@@ -84,8 +83,22 @@ const InfiniteZoomGallery = ({ isDarkMode, active = true }) => {
       }
       texturesRef.current.get(url).ready.then((tex) => {
         if (!tex || disposedRef.current || mat.userData.disposed) return;
-        tex.minFilter = THREE.LinearFilter;
-        mat.map = tex;
+        // Cover-fit: crop the screenshot to the slab's aspect instead of stretching it.
+        // The clone shares the image source, so the GPU uploads it only once.
+        const map = tex.clone();
+        map.colorSpace = THREE.SRGBColorSpace;
+        map.minFilter = THREE.LinearFilter;
+        const imgAspect = tex.image.width / tex.image.height;
+        const planeAspect = planeW / planeH;
+        if (imgAspect > planeAspect) {
+          map.repeat.set(planeAspect / imgAspect, 1);
+          map.offset.set((1 - map.repeat.x) / 2, 0);
+        } else {
+          // keep the top of the page (hero/nav) rather than the middle
+          map.repeat.set(1, imgAspect / planeAspect);
+          map.offset.set(0, 1 - map.repeat.y);
+        }
+        mat.map = map;
         mat.needsUpdate = true;
         gsap.to(mat, { opacity: 0.85, duration: 1 });
       });
@@ -97,15 +110,16 @@ const InfiniteZoomGallery = ({ isDarkMode, active = true }) => {
       group.add(m);
     };
 
+    // Floor & ceiling slabs span two columns so landscape screenshots read well
     // Floor
     let lastFloorIdx = -999;
-    for (let i = 0; i < FLOOR_COLS; i++) {
-      if (i > lastFloorIdx + 1) {
+    for (let i = 0; i < FLOOR_COLS - 1; i++) {
+      if (i > lastFloorIdx + 2) {
         if (Math.random() > 0.8) {
           addImg(
-            new THREE.Vector3(-w + i * COL_WIDTH + COL_WIDTH / 2, -h, -d / 2),
+            new THREE.Vector3(-w + i * COL_WIDTH + COL_WIDTH, -h, -d / 2),
             new THREE.Euler(-Math.PI / 2, 0, 0),
-            COL_WIDTH,
+            COL_WIDTH * 2,
             d
           );
           lastFloorIdx = i;
@@ -115,13 +129,13 @@ const InfiniteZoomGallery = ({ isDarkMode, active = true }) => {
 
     // Ceiling
     let lastCeilIdx = -999;
-    for (let i = 0; i < FLOOR_COLS; i++) {
-      if (i > lastCeilIdx + 1) {
+    for (let i = 0; i < FLOOR_COLS - 1; i++) {
+      if (i > lastCeilIdx + 2) {
         if (Math.random() > 0.88) {
           addImg(
-            new THREE.Vector3(-w + i * COL_WIDTH + COL_WIDTH / 2, h, -d / 2),
+            new THREE.Vector3(-w + i * COL_WIDTH + COL_WIDTH, h, -d / 2),
             new THREE.Euler(Math.PI / 2, 0, 0),
-            COL_WIDTH,
+            COL_WIDTH * 2,
             d
           );
           lastCeilIdx = i;
@@ -213,6 +227,110 @@ const InfiniteZoomGallery = ({ isDarkMode, active = true }) => {
     return group;
   };
 
+  // Helper: NexaTech banner that closes off the far end of the tunnel
+  const END_DIST = 60; // how far ahead of the camera the banner sits
+  const createEndBanner = () => {
+    const W = 1536;
+    const H = 1024; // same 3:2 ratio as the tunnel cross-section
+    const canvas = document.createElement("canvas");
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext("2d");
+    const texture = new THREE.CanvasTexture(canvas);
+    texture.colorSpace = THREE.SRGBColorSpace;
+
+    const logo = new Image();
+    logo.src = "/projects/nexa-mark.png";
+
+    const draw = () => {
+      const font = getComputedStyle(document.body).fontFamily || "sans-serif";
+      ctx.clearRect(0, 0, W, H);
+
+      const bg = ctx.createRadialGradient(W / 2, H * 0.45, 40, W / 2, H / 2, W * 0.65);
+      bg.addColorStop(0, "#0f3266");
+      bg.addColorStop(0.55, "#07142b");
+      bg.addColorStop(1, "#030814");
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.fillStyle = "rgba(130,190,255,0.12)";
+      for (let x = 24; x < W; x += 48) for (let y = 24; y < H; y += 48) ctx.fillRect(x, y, 3, 3);
+
+      ctx.strokeStyle = "rgba(54,139,255,0.55)";
+      ctx.lineWidth = 4;
+      ctx.strokeRect(18, 18, W - 36, H - 36);
+
+      ctx.textAlign = "center";
+      ctx.textBaseline = "alphabetic";
+
+      // logo badge
+      const s = 170;
+      const lx = W / 2 - s / 2;
+      const ly = 120;
+      ctx.save();
+      ctx.shadowColor = "rgba(54,139,255,0.6)";
+      ctx.shadowBlur = 50;
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath();
+      ctx.roundRect(lx, ly, s, s, 42);
+      ctx.fill();
+      ctx.restore();
+      if (logo.complete && logo.naturalWidth) ctx.drawImage(logo, lx + 14, ly + 14, s - 28, s - 28);
+
+      ctx.fillStyle = "#f4f6fa";
+      ctx.font = `700 168px ${font}`;
+      ctx.letterSpacing = "-6px";
+      ctx.fillText("NEXATECH", W / 2, 470);
+
+      ctx.fillStyle = "#82d8ff";
+      ctx.font = `600 40px ${font}`;
+      ctx.letterSpacing = "20px";
+      ctx.fillText("INNOVATION", W / 2 + 10, 540);
+
+      ctx.fillStyle = "rgba(255,255,255,0.14)";
+      ctx.fillRect(W / 2 - 120, 590, 240, 3);
+
+      ctx.fillStyle = "#d6e2f0";
+      ctx.font = `500 64px ${font}`;
+      ctx.letterSpacing = "-1px";
+      ctx.fillText("Your project could be next.", W / 2, 700);
+
+      // CTA pill
+      const label = "Let's build it together  →";
+      ctx.font = `600 40px ${font}`;
+      ctx.letterSpacing = "0px";
+      const pw = ctx.measureText(label).width + 110;
+      ctx.save();
+      ctx.shadowColor = "rgba(54,139,255,0.7)";
+      ctx.shadowBlur = 40;
+      ctx.fillStyle = "#368bff";
+      ctx.beginPath();
+      ctx.roundRect(W / 2 - pw / 2, 768, pw, 92, 46);
+      ctx.fill();
+      ctx.restore();
+      ctx.fillStyle = "#ffffff";
+      ctx.fillText(label, W / 2, 828);
+
+      ctx.fillStyle = "#6f82a3";
+      ctx.font = `500 28px ${font}`;
+      ctx.letterSpacing = "8px";
+      ctx.fillText("WEBSITES · APPS · BRANDS · GROWTH", W / 2, 950);
+
+      texture.needsUpdate = true;
+    };
+
+    draw();
+    logo.onload = () => { if (!disposedRef.current) draw(); };
+    document.fonts?.ready.then(() => { if (!disposedRef.current) draw(); });
+
+    const mesh = new THREE.Mesh(
+      new THREE.PlaneGeometry(TUNNEL_WIDTH, TUNNEL_HEIGHT),
+      new THREE.MeshBasicMaterial({ map: texture })
+    );
+    mesh.position.z = -END_DIST;
+    return mesh;
+  };
+
   // --- INITIAL SETUP ---
   useEffect(() => {
     if (!canvasRef.current || !containerRef.current) return;
@@ -243,10 +361,17 @@ const InfiniteZoomGallery = ({ isDarkMode, active = true }) => {
     let completedPin = false;
     const originalHtmlOverflow = document.documentElement.style.overflow;
     const originalBodyOverflow = document.body.style.overflow;
-    const lockPage = () => {
+    const MIN_PIN_MS = 1500; // the gallery holds the page at least this long
+    const MAX_STEP = 120; // cap per wheel/touch event so a fast flick can't skip the tunnel
+    let pinnedAt = 0;
+    const canLeaveForward = () =>
+      virtualScrollRef.current >= PIN_DISTANCE && performance.now() - pinnedAt >= MIN_PIN_MS;
+    const lockPage = (snapTop = window.scrollY) => {
       if (isPinnedRef.current) return;
       isPinnedRef.current = true;
-      pinYRef.current = window.scrollY;
+      pinnedAt = performance.now();
+      pinYRef.current = snapTop;
+      window.scrollTo({ top: snapTop, behavior: "instant" });
 
       document.documentElement.style.overflow = "hidden";
       document.body.style.overflow = "hidden";
@@ -279,19 +404,22 @@ const InfiniteZoomGallery = ({ isDarkMode, active = true }) => {
       if (e.deltaY < 0 && virtualScrollRef.current <= 0) {
         completedPin = true;
         unlockPage();
-        window.scrollTo(0, pinYRef.current - 1);
+        window.scrollTo({ top: pinYRef.current - 1, behavior: "instant" });
         return;
       }
-      virtualScrollRef.current += e.deltaY;
+      // deltaMode 1 = lines (some mice/Firefox): convert to pixels
+      const delta = e.deltaMode === 1 ? e.deltaY * 40 : e.deltaY;
+      virtualScrollRef.current += Math.max(-MAX_STEP, Math.min(MAX_STEP, delta));
       if (virtualScrollRef.current < 0) virtualScrollRef.current = 0;
+      virtualScrollRef.current = Math.min(virtualScrollRef.current, PIN_DISTANCE);
 
       scrollPosRef.current = baseOffsetRef.current + virtualScrollRef.current;
 
-      // ✅ unpin after enough gallery scroll
-      if (virtualScrollRef.current >= PIN_DISTANCE) {
+      // ✅ unpin after enough gallery scroll (and a minimum hold time)
+      if (canLeaveForward()) {
         completedPin = true;
         unlockPage();
-        window.scrollTo(0, pinYRef.current + 1);
+        window.scrollTo({ top: pinYRef.current + 1, behavior: "instant" });
       }
     };
 
@@ -314,18 +442,19 @@ const InfiniteZoomGallery = ({ isDarkMode, active = true }) => {
       if (delta < 0 && virtualScrollRef.current <= 0) {
         completedPin = true;
         unlockPage();
-        window.scrollTo(0, pinYRef.current - 1);
+        window.scrollTo({ top: pinYRef.current - 1, behavior: "instant" });
         return;
       }
-      virtualScrollRef.current += delta;
+      virtualScrollRef.current += Math.max(-MAX_STEP, Math.min(MAX_STEP, delta * 1.6));
       if (virtualScrollRef.current < 0) virtualScrollRef.current = 0;
+      virtualScrollRef.current = Math.min(virtualScrollRef.current, PIN_DISTANCE);
 
       scrollPosRef.current = baseOffsetRef.current + virtualScrollRef.current;
 
-      if (virtualScrollRef.current >= PIN_DISTANCE) {
+      if (canLeaveForward()) {
         completedPin = true;
         unlockPage();
-        window.scrollTo(0, pinYRef.current + 1);
+        window.scrollTo({ top: pinYRef.current + 1, behavior: "instant" });
       }
     };
 
@@ -343,21 +472,30 @@ const InfiniteZoomGallery = ({ isDarkMode, active = true }) => {
       window.removeEventListener("touchmove", onTouchMove);
     }
 
-    // ✅ Pin when component reaches top of viewport (and is tall enough)
+    // ✅ Pin when the section's top crosses the top of the viewport while scrolling down.
+    // The section is only about one screen tall, so a fast scroll can jump straight past
+    // it: detect the crossing (not an exact position) and snap back to the section top.
+    let lastTop = null;
     const checkPin = () => {
       if (!containerRef.current) return;
-      const rect = containerRef.current.getBoundingClientRect();
-
-      // component top hits viewport top AND section still covers viewport
-      const shouldPin = rect.top <= 0 && rect.bottom >= window.innerHeight;
-
-      if (rect.top > 0 || rect.bottom <= 0) completedPin = false;
-      if (shouldPin && !completedPin && !isPinnedRef.current) lockPage();
-      if (!shouldPin && isPinnedRef.current) unlockPage();
 
       // pinned mode: keep page fixed at pinY
       if (isPinnedRef.current) {
-        window.scrollTo(0, pinYRef.current);
+        window.scrollTo({ top: pinYRef.current, behavior: "instant" });
+        return;
+      }
+
+      const rect = containerRef.current.getBoundingClientRect();
+      const prevTop = lastTop;
+      lastTop = rect.top;
+
+      if (rect.top > 0) completedPin = false;
+      const crossedDown =
+        prevTop !== null && prevTop > 0 && rect.top <= 0 &&
+        rect.top > -3 * window.innerHeight; // ignore long jumps (anchor links etc.)
+      if (crossedDown && !completedPin) {
+        lockPage(rect.top + window.scrollY);
+        lastTop = 0;
       }
     };
 
@@ -373,6 +511,9 @@ const InfiniteZoomGallery = ({ isDarkMode, active = true }) => {
     }
     segmentsRef.current = segments;
 
+    const endBanner = createEndBanner();
+    scene.add(endBanner);
+
     // Animation Loop
     let frameId;
     const animate = () => {
@@ -387,6 +528,7 @@ const InfiniteZoomGallery = ({ isDarkMode, active = true }) => {
 
       const tunnelLength = NUM_SEGMENTS * SEGMENT_DEPTH;
       const camZ = cameraRef.current.position.z;
+      endBanner.position.z = camZ - END_DIST;
 
       segmentsRef.current.forEach((segment) => {
         // forward recycle
@@ -406,7 +548,7 @@ const InfiniteZoomGallery = ({ isDarkMode, active = true }) => {
             if (c instanceof THREE.Mesh) {
               c.geometry.dispose();
               if (c.material) { c.material.userData.disposed = true; gsap.killTweensOf(c.material); }
-              if (c.material) c.material.dispose();
+              if (c.material) { c.material.map?.dispose(); c.material.dispose(); }
             }
           });
 
@@ -433,7 +575,7 @@ const InfiniteZoomGallery = ({ isDarkMode, active = true }) => {
             if (c instanceof THREE.Mesh) {
               c.geometry.dispose();
               if (c.material) { c.material.userData.disposed = true; gsap.killTweensOf(c.material); }
-              if (c.material) c.material.dispose();
+              if (c.material) { c.material.map?.dispose(); c.material.dispose(); }
             }
           });
 
@@ -488,6 +630,7 @@ const InfiniteZoomGallery = ({ isDarkMode, active = true }) => {
         if (object.material) {
           object.material.userData.disposed = true;
           gsap.killTweensOf(object.material);
+          object.material.map?.dispose();
           object.material.dispose();
         }
       });

@@ -8,7 +8,7 @@ export function createAboutCharacter(host, { getChapter, onStatus }) {
     renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'low-power' });
   } catch {
     onStatus('error');
-    return { dispose() {}, wave() {}, pause() {} };
+    return { dispose() {}, wave() {}, pause() {}, gesture() {}, setSpeaking() {} };
   }
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.6));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -32,7 +32,7 @@ export function createAboutCharacter(host, { getChapter, onStatus }) {
   const abort = new AbortController();
   const listen = (target, name, handler, options = {}) => target.addEventListener(name, handler, { ...options, signal: abort.signal });
   let disposed = false, visible = true, paused = false, loaded = false, frame = 0;
-  let mixer, model, activeAction, time = 0, last = performance.now(), waveUntil = 4.5;
+  let mixer, model, activeAction, time = 0, last = performance.now(), waveUntil = 0;
   let scrollY = window.scrollY, scrollAt = -Infinity, direction = 1, pointerX = 0;
   const actions = {}, bones = {}, faces = [];
   const shots = [
@@ -42,7 +42,48 @@ export function createAboutCharacter(host, { getChapter, onStatus }) {
     { distance: 8.2, focus: 1.4, turn: -.3, motion: 'think', framing: 'wide' },
     { distance: 4.7, focus: 1.83, turn: .15, motion: 'cheer', framing: 'three-quarter' },
   ];
-  let currentChapter = 0, chapterSince = 0, focusY = 2.42, nextWaveAt = 9;
+  let currentChapter = 0, chapterSince = 0, focusY = 2.42;
+  // Contact presentation: point a hand out to one side (-1 screen-left, 1 screen-right)
+  // while speaking, and publish the hand's screen position for the tooltip.
+  let gestureSide = 0, lastSide = 1, gestureAmount = 0, speakingNow = false;
+  const anchorHost = host.parentElement || host;
+  const tmpA = new THREE.Vector3(), tmpB = new THREE.Vector3();
+
+  function aimBone(bone, child, target, amount) {
+    if (!bone || !child || amount < .001) return;
+    model.updateMatrixWorld(true);
+    const origin = bone.getWorldPosition(new THREE.Vector3());
+    const current = child.getWorldPosition(new THREE.Vector3()).sub(origin).normalize();
+    const desired = target.clone().sub(origin).normalize();
+    const rotation = new THREE.Quaternion().setFromUnitVectors(current, desired)
+      .multiply(bone.getWorldQuaternion(new THREE.Quaternion()));
+    const local = bone.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(rotation);
+    bone.quaternion.slerp(local, amount);
+  }
+  // The model faces the camera, so her left hand is on the screen's right.
+  const handBones = side => {
+    const name = side > 0 ? 'Left' : 'Right';
+    return [bones[`${name}Arm`], bones[`${name}ForeArm`], bones[`${name}Hand`]];
+  };
+  function applyGesture(side, amount) {
+    const [arm, forearm, hand] = handBones(side);
+    if (!arm || !forearm || !hand) return null;
+    model.updateMatrixWorld(true);
+    const shoulder = arm.getWorldPosition(tmpA);
+    const target = shoulder.clone().add(new THREE.Vector3(side * .42, .3 + Math.sin(time * 1.6) * .03, .5));
+    const elbow = shoulder.clone().add(target.clone().sub(shoulder).normalize().multiplyScalar(.3));
+    elbow.y -= .12;
+    aimBone(arm, forearm, elbow, amount * .9);
+    aimBone(forearm, hand, target, amount * .95);
+    model.updateMatrixWorld(true);
+    return hand.getWorldPosition(tmpB);
+  }
+  function publishHand(world) {
+    if (!world || !host.clientWidth) return;
+    const ndc = world.clone().project(camera);
+    anchorHost.style.setProperty('--hand-x', `${((ndc.x + 1) / 2 * host.clientWidth).toFixed(0)}px`);
+    anchorHost.style.setProperty('--hand-y', `${((1 - ndc.y) / 2 * host.clientHeight).toFixed(0)}px`);
+  }
 
   function release(root) {
     const geometries = new Set(), materials = new Set(), textures = new Set(), skeletons = new Set();
@@ -77,8 +118,7 @@ export function createAboutCharacter(host, { getChapter, onStatus }) {
         waveUntil = 0;
       }
       const shot = shots[chapter] || shots[0];
-      // In the opening, Mei keeps saying hi every few seconds.
-      if (chapter === 0 && !still && time >= nextWaveAt) { waveUntil = time + 4.5; nextWaveAt = time + 11; actions.wave?.reset(); }
+      // Default: Mei talks to the visitor. She waves only when "Say hello" is pressed.
       const moving = !still && performance.now() - scrollAt < 180;
       const waving = !still && time < waveUntil;
       const celebrating = chapter === 3 && time - chapterSince < (actions.cheer?.getClip().duration || 8);
@@ -86,6 +126,9 @@ export function createAboutCharacter(host, { getChapter, onStatus }) {
       // Mei stays in place in the hero (no walking when the page scrolls).
       play(still ? 'idle' : waving ? 'wave' : motion);
       if (!paused) mixer.update(dt);
+      gestureAmount = THREE.MathUtils.damp(gestureAmount, gestureSide && !still ? 1 : 0, 6, dt || 1);
+      if (gestureSide && still) publishHand(handBones(gestureSide)[2]?.getWorldPosition(new THREE.Vector3()));
+      else if (gestureAmount > .01) publishHand(applyGesture(gestureSide || lastSide, gestureAmount));
       const turn = still ? shot.turn : waving ? -.08 : shot.turn + pointerX * .09 + (moving ? direction * .12 : 0);
       avatar.rotation.y = THREE.MathUtils.damp(avatar.rotation.y, turn, 5, dt || 1);
       avatar.position.y = THREE.MathUtils.damp(avatar.position.y, still ? 0 : moving ? -direction * .09 : Math.sin(time * 1.4) * .012, 5, dt || 1);
@@ -106,9 +149,16 @@ export function createAboutCharacter(host, { getChapter, onStatus }) {
       camera.lookAt(camera.position.x, focusY, 0);
       host.dataset.framing = widenWave ? 'full-body' : shot.framing;
       host.dataset.distance = camera.position.z.toFixed(2);
+      // While talking, move the mouth in short phrases with small pauses between them.
+      const talking = !still && !waving && motion === 'talk';
+      const phrase = time % 3.6 < 2.9 ? 1 : 0;
+      // Real speech: the mouth keeps moving for as long as the voice plays.
+      const mouth = speakingNow && !still
+        ? .1 + Math.abs(Math.sin(time * 11) * Math.sin(time * 17)) * .34
+        : talking ? phrase * (.08 + Math.abs(Math.sin(time * 10) * Math.sin(time * 17)) * .3) : 0;
       for (const mesh of faces) {
         const blink = !still && time % 4.8 < .16 ? Math.sin(time % 4.8 / .16 * Math.PI) : 0;
-        for (const [name, value] of Object.entries({ mouthSmileLeft: .38, mouthSmileRight: .38, eyeBlinkLeft: blink, eyeBlinkRight: blink })) {
+        for (const [name, value] of Object.entries({ mouthSmileLeft: .38, mouthSmileRight: .38, jawOpen: mouth, eyeBlinkLeft: blink, eyeBlinkRight: blink })) {
           const index = mesh.morphTargetDictionary[name];
           if (index !== undefined) mesh.morphTargetInfluences[index] = value;
         }
@@ -196,7 +246,7 @@ export function createAboutCharacter(host, { getChapter, onStatus }) {
       // Keep the core model usable if the optional gesture asset is unavailable.
       if (!disposed) { host.dataset.extraMotions = 'unavailable'; sync(); }
     });
-    play(reduced.matches ? 'idle' : 'wave');
+    play(reduced.matches ? 'idle' : (shots[getChapter()] || shots[0]).motion);
     mixer.update(.01);
     onStatus('ready');
     sync();
@@ -206,6 +256,8 @@ export function createAboutCharacter(host, { getChapter, onStatus }) {
     refresh: sync,
     wave() { if (!reduced.matches && !paused) { waveUntil = time + 4.5; actions.wave?.reset(); sync(); } },
     pause(value) { paused = value; sync(); },
+    gesture(side) { gestureSide = side; if (side) lastSide = side; sync(); },
+    setSpeaking(value) { speakingNow = value; },
     dispose() {
       disposed = true;
       cancelAnimationFrame(frame);

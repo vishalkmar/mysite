@@ -1,8 +1,10 @@
 import * as T from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import narration from './narration.json';
+import { selectGuideCharacter, guideAudioUrl } from './characters';
 
 export function createGuide({ scene, camera, route, boards, reducedMotion }) {
+  const character = selectGuideCharacter();
   const guide = new T.Group();
   const avatar = new T.Group();
   guide.add(avatar);
@@ -48,7 +50,7 @@ export function createGuide({ scene, camera, route, boards, reducedMotion }) {
     speechPending = true;
     pendingSince = performance.now();
     attempts++;
-    audio.src = `/cave/audio/stage-${stage}.wav`;
+    audio.src = guideAudioUrl(character, stage);
     try {
       await audio.play();
       if (version !== audioVersion || disposed) return;
@@ -123,7 +125,7 @@ export function createGuide({ scene, camera, route, boards, reducedMotion }) {
     activeAction?.fadeOut(.4);
     activeAction = next;
   }
-  new GLTFLoader().load('/cave/mei-casual.glb', gltf => {
+  new GLTFLoader().load(`/cave/${character.id}.glb`, gltf => {
     if (disposed) return;
     const model = gltf.scene;
     avatar.add(model);
@@ -146,9 +148,10 @@ export function createGuide({ scene, camera, route, boards, reducedMotion }) {
     playMove('idle');
     ready = true;
     holdUntil = performance.now() + 8500;
-    status.textContent = 'Mei · Your lab guide';
+    status.textContent = `${character.name} · Your lab guide`;
+    if (window.parent !== window) window.parent.postMessage({ type: 'nexa:cave-ready' }, location.origin);
   }, event => {
-    if (!disposed) status.textContent = event.total ? `Loading Mei… ${Math.round(event.loaded / event.total * 100)}%` : 'Loading Mei…';
+    if (!disposed) status.textContent = event.total ? `Loading ${character.name}… ${Math.round(event.loaded / event.total * 100)}%` : `Loading ${character.name}…`;
   }, () => {
     if (disposed) return;
     status.textContent = 'Guide unavailable. You can still explore the cave.';
@@ -231,7 +234,9 @@ export function createGuide({ scene, camera, route, boards, reducedMotion }) {
     if (auto && now > holdUntil && !speaking && !speechPending) {
       const end = document.querySelector('#exit-welcome').offsetTop;
       const destination = nextStop <= 6 ? nextStop * innerHeight : end;
-      autoPosition = Math.min(destination, autoPosition + dt * innerHeight * .42);
+      // After the last board, phones run the portal exit faster.
+      const speed = nextStop > 6 && innerWidth <= 700 ? 1.1 : .42;
+      autoPosition = Math.min(destination, autoPosition + dt * innerHeight * speed);
       window.scrollTo({ top: autoPosition, behavior: 'instant' });
       if (autoPosition >= destination && nextStop <= 6) {
         nextStop++;
@@ -254,7 +259,7 @@ export function createGuide({ scene, camera, route, boards, reducedMotion }) {
     playMove(moving && Math.abs(difference) < .8 ? 'walk' : moving ? 'idle' : nearest === 0 ? 'wave' : 'talk');
     mixer.update(dt);
     gesture = T.MathUtils.damp(gesture, !moving && nearest > 0 && narrationBoard === nearest ? 1 : 0, 5, dt);
-    presentBoard(nearest, gesture, time);
+    presentBoard(currentStage, gesture, time);
     expression(time);
     // Useful for accessibility/debugging without exposing the model or scene globally.
     guide.userData.direction = direction;

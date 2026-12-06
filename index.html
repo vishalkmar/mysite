@@ -62,7 +62,7 @@
     <!-- Home hero first slide + its two preview cards: fetched in parallel with the JS.
          Only on the home page; every other route would download them for nothing. -->
     <script>
-      if (location.pathname === "/" || location.pathname === "/index.html") {
+      if (!document.documentElement.classList.contains('cave-intro-active') && (location.pathname === "/" || location.pathname === "/index.html")) {
         [
           ["/hero/web-development-wide.webp", "(min-width: 768px)", "high"],
           ["/hero/web-development-mobile.webp", "(max-width: 767px)", "high"],

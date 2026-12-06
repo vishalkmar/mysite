@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Plus, Minus, Sparkles, Code2, Layers, Mouse, Globe, Smartphone, BarChart3 } from 'lucide-react';
-import Scene3D from './Scene3D';
+import { Plus, Minus, Sparkles, Code2, Mouse, Globe, Smartphone, BarChart3 } from 'lucide-react';
+import SiteBuild from './SiteBuild';
 import usePageMotion from './usePageMotion';
 import MaskView from '../ApexUI-Kit/MaskView/MaskView';
 import './HomeTwo.css';
@@ -48,7 +48,7 @@ export function HomeTwoHero({ HeadingTag = 'h1' }) {
           <p className="h2-hero-description">We turn ambitious ideas into websites, apps and digital experiences that move your business forward.</p>
           <div className="h2-hero-actions"><Link className="h2-button" to="/contact">Build something great <Sparkles size={17} /></Link><a className="h2-text-link" href="#h2-services">Explore what we do</a></div>
         </div>
-        <div className="h2-hero-art"><div className="h2-art-glow" /><Scene3D /><span className="h2-art-tag h2-art-tag-top"><Layers size={15} /> Design meets technology</span><span className="h2-art-tag h2-art-tag-bottom"><span className="h2-live-dot" /> A new perspective, in motion.</span><span className="h2-art-coordinates">IDEA → EXPERIENCE</span></div>
+        <div className="h2-hero-art"><div className="h2-art-glow" /><SiteBuild /><span className="h2-art-coordinates">IDEA → LIVE SITE</span></div>
         <div className="h2-hero-bottom"><span>NEXATECH INNOVATION<br /><small>Strategy. Design. Development.</small></span><a href="#h2-about"><Mouse size={18} /> Scroll to discover</a><span>BUILT FOR WHAT’S NEXT<br /><small>Made for real people.</small></span></div>
       </section>
 
@@ -57,13 +57,16 @@ export function HomeTwoHero({ HeadingTag = 'h1' }) {
       </>;
 }
 
-export function HomeTwoStory({ withProcess = true }) {
+// beforeServices: optional content placed between "The studio" and "What we do".
+export function HomeTwoStory({ withProcess = true, beforeServices = null }) {
   return <><section className="h2-about h2-section" id="h2-about">
         <div className="h2-section-meta" data-reveal><p className="h2-eyebrow">THE STUDIO</p><span>Small details. Bigger possibilities.</span></div>
         <ScrollCopy text="Good ideas deserve more than ordinary. We bring strategy, design and code together to make your next move matter." />
         <div className="h2-about-bottom"><div className="h2-orbit-icon" aria-hidden="true"><i /><i /><span>✦</span></div><div data-reveal><MaskView variant="wipe" text="A sharper identity. A smoother experience. A smarter way to grow. We’re NexaTech Innovation — your team for building what comes next." /><span className="h2-interaction-note">Move across the words. See things differently.</span></div><Link className="h2-text-link" to="/about">Meet NexaTech</Link></div>
         <div className="h2-facts" data-reveal>{[['50+', 'Happy clients'], ['60+', 'Projects completed'], ['Design + code', 'One connected team']].map(([value, label]) => <div key={label}><strong>{value}</strong><span>{label}</span></div>)}</div>
       </section>
+
+      {beforeServices}
 
       <section className="h2-services h2-section" id="h2-services">
         <div className="h2-section-meta" data-reveal><p className="h2-eyebrow">WHAT WE DO</p><span>From the first spark to the final pixel.</span></div>

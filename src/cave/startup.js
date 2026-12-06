@@ -1,6 +1,6 @@
 // Keep the supplied standalone scene isolated from the site's styles and router.
 // Run once per document load, so internal navigation never restarts the intro.
-export function mountCaveIntro() {
+export function mountCaveIntro(onReady) {
   const shell = document.getElementById('cave-intro');
   if (!document.documentElement.classList.contains('cave-intro-active')) {
     shell?.remove();
@@ -8,12 +8,15 @@ export function mountCaveIntro() {
   }
   const root = document.getElementById('root');
   root.inert = true;
+  // Resolves when the website may render: when the intro ends, or earlier on
+  // phones, as soon as the cave's portal exit starts (the site stays hidden
+  // and inert until finish()), so it is ready the moment the cave ends.
   let resolveIntro;
   const completed = new Promise(resolve => { resolveIntro = resolve; });
   const previousRestoration = history.scrollRestoration;
   history.scrollRestoration = 'manual';
   const frame = document.createElement('iframe');
-  frame.title = 'NexaTech cave tour with Mei';
+  frame.title = 'NexaTech guided cave tour';
   frame.allow = 'autoplay';
   frame.src = '/cave/index.html';
   shell.prepend(frame);
@@ -32,7 +35,10 @@ export function mountCaveIntro() {
     resolveIntro();
   }
   function onMessage(event) {
-    if (event.origin === location.origin && event.source === frame.contentWindow && event.data?.type === 'nexa:cave-complete') finish();
+    if (event.origin !== location.origin || event.source !== frame.contentWindow) return;
+    if (event.data?.type === 'nexa:cave-ready') onReady?.();
+    if (event.data?.type === 'nexa:cave-exiting') resolveIntro();
+    if (event.data?.type === 'nexa:cave-complete') finish();
   }
   function onKey(event) { if (event.key === 'Escape') finish(); }
   skip.addEventListener('click', finish, { once: true });
