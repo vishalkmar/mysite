@@ -4,6 +4,7 @@ import path from 'node:path';
 import { routes, notFoundRoute, legacyRedirects } from '../src/seo/routes.js';
 import { renderHead } from '../src/seo/head.js';
 import { site } from '../src/seo/site.js';
+import { faqCategories } from '../src/seo/faqs.js';
 import { byIds } from '../src/serviceKit/projectData.js';
 
 /*
@@ -12,7 +13,7 @@ import { byIds } from '../src/serviceKit/projectData.js';
  *     so Google and link previews see the right title, description, canonical and schema
  *     without running JavaScript, and a direct visit never downloads Home first;
  *  2. 404.html (noindex, served with a real 404 status);
- *  3. sitemap.xml with lastmod from git history, and robots.txt;
+ *  3. sitemap.xml with lastmod from git history, robots.txt and llms.txt;
  *  4. Netlify _redirects: legacy 301s, route rewrites and the 404 fallback.
  * All URLs and metadata come from src/seo — edit them there.
  */
@@ -114,6 +115,43 @@ Disallow: /.netlify/
 
 Sitemap: ${site.url}/sitemap.xml
 `);
+
+// 3b. llms.txt (https://llmstxt.org): a plain-language map of the site for AI assistants
+// (ChatGPT, Perplexity, Gemini, Claude…): who we are, what each page covers, how to reach us.
+// Generated from the same route data as the sitemap, so it never goes out of date.
+const link = (r) => `- [${r.name}](${site.url}${r.path === '/' ? '/' : r.path}): ${r.description}`;
+const indexable = routes.filter((r) => !r.noindex);
+const a = site.address;
+const llms = `# ${site.name}
+
+> ${site.description}
+
+${site.name} is a web, app and software development company based in ${a.addressLocality}, ${a.addressRegion}, India (founded ${site.foundingDate}). It works with startups and growing businesses in India and abroad, from the first design to launch, marketing and ongoing support.
+
+## Contact
+
+- Email: ${site.email}
+- Phone / WhatsApp: ${site.telephone.replace(/^\+91-?(\d{5})(\d{5})$/, '+91 $1 $2')}
+- Address: ${a.streetAddress}, ${a.addressLocality}, ${a.addressRegion} ${a.postalCode}, India
+- Contact page: ${site.url}/contact
+
+## Services
+
+${indexable.filter((r) => r.service).map(link).join('\n')}
+
+## Company
+
+${indexable.filter((r) => !r.service && !['/privacy', '/termsandconditions'].includes(r.path)).map(link).join('\n')}
+
+## Frequently asked questions
+
+${faqCategories.flatMap((c) => c.questions).map((q) => `- **${q.question}** ${q.answer}`).join('\n')}
+
+## Optional
+
+${indexable.filter((r) => ['/privacy', '/termsandconditions'].includes(r.path)).map(link).join('\n')}
+`;
+await writeFile(path.join(dist, 'llms.txt'), llms);
 
 // 4. Netlify redirects. Netlify reads _redirects before netlify.toml and matches
 // "/path" and "/path/" alike. Real files (assets, images, sitemap) are served first.
