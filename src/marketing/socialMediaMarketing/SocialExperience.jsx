@@ -6,6 +6,7 @@ import SectionHeading from "../../Ui/SectionHeading";
 import useReveal from "../../Ui/useReveal";
 import "./socialExperience.css";
 
+import { socialFaqs } from '../../seo/pageFaqs';
 /* ---------- 1. Platforms ---------- */
 const platforms = [
   { key: "instagram", name: "Instagram", Icon: SiInstagram, best: "Brand discovery, visual products and younger audiences.", formats: ["Reels", "Carousels", "Stories", "Collabs"], post: { kind: "reel", caption: "Behind the build: from sketch to launch in 30 seconds.", tag: "#nexatech #webdesign" } },
@@ -158,14 +159,7 @@ function Funnel() {
 }
 
 /* ---------- 5. FAQ & CTA ---------- */
-const faqs = [
-  ["What is social media marketing and why is it important?", "Social media marketing uses platforms like Facebook, Instagram, LinkedIn, and Twitter to promote your brand, build relationships, and drive targeted traffic to your business."],
-  ["Which platforms do you manage?", "We manage Facebook, Instagram, LinkedIn, Twitter, Pinterest, and YouTube — based on where your target audience is most active."],
-  ["Do you create content for social media posts?", "Yes, we handle everything from strategy and content planning to creating graphics, writing captions, and scheduling posts."],
-  ["Can you run paid ad campaigns on social media?", "Absolutely. We create and manage paid ad campaigns with targeting, A/B testing, and optimization for conversions and engagement."],
-  ["How do you measure the effectiveness of campaigns?", "We track reach, engagement, follower growth, clicks, and conversions using analytics tools and provide detailed monthly reports."],
-  ["Will you help grow my audience organically?", "Yes, we use a combination of consistent posting, hashtags, engagement strategies, and community building to grow your audience over time."],
-];
+const faqs = socialFaqs;
 
 function FaqAndCta() {
   return (

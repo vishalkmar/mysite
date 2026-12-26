@@ -8,6 +8,7 @@
 import { site, sameAs, absoluteUrl } from './site.js';
 import { notFoundRoute } from './routes.js';
 import { faqCategories } from './faqs.js';
+import { faqsByPath } from './pageFaqs.js';
 
 const ROBOTS_INDEX = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 const ROBOTS_NOINDEX = 'noindex, follow';
@@ -93,6 +94,21 @@ function graph(r, canonical, image) {
       description: r.description,
       url: canonical,
       provider: { '@id': ORG_ID },
+    });
+  }
+  // The FAQ section shown on a page (home and service pages), as its own FAQPage node.
+  const pageFaqs = faqsByPath[r.path];
+  if (pageFaqs?.length) {
+    nodes.push({
+      '@type': 'FAQPage',
+      '@id': `${canonical}#faq`,
+      url: canonical,
+      isPartOf: { '@id': `${canonical}#webpage` },
+      mainEntity: pageFaqs.map(([question, answer]) => ({
+        '@type': 'Question',
+        name: question,
+        acceptedAnswer: { '@type': 'Answer', text: answer },
+      })),
     });
   }
   if (r.faq) {

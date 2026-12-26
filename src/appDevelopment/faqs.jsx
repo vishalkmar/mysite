@@ -1,13 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Plus, Sparkles } from 'lucide-react';
-const faqs=[
-  ['Flutter or React Native—which fits my app?','We start with your user journeys, design needs, existing systems and team. Flutter suits a custom, cohesive visual approach; React Native brings React development and native platform components together. We assess integrations and prototype the important interactions before recommending a direction.'],
-  ['What is the difference between an APK, an app bundle and a PWA?','An APK is an installable Android package. An Android App Bundle is a publishing format used to generate device-specific packages for Google Play delivery. A PWA is a web app that can offer installation and app-like features on supported browsers; capabilities vary by device and browser.'],
-  ['Can you add AI to an existing app?','Yes—we can scope features such as knowledge search, conversational assistance, summaries or recommendations around your existing product. We first review data access, model costs, consent, quality checks and the fallback experience.'],
-  ['Are the phone screens above completed client apps?','The animated phone screens are illustrative product concepts showing possible experiences. The selected-work section uses projects and screenshots from our existing portfolio. We will discuss relevant experience and the exact scope for your project.'],
-  ['Can we begin with a focused first release?','Yes. We can define the essential user journey, create a prototype and plan a focused first version. Design, development, testing and release preparation are estimated against an agreed scope rather than a generic timeline or price.'],
-  ['What happens after launch?','We can plan crash monitoring, analytics, OS compatibility, maintenance and feature improvements with you. Ownership, handover and ongoing support are agreed as part of the project scope.'],
-];
+import { appFaqs } from '../seo/pageFaqs';
+const faqs=appFaqs;
 export default function AppDevelopmentFAQ(){
   return <><section className="ap-faq ap-shell" aria-labelledby="app-faq-title"><div className="ap-section-heading"><p className="ap-eyebrow">BEFORE WE BUILD</p><h2 id="app-faq-title">Good questions.<br/><em>Clear answers.</em></h2></div><div className="ap-faq-list">{faqs.map(([question,answer])=><details key={question}><summary>{question}<Plus size={20}/></summary><p>{answer}</p></details>)}</div><p className="ap-platform-docs">Platform details: <a href="https://developer.android.com/guide/app-bundle/faq" target="_blank" rel="noreferrer">Android distribution</a><span> · </span><a href="https://web.dev/learn/pwa/installation" target="_blank" rel="noreferrer">PWA installation</a></p></section><section className="ap-closing ap-shell"><Sparkles size={31}/><p className="ap-eyebrow">YOUR NEXT CHAPTER</p><h2>From “what if”<br/>to <em>“it's live.”</em></h2><p>Tell us the idea. Let's shape the experience together.</p><Link className="ap-button" to="/contact">Let's make it happen <Sparkles size={17}/></Link></section></>;
 }

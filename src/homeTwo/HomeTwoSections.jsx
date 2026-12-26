@@ -6,6 +6,7 @@ import usePageMotion from './usePageMotion';
 import MaskView from '../ApexUI-Kit/MaskView/MaskView';
 import './HomeTwo.css';
 
+import { homeFaqs } from '../seo/pageFaqs';
 function ScrollCopy({ text, className = '' }) {
   return <p className={`h2-scroll-copy ${className}`} data-scroll-copy>
     {text.split(' ').map((word, i) => <span data-word key={i}>{word}{' '}</span>)}
@@ -93,12 +94,7 @@ export function HomeTwoStory({ withProcess = true, beforeServices = null }) {
 
 export function HomeTwoClosing({ withPlayground = true }) {
   const [openFaq, setOpenFaq] = useState(0);
-  const faqs = [
-    ['What can we build together?', 'Websites, web applications, mobile apps, custom software and complete digital identities. We also support SEO, content and digital marketing, so the experience keeps working after launch.'],
-    ['Can you redesign our existing website?', 'Yes. We can rethink the experience, improve the interface and rebuild the parts that are holding you back. We start by understanding what works and what needs to change.'],
-    ['How does a project start?', 'Tell us about your business, your idea and your priorities. We discuss the scope, agree on the deliverables and timeline, then move into design and development.'],
-    ['Do you work with startups and growing businesses?', 'Yes. We help both new ventures and established teams, shaping the project around your current needs and the next stage of your business.'],
-  ];
+  const faqs = homeFaqs;
 
   return <>{withPlayground && <section className="h2-playground h2-section"><div className="h2-section-meta" data-reveal><p className="h2-eyebrow">BUILT FROM POSSIBILITY</p><span>A few directions your next idea could take.</span></div><div className="h2-work-grid"><Link to="/webdesign" className="h2-work h2-work-wide" data-reveal><div className="h2-work-image"><img src="/hero/web-design-wide.webp" alt="Expressive website design concept" loading="lazy" decoding="async" /><span>EXPRESSIVE<br />BY DESIGN.</span></div><div><h3>Make your brand impossible to miss.</h3><span>Brand experiences / Web design</span></div></Link><Link to="/appdevelopment" className="h2-work" data-reveal><div className="h2-work-image h2-work-blue"><Smartphone size={120} strokeWidth={.7} /><strong>ONE IDEA.<br />EVERY SCREEN.</strong></div><div><h3>Good experiences travel.</h3><span>Digital products / Mobile apps</span></div></Link></div></section>}
 

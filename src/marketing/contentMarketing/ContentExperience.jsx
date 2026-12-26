@@ -5,6 +5,7 @@ import SectionHeading from "../../Ui/SectionHeading";
 import useReveal from "../../Ui/useReveal";
 import "./contentExperience.css";
 
+import { contentFaqs } from '../../seo/pageFaqs';
 /* ---------- 1. Content types ---------- */
 const types = [
   { name: "Blog articles & SEO content", goal: "Rank on Google and answer the questions your customers search.", get: ["Keyword-led topic plan", "1,200–2,500 word articles", "Meta titles, descriptions and internal links"] },
@@ -149,14 +150,7 @@ function Process() {
 }
 
 /* ---------- 5. FAQ & CTA ---------- */
-const faqs = [
-  ["What is your approach to content marketing?", "We develop a strategy based on your brand goals, target audience, and channels. Then we create SEO-optimized content tailored for engagement and conversion."],
-  ["What types of content do you create?", "We create blogs, articles, social media posts, infographics, videos, email newsletters, and case studies based on your business objectives."],
-  ["Do you handle content planning and scheduling?", "Yes, we offer complete editorial planning, including content calendars, topic research, and scheduled publishing across platforms."],
-  ["Can you optimize content for SEO?", "Absolutely. We ensure all content includes relevant keywords, proper structure, and meta tags to improve search engine visibility."],
-  ["Do you offer content writing only in English?", "While English is our primary language, we can accommodate content in other languages depending on project requirements."],
-  ["How do you measure content marketing success?", "We track performance through metrics like traffic, engagement, lead generation, and conversions using tools like Google Analytics and social insights."],
-];
+const faqs = contentFaqs;
 
 function FaqAndCta() {
   return (

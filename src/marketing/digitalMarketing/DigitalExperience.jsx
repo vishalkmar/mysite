@@ -5,6 +5,7 @@ import SectionHeading from "../../Ui/SectionHeading";
 import useReveal from "../../Ui/useReveal";
 import "./digitalExperience.css";
 
+import { digitalFaqs } from '../../seo/pageFaqs';
 /* ---------- 1. Channel mixer ---------- */
 const channels = [
   { key: "seo", Icon: Search, name: "SEO", line: "Be found when customers search.", does: ["Technical and on-page SEO", "Keyword strategy and content", "Local SEO and Google Business Profile"], kpis: ["Organic traffic", "Keyword rankings", "Organic leads"], link: ["/seo", "SEO services"] },
@@ -159,14 +160,7 @@ function Process() {
 }
 
 /* ---------- 5. FAQ & CTA ---------- */
-const faqs = [
-  ["What services are included in your digital marketing package?", "Our digital marketing services include SEO, social media marketing, email marketing, PPC campaigns, and analytics tracking."],
-  ["How do you develop a digital marketing strategy?", "We analyze your business, competitors, and target audience to create a tailored digital strategy that aligns with your goals."],
-  ["Do you manage social media accounts?", "Yes, we handle content creation, posting schedules, audience engagement, and performance monitoring across all major platforms."],
-  ["Can you help with paid ad campaigns?", "Definitely. We manage PPC campaigns on Google Ads, Facebook, Instagram, and LinkedIn to drive targeted traffic and conversions."],
-  ["How often do you report campaign performance?", "We provide detailed monthly reports with insights on traffic, engagement, ad performance, and actionable recommendations."],
-  ["Will I have access to campaign data?", "Yes, we ensure full transparency. You’ll have access to dashboards and data, and we walk you through the results regularly."],
-];
+const faqs = digitalFaqs;
 
 function FaqAndCta() {
   return (

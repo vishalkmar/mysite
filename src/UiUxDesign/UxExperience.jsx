@@ -7,6 +7,7 @@ import useReveal from "../Ui/useReveal";
 import { byIds, projectSrcSet } from "../serviceKit/projectData";
 import "./uxExperience.css";
 
+import { uiuxFaqs } from '../seo/pageFaqs';
 /* ---------- 1. Double diamond ---------- */
 const stages = [
   { name: "Discover", mode: "Diverge", copy: "Understand the people, the business and the problem before drawing a single screen.", activities: ["Stakeholder workshops", "User interviews", "Competitor review", "Analytics review"], deliverables: ["Research summary", "Problem statement"] },
@@ -191,14 +192,7 @@ function Work() {
 }
 
 /* ---------- 6. FAQ & CTA ---------- */
-const faqs = [
-  ["What’s your approach to UI/UX design?", "We focus on user-centered design, beginning with research, wireframes, and prototypes, then final UI using modern design systems."],
-  ["Which tools do you use for designing?", "We use Figma, Adobe XD, Sketch, and InVision for UI/UX design and collaboration."],
-  ["Do you conduct user testing?", "Yes, we conduct usability testing sessions to ensure the design meets user expectations before finalizing."],
-  ["Can you work with our existing brand guidelines?", "Definitely. We incorporate your branding, color schemes, and fonts to ensure consistency across all platforms."],
-  ["Will the design be responsive and mobile-friendly?", "Yes, we design mobile-first and ensure responsiveness across all devices using grids and adaptive layouts."],
-  ["Do you provide interactive prototypes?", "Yes, our designs are shared as interactive prototypes so stakeholders can review and give feedback before development."],
-];
+const faqs = uiuxFaqs;
 
 function FaqAndCta() {
   return (
