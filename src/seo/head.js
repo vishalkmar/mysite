@@ -7,6 +7,7 @@
  */
 import { site, sameAs, absoluteUrl } from './site.js';
 import { notFoundRoute } from './routes.js';
+import { faqCategories } from './faqs.js';
 
 const ROBOTS_INDEX = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 const ROBOTS_NOINDEX = 'noindex, follow';
@@ -93,6 +94,15 @@ function graph(r, canonical, image) {
       url: canonical,
       provider: { '@id': ORG_ID },
     });
+  }
+  if (r.faq) {
+    // Questions and answers as structured data: Bing and AI assistants read these directly.
+    const page = nodes.find((n) => n['@id'] === `${canonical}#webpage`);
+    page.mainEntity = faqCategories.flatMap((c) => c.questions).map((q) => ({
+      '@type': 'Question',
+      name: q.question,
+      acceptedAnswer: { '@type': 'Answer', text: q.answer },
+    }));
   }
   return { '@context': 'https://schema.org', '@graph': nodes };
 }

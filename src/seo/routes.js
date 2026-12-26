@@ -94,7 +94,7 @@ export const routes = [
     keyword: 'contact NexaTech Innovation',
   },
   {
-    path: '/faqs', source: 'src/pages/faqs.jsx', name: 'FAQs', type: 'WebPage', priority: 0.5, changefreq: 'yearly',
+    path: '/faqs', source: 'src/pages/faqs.jsx', name: 'FAQs', type: 'FAQPage', faq: true, priority: 0.5, changefreq: 'yearly',
     title: 'FAQs | NexaTech Innovation',
     description: 'Answers to common questions about our web, app and software development, design, SEO and digital marketing services, process and support.',
     keyword: 'NexaTech Innovation FAQs',
