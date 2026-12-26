@@ -68,7 +68,7 @@ const Footer = () => {
             <ul className="list-unstyled">
               <li className="mb-2"><Link to="/" className="text-white text-decoration-none">Home</Link></li>
               <li className="mb-2"><Link to="/about" className="text-white text-decoration-none">About</Link></li>
-              <li className="mb-2"><Link to="termsandconditions" className="text-white text-decoration-none">Terms & Conditions</Link></li>
+              <li className="mb-2"><Link to="/termsandconditions" className="text-white text-decoration-none">Terms & Conditions</Link></li>
               <li className="mb-2"><Link to="/privacy" className="text-white text-decoration-none">Privacy Policy</Link></li>
               <li className="mb-2"><Link to="/contact" className="text-white text-decoration-none">Contact</Link></li>
               <li className="mb-2"><Link to="/faqs" className="text-white text-decoration-none">FAQs</Link></li>
