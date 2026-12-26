@@ -71,11 +71,14 @@ const documentFor = (route, source) =>
     .replace('</head>', `${preloadsFor(source, ['/', '/hometwo'].includes(route.path)).join('\n    ')}\n    ${SHELL_CSS}\n  </head>`)
     .replace('<div id="root"></div>', `<div id="root">${shellFor(route)}</div>`);
 
-// 1. Route documents
+// 1. Route documents. Each page is written as a flat file (dist/about.html), never as a
+// folder (dist/about/index.html): for a folder Netlify 301-redirects /about to /about/,
+// which contradicts the canonical, sitemap and internal links (all /about) and makes
+// Google report "Redirect error". A flat file is served at /about with a 200.
 for (const route of routes) {
-  const directory = route.path === '/' ? dist : path.join(dist, route.path.slice(1));
-  await mkdir(directory, { recursive: true });
-  await writeFile(path.join(directory, 'index.html'), documentFor(route, route.source));
+  const file = route.path === '/' ? path.join(dist, 'index.html') : path.join(dist, `${route.path.slice(1)}.html`);
+  await mkdir(path.dirname(file), { recursive: true });
+  await writeFile(file, documentFor(route, route.source));
 }
 
 // 2. Not-found document
@@ -120,7 +123,7 @@ const lines = [
   `https://www.${host}/*  ${site.url}/:splat  301!`,
   `http://www.${host}/*  ${site.url}/:splat  301!`,
   ...legacyRedirects.map(([from, to]) => `${from}  ${to}  301!`),
-  ...routes.filter((r) => r.path !== '/').map((r) => `${r.path}  ${r.path}/index.html  200`),
+  ...routes.filter((r) => r.path !== '/').map((r) => `${r.path}  ${r.path}.html  200`),
   '/*  /404.html  404',
 ];
 await writeFile(path.join(dist, '_redirects'), lines.join('\n') + '\n');

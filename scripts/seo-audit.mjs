@@ -15,7 +15,7 @@ let prerendered = 0;
 const attr = (html, re) => (html.match(re) || [])[1];
 
 for (const r of routes) {
-  const file = r.path === '/' ? 'index.html' : `${r.path.slice(1)}/index.html`;
+  const file = r.path === '/' ? 'index.html' : `${r.path.slice(1)}.html`;
   const html = await readFile(path.join(dist, file), 'utf8');
   const where = r.path;
   const title = attr(html, /<title>([^<]*)<\/title>/);

@@ -4,7 +4,7 @@
  *
  * For every public page it opens the built site in headless Chromium, lets the page
  * render, scrolls through it so deferred sections mount, and writes the resulting
- * #root HTML into dist/<page>/index.html. Search engines and link previews then get
+ * #root HTML into dist/<page>.html. Search engines and link previews then get
  * the full page content in the first response; in the browser React replaces it with
  * the same page on load (see src/main.jsx and src/routePages.jsx).
  *
@@ -21,7 +21,7 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
 
 async function fileFor(urlPath) {
   const clean = decodeURIComponent(urlPath.split('?')[0]).replace(/\/+$/, '') || '/';
-  for (const candidate of [clean, `${clean}/index.html`, `${clean}.html`]) {
+  for (const candidate of [clean, `${clean}.html`, `${clean}/index.html`]) {
     const file = path.join(dist, candidate);
     if (!file.startsWith(dist)) return null;
     try { if ((await stat(file)).isFile()) return file; } catch { /* try next */ }
@@ -70,7 +70,7 @@ await context.route('**/*', (route) => {
 
 let done = 0;
 for (const route of routes) {
-  const file = route.path === '/' ? path.join(dist, 'index.html') : path.join(dist, route.path.slice(1), 'index.html');
+  const file = route.path === '/' ? path.join(dist, 'index.html') : path.join(dist, `${route.path.slice(1)}.html`);
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
