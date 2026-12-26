@@ -7,16 +7,13 @@ import Footer from '../footer';
 import { faqCategories as faqData } from '../seo/faqs';
 
 const categoryIcons = {
-  1: <FiCode style={{ color: '#4facfe', fontSize: '1.5rem' }} />,
-  2: <FiSearch style={{ color: '#4facfe', fontSize: '1.5rem' }} />,
-  3: <FiSmartphone style={{ color: '#4facfe', fontSize: '1.5rem' }} />,
-  4: <FiShield style={{ color: '#4facfe', fontSize: '1.5rem' }} />,
-  5: <FiSearch style={{ color: '#4facfe', fontSize: '1.5rem' }} />,
-  7: <FiCpu style={{ color: '#4facfe', fontSize: '1.5rem' }} />,
-  8: <FiCheckCircle style={{ color: '#4facfe', fontSize: '1.5rem' }} />,
-  9: <FiAward style={{ color: '#4facfe', fontSize: '1.5rem' }} />,
-  10: <FiServer style={{ color: '#4facfe', fontSize: '1.5rem' }} />,
-  11: <FiHelpCircle style={{ color: '#4facfe', fontSize: '1.5rem' }} />,
+  1: <FiHelpCircle style={{ color: '#4facfe', fontSize: '1.5rem' }} />,
+  2: <FiCheckCircle style={{ color: '#4facfe', fontSize: '1.5rem' }} />,
+  3: <FiCode style={{ color: '#4facfe', fontSize: '1.5rem' }} />,
+  4: <FiSmartphone style={{ color: '#4facfe', fontSize: '1.5rem' }} />,
+  5: <FiCpu style={{ color: '#4facfe', fontSize: '1.5rem' }} />,
+  6: <FiSearch style={{ color: '#4facfe', fontSize: '1.5rem' }} />,
+  7: <FiServer style={{ color: '#4facfe', fontSize: '1.5rem' }} />,
 };
 
 const FAQPage = () => {

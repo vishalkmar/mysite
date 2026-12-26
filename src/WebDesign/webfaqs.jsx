@@ -24,7 +24,7 @@ const faqs = [
   },
   {
     question: "How long does it take to design a website?",
-    answer: "Typical design projects take 2-4 weeks depending on complexity and number of pages."
+    answer: "Most website designs are ready in 2 to 15 days, depending on complexity and the number of pages."
   }
 ];
 
