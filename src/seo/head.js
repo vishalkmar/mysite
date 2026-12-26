@@ -44,6 +44,8 @@ function organization() {
     telephone: site.telephone,
     foundingDate: site.foundingDate,
     address: { '@type': 'PostalAddress', ...site.address },
+    areaServed: { '@type': 'Country', name: site.areaServed },
+    priceRange: site.priceRange,
     knowsAbout: site.knowsAbout,
     sameAs,
     founder: { '@type': 'Person', name: site.founder.name, url: site.founder.url, sameAs: site.founder.sameAs },
@@ -94,6 +96,7 @@ function graph(r, canonical, image) {
       description: r.description,
       url: canonical,
       provider: { '@id': ORG_ID },
+      areaServed: { '@type': 'Country', name: site.areaServed },
     });
   }
   // The FAQ section shown on a page (home and service pages), as its own FAQPage node.

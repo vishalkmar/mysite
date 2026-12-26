@@ -5,7 +5,7 @@ import { routes, notFoundRoute, legacyRedirects } from '../src/seo/routes.js';
 import { renderHead } from '../src/seo/head.js';
 import { site } from '../src/seo/site.js';
 import { faqCategories } from '../src/seo/faqs.js';
-import { byIds } from '../src/serviceKit/projectData.js';
+import { byIds, webProjects } from '../src/serviceKit/projectData.js';
 
 /*
  * Post-build step (runs after `vite build`):
@@ -135,6 +135,10 @@ ${site.name} is a web, app and software development company based in ${a.address
 - Address: ${a.streetAddress}, ${a.addressLocality}, ${a.addressRegion} ${a.postalCode}, India
 - Contact page: ${site.url}/contact
 
+## Official profiles
+
+${Object.entries(site.social).map(([name, url]) => `- ${({ linkedin: 'LinkedIn', youtube: 'YouTube' })[name] || name[0].toUpperCase() + name.slice(1)}: ${url}`).join('\n')}
+
 ## Services
 
 ${indexable.filter((r) => r.service).map(link).join('\n')}
@@ -142,6 +146,12 @@ ${indexable.filter((r) => r.service).map(link).join('\n')}
 ## Company
 
 ${indexable.filter((r) => !r.service && !['/privacy', '/termsandconditions'].includes(r.path)).map(link).join('\n')}
+
+## Selected work
+
+${webProjects.map((p) => `- ${p.name}: ${p.category.replace(' · ', ' — ')}`).join('\n')}
+
+Screenshots and details: ${site.url}/webdevelopment
 
 ## Frequently asked questions
 

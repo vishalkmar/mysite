@@ -62,7 +62,7 @@ Link: https://search.google.com/test/rich-results
 
 Link: https://www.bing.com/webmasters
 
-- [ ] **Import from Google Search Console** dabao.
+- [x] **Import from Google Search Console** dabao. (ho gaya — sitemap, URL submission, Site Scan bhi)
 
 ---
 
@@ -107,6 +107,52 @@ Har jagah naam, address aur phone same:
 - [ ] Justdial — https://www.justdial.com
 - [ ] IndiaMART — https://www.indiamart.com
 - [ ] Sulekha — https://www.sulekha.com
+
+---
+
+## Step 7 — AI search (ChatGPT, Gemini, Perplexity, Copilot)
+
+AI tools jawab dete waqt Google/Bing ke index aur dusri sites par aapke zikr se company ko pehchante hain.
+
+**Website mein ho chuka hai (developer ne kar diya):**
+
+- [x] Redirect error fix (`/about` jaise URLs seedha 200 dete hain)
+- [x] Bing Webmaster Tools + sitemap + URL submission
+- [x] IndexNow — har deploy par badle pages apne aap Bing tak jaate hain
+- [x] Saare AI crawlers allowed (GPTBot, OAI-SearchBot, PerplexityBot, ClaudeBot, Google-Extended)
+- [x] Schema: Organization (address, phone, area served, price), har service, aur 72 sawaal-jawab (FAQPage)
+- [x] FAQs page AI-friendly (pehli line mein seedha jawab, ₹6,999 se shuru, 2–15 din)
+- [x] `https://nexatechinnovation.in/llms.txt` — AI ke liye site ka saaraansh, services, kaam aur FAQs
+
+**Aapke karne ke kaam (ek ek karke, isme push nahi chahiye):**
+
+Har profile par details **bilkul same**: NexaTech Innovation · https://nexatechinnovation.in ·
++91 95407 92427 · info@nexatechinnovation.in · R-11 Welcome, Shahdara, North East Delhi, Delhi 110053
+
+1. - [ ] **LinkedIn company page** poora bharo — https://www.linkedin.com/company/110428582/
+   → Edit page → website, description (services), phone, location, logo, cover
+2. - [ ] **Clutch** (agency directory, AI "best company" jawabon mein cite karta hai) — https://clutch.co → upar **Get Listed**
+3. - [ ] **GoodFirms** — https://www.goodfirms.co/get-listed
+4. - [ ] **DesignRush** — https://www.designrush.com → **Get Listed**
+5. - [ ] **Justdial** (India local search) — https://www.justdial.com/Free-Listing
+6. - [ ] **Sulekha** — https://www.sulekha.com → **List your business / Free listing**
+7. - [ ] **Crunchbase** (company ki jaankari ka bada source) — https://www.crunchbase.com → sign up → **Add a company**
+8. - [ ] Clients se **Clutch / GoodFirms par review** likhwao (2–3 bhi kaafi hain)
+9. - [ ] Har profile ban jaane ke baad uska link developer ko do → `src/seo/site.js` ke `social`
+   mein jodna hai (schema ka `sameAs`), taaki AI ko pata chale ye sab ek hi company hai.
+   Saare links ek saath dena — ek hi push mein ho jayega.
+
+Google Business Profile: verification ke bina edits nahi dikhte — office/dukaan ho tab karna.
+
+**Har mahine check karo (5 minute):**
+
+- [ ] Bing Webmaster → **AI Performance** — Copilot/Bing AI jawabon mein kitni baar cite hue
+- [ ] Google Search Console → **Pages** (Indexed badh raha hai?) aur **Performance**
+- [ ] ChatGPT, Perplexity, Gemini mein khud poochho:
+  - "NexaTech Innovation kya karti hai?"
+  - "best web development company in Shahdara Delhi"
+  - "website banwane ka kharcha Delhi"
+- [ ] Google Analytics → referral traffic: `chatgpt.com`, `perplexity.ai`, `copilot.microsoft.com`
 
 ---
 

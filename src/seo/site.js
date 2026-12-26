@@ -19,6 +19,9 @@ export const site = {
   email: 'info@nexatechinnovation.in',
   telephone: '+91-9540792427',
   foundingDate: '2025',
+  // Where we work, and the entry price shown in the FAQs (keep the two in step).
+  areaServed: 'India',
+  priceRange: 'From ₹6,999',
   // Shown publicly on the Contact page and in the footer.
   address: {
     streetAddress: 'R-11 Welcome, Shahdara',
