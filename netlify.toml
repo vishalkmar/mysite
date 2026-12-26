@@ -57,3 +57,7 @@
 # Routing lives in dist/_redirects (generated from src/seo/routes.js by
 # scripts/build-route-pages.mjs): www -> apex 301s, legacy 301s, one rewrite per page,
 # and a real 404 status for unknown URLs (no soft 404s).
+
+# After each production deploy, submit new/changed pages to IndexNow (Bing & co.).
+[[plugins]]
+  package = "./netlify/plugins/indexnow"
