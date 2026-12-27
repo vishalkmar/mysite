@@ -137,7 +137,7 @@ ${site.name} is a web, app and software development company based in ${a.address
 
 ## Official profiles
 
-${Object.entries(site.social).map(([name, url]) => `- ${({ linkedin: 'LinkedIn', youtube: 'YouTube' })[name] || name[0].toUpperCase() + name.slice(1)}: ${url}`).join('\n')}
+${Object.entries({ ...site.social, ...site.listings }).map(([name, url]) => `- ${({ linkedin: 'LinkedIn', youtube: 'YouTube', x: 'X (Twitter)', goodfirms: 'GoodFirms' })[name] || name[0].toUpperCase() + name.slice(1)}: ${url}`).join('\n')}
 
 ## Services
 

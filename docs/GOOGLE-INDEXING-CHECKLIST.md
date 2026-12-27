@@ -131,8 +131,8 @@ Har profile par details **bilkul same**: NexaTech Innovation · https://nexatech
 
 1. - [ ] **LinkedIn company page** poora bharo — https://www.linkedin.com/company/110428582/
    → Edit page → website, description (services), phone, location, logo, cover
-2. - [ ] **Clutch** (agency directory, AI "best company" jawabon mein cite karta hai) — https://clutch.co → upar **Get Listed**
-3. - [ ] **GoodFirms** — https://www.goodfirms.co/get-listed
+2. - [x] **Clutch** (profile bana, review mein hai — schema/llms.txt mein jud gaya) (agency directory, AI "best company" jawabon mein cite karta hai) — https://clutch.co → upar **Get Listed**
+3. - [x] **GoodFirms** (listing approval pending — link schema/llms.txt mein jud gaya; approve hone par URL check karna) — https://www.goodfirms.co/get-listed
 4. - [ ] **DesignRush** — https://www.designrush.com → **Get Listed**
 5. - [ ] **Justdial** (India local search) — https://www.justdial.com/Free-Listing
 6. - [ ] **Sulekha** — https://www.sulekha.com → **List your business / Free listing**

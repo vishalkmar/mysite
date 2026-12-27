@@ -1,6 +1,7 @@
 import React from 'react';
 import 'bootstrap/dist/css/bootstrap.min.css';
-import { FaLinkedin, FaGithub, FaWhatsapp, FaPhone, FaEnvelope, FaMapMarkerAlt, FaInstagram, FaFacebook, FaYoutube } from 'react-icons/fa';
+import { FaLinkedin, FaGithub, FaWhatsapp, FaPhone, FaEnvelope, FaMapMarkerAlt, FaInstagram, FaFacebook, FaYoutube, FaPinterest } from 'react-icons/fa';
+import { FaXTwitter } from 'react-icons/fa6';
 import { site } from './seo/site';
 import { FiArrowRight } from 'react-icons/fi';
 import { Link } from 'react-router-dom';
@@ -41,6 +42,8 @@ const Footer = () => {
                 [site.social.instagram, FaInstagram, 'NexaTech Innovation on Instagram'],
                 [site.social.facebook, FaFacebook, 'NexaTech Innovation on Facebook'],
                 [site.social.youtube, FaYoutube, 'NexaTech Innovation on YouTube'],
+                [site.social.x, FaXTwitter, 'NexaTech Innovation on X'],
+                [site.social.pinterest, FaPinterest, 'NexaTech Innovation on Pinterest'],
                 [site.founder.sameAs[1], FaGithub, 'Founder on GitHub'],
                 [site.whatsapp, FaWhatsapp, 'Chat with NexaTech Innovation on WhatsApp'],
               ].map((item) => {

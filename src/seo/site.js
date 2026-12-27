@@ -32,12 +32,23 @@ export const site = {
   },
   knowsAbout: ['Web development', 'Website design', 'Mobile app development', 'Custom software development', 'UI/UX design', 'Search engine optimization', 'Social media marketing', 'Content marketing', 'Digital marketing'],
   // Official brand profiles: Organization.sameAs (Google's "associated profiles") and the
-  // footer / social sidebar icons. Add X here once the profile exists.
+  // footer / social sidebar icons.
   social: {
     linkedin: 'https://www.linkedin.com/company/110428582/',
     instagram: 'https://www.instagram.com/nexatechinnovation',
     facebook: 'https://www.facebook.com/nexatechinnovation',
     youtube: 'https://www.youtube.com/@NexaTechinnovation',
+    x: 'https://x.com/nexatechinnovat',
+    pinterest: 'https://www.pinterest.com/nexatechinnovation/',
+  },
+  // Company listings on directories: also Organization.sameAs and llms.txt, so search
+  // engines and AI assistants connect them to this site. Add new listings here
+  // (GoodFirms, Justdial, DesignRush…) once they are live.
+  listings: {
+    clutch: 'https://clutch.co/profile/nexatech-innovation',
+    // Listing pending approval (Dec 2026): the URL goes live once GoodFirms approves it.
+    // If the approved profile uses a different address, update it here.
+    goodfirms: 'https://www.goodfirms.co/company/nexatech-innovation',
   },
   whatsapp: 'https://wa.me/919540792427',
   founder: {
@@ -45,10 +56,10 @@ export const site = {
     url: 'https://www.linkedin.com/in/vishal-kumar-839490327/',
     sameAs: ['https://www.linkedin.com/in/vishal-kumar-839490327/', 'https://github.com/vishalkmar'],
   },
-  twitterHandle: '', // e.g. '@nexatechinnovation' once the X profile exists
+  twitterHandle: '@nexatechinnovat',
   themeColor: '#020617',
 };
 
-export const sameAs = Object.values(site.social);
+export const sameAs = [...Object.values(site.social), ...Object.values(site.listings)];
 
 export const absoluteUrl = (pathname = '/') => site.url + (pathname === '/' ? '/' : pathname);
