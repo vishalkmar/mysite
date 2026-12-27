@@ -55,17 +55,67 @@ footer and llms.txt follow automatically.
 
 ### Owner tasks after Round 1
 
-- [ ] **Google Search Console → URL Inspection → Request indexing** (≈10 per day):
-  - Day 1: `/areas`, `/website-development-shahdara`, `-seelampur`, `-welcome-colony`, `-jafrabad`,
-    `-maujpur`, `-babarpur`, `-krishna-nagar`
-  - Day 2: `-jagatpuri`, `-east-azad-nagar`, `-kanti-nagar`, `-durgapuri`, `-shastri-park`
-  - (Full URLs: `https://nexatechinnovation.in/website-development-<area>`)
-- [ ] Search Console → **Sitemaps** → resubmit `sitemap.xml`
-- [ ] Bing Webmaster → check **IndexNow** shows the new URLs (submitted automatically)
+Har kaam karke `[ ]` ko `[x]` kar dena.
+
+#### Bing Webmaster — aaj (2 minute) · https://www.bing.com/webmasters
+
+- [ ] **Sitemaps** → `https://nexatechinnovation.in/sitemap.xml` ke aage **Resubmit** (list mein na ho to Submit sitemap)
+- [ ] **URL Submission** → neeche ke saare URLs **ek saath** paste karke **Submit**:
+
+```
+https://nexatechinnovation.in/areas
+https://nexatechinnovation.in/website-development-shahdara
+https://nexatechinnovation.in/website-development-seelampur
+https://nexatechinnovation.in/website-development-welcome-colony
+https://nexatechinnovation.in/website-development-jafrabad
+https://nexatechinnovation.in/website-development-maujpur
+https://nexatechinnovation.in/website-development-babarpur
+https://nexatechinnovation.in/website-development-krishna-nagar
+https://nexatechinnovation.in/website-development-jagatpuri
+https://nexatechinnovation.in/website-development-east-azad-nagar
+https://nexatechinnovation.in/website-development-kanti-nagar
+https://nexatechinnovation.in/website-development-durgapuri
+https://nexatechinnovation.in/website-development-shastri-park
+```
+
+- [ ] 3–4 din baad: **URL Inspection** mein 2–3 URLs daal kar dekhna ki indexed hue ya nahi
+      (Bing mein har URL inspect karna zaroori nahi — IndexNow ne already bhej diye hain)
+
+#### Google Search Console — sitemap aaj, indexing 2 din mein · https://search.google.com/search-console
+
+- [ ] **Sitemaps** → `sitemap.xml` likho → **Submit** (sabse pehle, abhi)
+- [ ] **Request indexing**: upar search bar mein URL paste → Enter → **"Request indexing"**.
+      Google ek din mein ~10 leta hai; "Quota exceeded" aaye to baaki agle din. Har URL ek hi baar.
+
+**Din 1 (7 URLs)**
+
+- [ ] `https://nexatechinnovation.in/areas`
+- [ ] `https://nexatechinnovation.in/website-development-shahdara`
+- [ ] `https://nexatechinnovation.in/website-development-seelampur`
+- [ ] `https://nexatechinnovation.in/website-development-welcome-colony`
+- [ ] `https://nexatechinnovation.in/website-development-jafrabad`
+- [ ] `https://nexatechinnovation.in/website-development-maujpur`
+- [ ] `https://nexatechinnovation.in/website-development-babarpur`
+
+**Din 2 (6 URLs)**
+
+- [ ] `https://nexatechinnovation.in/website-development-krishna-nagar`
+- [ ] `https://nexatechinnovation.in/website-development-jagatpuri`
+- [ ] `https://nexatechinnovation.in/website-development-east-azad-nagar`
+- [ ] `https://nexatechinnovation.in/website-development-kanti-nagar`
+- [ ] `https://nexatechinnovation.in/website-development-durgapuri`
+- [ ] `https://nexatechinnovation.in/website-development-shastri-park`
+
+- [ ] 3–4 din baad: URL Inspection mein 2–3 URLs check karo → "URL is on Google" dikhna chahiye
+
+#### Baaki
+
 - [ ] **Justdial free listing** (https://www.justdial.com/Free-Listing): address R-11 Welcome,
-      categories "Website Designers", "Software Companies", "Mobile App Developers"; in the
-      description mention the areas served
-- [ ] Ask 2–3 local clients for a Google / Clutch review mentioning their area
+      categories "Website Designers", "Software Companies", "Mobile App Developers"; description
+      mein ye areas likhna: Shahdara, Seelampur, Welcome, Jafrabad, Maujpur, Babarpur,
+      Krishna Nagar, Jagatpuri, East Azad Nagar, Kanti Nagar, Durgapuri, Shastri Park
+- [ ] 2–3 local clients se Google / Clutch review likhwao (review mein unka area aaye to aur achha)
+- [ ] 7–14 din baad: developer / Claude ko bolo **"round 2 karo"**
 
 ---
 
