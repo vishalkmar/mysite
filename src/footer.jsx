@@ -3,6 +3,7 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 import { FaLinkedin, FaGithub, FaWhatsapp, FaPhone, FaEnvelope, FaMapMarkerAlt, FaInstagram, FaFacebook, FaYoutube, FaPinterest } from 'react-icons/fa';
 import { FaXTwitter } from 'react-icons/fa6';
 import { site } from './seo/site';
+import { areas, areaPath } from './seo/areas';
 import { FiArrowRight } from 'react-icons/fi';
 import { Link } from 'react-router-dom';
 
@@ -75,6 +76,7 @@ const Footer = () => {
               <li className="mb-2"><Link to="/privacy" className="text-white text-decoration-none">Privacy Policy</Link></li>
               <li className="mb-2"><Link to="/contact" className="text-white text-decoration-none">Contact</Link></li>
               <li className="mb-2"><Link to="/faqs" className="text-white text-decoration-none">FAQs</Link></li>
+              <li className="mb-2"><Link to="/areas" className="text-white text-decoration-none">Areas We Serve</Link></li>
             </ul>
           </div>
 
@@ -126,6 +128,19 @@ const Footer = () => {
             </ul>
           </div>
         </div>
+
+        {/* Local areas: a crawlable link to every area page from every page */}
+        <nav aria-label="Areas we serve" className="pt-3 pb-2" style={{ borderTop: '1px solid rgba(255,255,255,0.08)' }}>
+          <p className="mb-2" style={{ color: '#9fb0c7', fontSize: '0.9rem' }}>
+            Website, app and software development in East &amp; North East Delhi:{' '}
+            {areas.map((a, i) => (
+              <span key={a.slug}>
+                <Link to={areaPath(a.slug)} style={{ color: '#cfe3ff', textDecoration: 'none' }}>{a.name}</Link>
+                {i < areas.length - 1 ? ' · ' : ''}
+              </span>
+            ))}
+          </p>
+        </nav>
 
         {/* Copyright */}
         <div className="row mt-5 pt-3 border-top border-secondary">

@@ -9,6 +9,10 @@ import { site, sameAs, absoluteUrl } from './site.js';
 import { notFoundRoute } from './routes.js';
 import { faqCategories } from './faqs.js';
 import { faqsByPath } from './pageFaqs.js';
+import { areas, areaBySlug, areaPath } from './areas.js';
+
+// A locality as a schema.org Place inside Delhi.
+const place = (a) => ({ '@type': 'Place', name: `${a.name}, Delhi`, ...(a.alsoKnownAs?.length ? { alternateName: a.alsoKnownAs } : {}), containedInPlace: { '@type': 'City', name: 'Delhi' } });
 
 const ROBOTS_INDEX = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 const ROBOTS_NOINDEX = 'noindex, follow';
@@ -44,7 +48,8 @@ function organization() {
     telephone: site.telephone,
     foundingDate: site.foundingDate,
     address: { '@type': 'PostalAddress', ...site.address },
-    areaServed: { '@type': 'Country', name: site.areaServed },
+    // Local areas first (East / North East Delhi), then the whole country.
+    areaServed: [...areas.map(place), { '@type': 'City', name: 'Delhi' }, { '@type': 'Country', name: site.areaServed }],
     priceRange: site.priceRange,
     knowsAbout: site.knowsAbout,
     sameAs,
@@ -82,7 +87,8 @@ function graph(r, canonical, image) {
       '@id': `${canonical}#breadcrumb`,
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
-        { '@type': 'ListItem', position: 2, name: r.name, item: canonical },
+        ...(r.parent ? [{ '@type': 'ListItem', position: 2, name: r.parent.name, item: absoluteUrl(r.parent.path) }] : []),
+        { '@type': 'ListItem', position: r.parent ? 3 : 2, name: r.name, item: canonical },
       ],
     });
   }
@@ -96,7 +102,16 @@ function graph(r, canonical, image) {
       description: r.description,
       url: canonical,
       provider: { '@id': ORG_ID },
-      areaServed: { '@type': 'Country', name: site.areaServed },
+      areaServed: r.area ? place(areaBySlug[r.area]) : { '@type': 'Country', name: site.areaServed },
+    });
+  }
+  // The /areas hub lists every local landing page.
+  if (r.path === '/areas') {
+    nodes.push({
+      '@type': 'ItemList',
+      '@id': `${canonical}#areas`,
+      name: 'Areas we serve in East and North East Delhi',
+      itemListElement: areas.map((a, i) => ({ '@type': 'ListItem', position: i + 1, name: `Website & app development in ${a.name}`, url: absoluteUrl(areaPath(a.slug)) })),
     });
   }
   // The FAQ section shown on a page (home and service pages), as its own FAQPage node.

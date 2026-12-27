@@ -1,0 +1,25 @@
+/* Local area pages (AreaPage / AreasPage): text blocks on top of the ServiceKit sections. */
+.area-page { background: var(--site-bg, #020617); }
+.area-hero { padding-top: 140px; }
+.area-facts { display: flex; flex-wrap: wrap; gap: 10px 22px; list-style: none; margin: 28px 0 0; padding: 0; color: #c5d3e6; font-size: 15px; }
+.area-facts li, .area-list li { display: flex; align-items: center; gap: 8px; }
+.area-facts svg, .area-list svg { color: #82d8ff; flex: none; }
+.area-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; margin-top: 28px; }
+.area-local__grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: start; }
+.area-prose { margin: 0; color: #c5d3e6; font-size: 18px; line-height: 1.8; }
+.area-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; color: #e4ecf7; font-size: 16px; }
+.area-service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.area-service { display: block; padding: 22px; border-radius: 18px; border: 1px solid #ffffff14; background: #ffffff06; color: inherit !important; text-decoration: none; transition: border-color .2s, background .2s, transform .2s; }
+.area-service:hover { border-color: #82d8ff66; background: #82d8ff0d; transform: translateY(-2px); }
+.area-service h3 { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 8px; font-size: 18px; font-weight: 600; color: #f4f6fa; }
+.area-service h3 svg { color: #82d8ff; flex: none; }
+.area-service p { margin: 0; color: #9fb0c7; font-size: 14px; line-height: 1.65; }
+.area-chips { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; margin: 0; padding: 0; }
+.area-chips a { display: inline-block; padding: 10px 16px; border-radius: 999px; border: 1px solid #ffffff1f; color: #dce7f5 !important; font-size: 14px; text-decoration: none; transition: border-color .2s, color .2s; }
+.area-chips a:hover { border-color: #82d8ff; color: #82d8ff !important; }
+@media (max-width: 900px) {
+  .area-hero { padding-top: 110px; }
+  .area-local__grid { grid-template-columns: 1fr; gap: 24px; }
+  .area-service-grid { grid-template-columns: 1fr; }
+  .area-prose { font-size: 16px; }
+}

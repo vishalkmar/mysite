@@ -2,7 +2,8 @@
 import { Suspense, useEffect, useLayoutEffect } from "react";
 import { BrowserRouter, Routes, Route, useLocation, Navigate } from "react-router-dom"
 import { pages, pagesByPath } from "./routePages";
-const { Home, About, WebDevelopment, AppDevelopment, SoftwareDevelopment, WebDesign, UiUxdDevelopment, Contact, SEO, SocialMediaMarketing, ContentMarketing, DigitalMarketing, FAQPage, PrivacyPolicy, TermsAndConditions, NotFound } = pages;
+const { Home, About, WebDevelopment, AppDevelopment, SoftwareDevelopment, WebDesign, UiUxdDevelopment, Contact, SEO, SocialMediaMarketing, ContentMarketing, DigitalMarketing, FAQPage, PrivacyPolicy, TermsAndConditions, AreasPage, AreaPage, NotFound } = pages;
+import { areas, areaPath } from "./seo/areas";
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import SocialSidebar from "./SocialSideBarIcons";
@@ -115,6 +116,9 @@ export default function App() {
                 <Route path="/faqs" element={<FAQPage />}/>
                 <Route path="/privacy" element={<PrivacyPolicy />}/>
                   <Route path="/termsandconditions" element={<TermsAndConditions/>}/>
+                <Route path="/areas" element={<AreasPage />} />
+                {/* Local landing pages, one per area in src/seo/areas.js */}
+                {areas.map((a) => <Route key={a.slug} path={areaPath(a.slug)} element={<AreaPage />} />)}
                 <Route path="*" element={<NotFound />} />
             </Routes>
             </PageFade>

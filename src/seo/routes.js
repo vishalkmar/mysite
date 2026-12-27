@@ -11,6 +11,8 @@
  *  type        schema.org page type
  *  service     schema.org Service details for service pages
  */
+import { areas, areaPath } from './areas.js';
+
 export const routes = [
   {
     path: '/', source: 'src/Home.jsx', name: 'Home', type: 'WebPage', priority: 1.0, changefreq: 'weekly',
@@ -113,6 +115,27 @@ export const routes = [
   },
 ];
 
+// Local landing pages: the /areas hub and one page per locality in East / North East Delhi
+// (content in src/seo/areas.js, page in src/pages/AreaPage.jsx).
+routes.push({
+  path: '/areas', source: 'src/pages/AreasPage.jsx', name: 'Areas We Serve', type: 'CollectionPage', priority: 0.7, changefreq: 'monthly',
+  title: 'Web & App Development in East & North East Delhi | NexaTech',
+  description: 'NexaTech Innovation builds websites, apps and software for businesses in Shahdara, Seelampur, Welcome, Jafrabad, Krishna Nagar and across East Delhi.',
+  keyword: 'web development company East Delhi', og: 'contact',
+});
+for (const a of areas) {
+  routes.push({
+    path: areaPath(a.slug), source: 'src/pages/AreaPage.jsx', name: a.name, type: 'WebPage', priority: 0.7, changefreq: 'monthly',
+    title: `Website & App Development in ${a.name}, Delhi | NexaTech`,
+    description: `Website, app and software development in ${a.name}, Delhi by NexaTech Innovation, based nearby in Welcome. Websites from ₹6,999, ready in 2–15 days.`,
+    keyword: `website development company in ${a.name}`,
+    service: { serviceType: 'Website and app development', category: 'Software development' },
+    area: a.slug,
+    parent: { name: 'Areas We Serve', path: '/areas' },
+    og: 'contact',
+  });
+}
+
 // Portfolio screenshots shown on each page (for the image sitemap). Keep in sync with the
 // page components: ProductExperience (productContent workIds), DesignExperience, AppWork, UiUxDevelopment.
 const portfolio = {
@@ -127,7 +150,8 @@ for (const r of routes) r.portfolio = portfolio[r.path] || [];
 // Each page shares its own 1200×630 card from public/og/ (scripts/generate-og-images.mjs).
 export const ogSlug = (path) => (path === '/' ? 'home' : path.slice(1));
 for (const r of routes) {
-  r.image = { path: `/og/${ogSlug(r.path)}.jpg`, width: 1200, height: 630, alt: `${r.name} — NexaTech Innovation` };
+  // Local area pages reuse an existing card (r.og) instead of needing their own image.
+  r.image = { path: `/og/${r.og || ogSlug(r.path)}.jpg`, width: 1200, height: 630, alt: `${r.name} — NexaTech Innovation` };
 }
 
 // Shown for unknown URLs. Served with a real 404 status and never indexed.

@@ -5,6 +5,7 @@ import { routes, notFoundRoute, legacyRedirects } from '../src/seo/routes.js';
 import { renderHead } from '../src/seo/head.js';
 import { site } from '../src/seo/site.js';
 import { faqCategories } from '../src/seo/faqs.js';
+import { areas, areaPath } from '../src/seo/areas.js';
 import { byIds, webProjects } from '../src/serviceKit/projectData.js';
 
 /*
@@ -139,9 +140,17 @@ ${site.name} is a web, app and software development company based in ${a.address
 
 ${Object.entries({ ...site.social, ...site.listings }).map(([name, url]) => `- ${({ linkedin: 'LinkedIn', youtube: 'YouTube', x: 'X (Twitter)', goodfirms: 'GoodFirms' })[name] || name[0].toUpperCase() + name.slice(1)}: ${url}`).join('\n')}
 
+## Areas served in person (East & North East Delhi)
+
+From the office at R-11 Welcome, Shahdara, NexaTech Innovation meets clients in person in these areas. Each has its own page:
+
+${areas.map((ar) => `- [Website & app development in ${ar.name}](${site.url}${areaPath(ar.slug)})${ar.alsoKnownAs?.length ? ` (also: ${ar.alsoKnownAs.join(', ')})` : ''}`).join('\n')}
+
+All areas: ${site.url}/areas. Clients elsewhere in India and abroad work with us remotely.
+
 ## Services
 
-${indexable.filter((r) => r.service).map(link).join('\n')}
+${indexable.filter((r) => r.service && !r.area).map(link).join('\n')}
 
 ## Company
 

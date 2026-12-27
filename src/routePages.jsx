@@ -1,4 +1,5 @@
 import { lazy, useState } from "react";
+import { areas, areaPath } from "./seo/areas";
 
 /*
  * Route code-splitting: each page is its own chunk, so the first load stays small.
@@ -39,6 +40,8 @@ export const pages = {
   FAQPage: lazyPage(() => import("./pages/faqs")),
   PrivacyPolicy: lazyPage(() => import("./pages/privacypolacy")),
   TermsAndConditions: lazyPage(() => import("./pages/termsandconditions")),
+  AreasPage: lazyPage(() => import("./pages/AreasPage")),
+  AreaPage: lazyPage(() => import("./pages/AreaPage")),
   NotFound: lazyPage(() => import("./notfound")),
 };
 
@@ -59,6 +62,9 @@ export const pagesByPath = {
   "/faqs": pages.FAQPage,
   "/privacy": pages.PrivacyPolicy,
   "/termsandconditions": pages.TermsAndConditions,
+  "/areas": pages.AreasPage,
+  // One local landing page per area (src/seo/areas.js), all served by AreaPage.
+  ...Object.fromEntries(areas.map((a) => [areaPath(a.slug), pages.AreaPage])),
 };
 
 const normalize = (pathname) => pathname.replace(/\/+$/, "").toLowerCase() || "/";

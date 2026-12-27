@@ -4,6 +4,7 @@
 // The web/design/software pages keep theirs in src/serviceKit/productContent.js.
 // Edit the questions here.
 import { productPages } from '../serviceKit/productContent.js';
+import { areas, areaPath } from './areas.js';
 
 export const uiuxFaqs = [
   ["What’s your approach to UI/UX design?", "We focus on user-centered design, beginning with research, wireframes, and prototypes, then final UI using modern design systems."],
@@ -78,4 +79,6 @@ export const faqsByPath = {
   '/socialmediamarketing': socialFaqs,
   '/contentmarketing': contentFaqs,
   '/digitalmarketing': digitalFaqs,
+  // Local area pages (src/seo/areas.js)
+  ...Object.fromEntries(areas.map((a) => [areaPath(a.slug), a.faqs])),
 };

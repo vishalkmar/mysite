@@ -20,6 +20,11 @@ export const faqCategories = [
         answer: "We are based in Shahdara, North East Delhi, and work with clients across India and abroad, including businesses in Oman and Seychelles. Most projects run remotely over calls, WhatsApp and email."
       },
       {
+        id: 5,
+        question: "Which areas in Delhi do you serve in person?",
+        answer: "From our office at R-11 Welcome, Shahdara, we meet clients in person across East and North East Delhi: Shahdara, Seelampur, Welcome Colony, Jafrabad, Maujpur, Babarpur, Krishna Nagar, Jagatpuri, East Azad Nagar, Kanti Nagar, Durgapuri and Shastri Park. Everywhere else, we work remotely."
+      },
+      {
         id: 3,
         question: "Do you work with small businesses and startups?",
         answer: "Yes. Most of our clients are startups and growing businesses, and we plan the scope around your budget, starting with what you need first."
