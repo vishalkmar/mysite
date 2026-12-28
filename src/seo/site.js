@@ -22,6 +22,11 @@ export const site = {
   // Where we work, and the entry price shown in the FAQs (keep the two in step).
   areaServed: 'India',
   priceRange: 'From ₹6,999',
+  // Office: exact pin of the Google Maps place "Nexa Tech Innovation" (R-11 Welcome).
+  geo: { latitude: 28.6761203, longitude: 77.2742254 },
+  map: 'https://www.google.com/maps?cid=3131163998359571918',
+  // Office hours, Monday to Saturday.
+  openingHours: { days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '10:00', closes: '19:00' },
   // Shown publicly on the Contact page and in the footer.
   address: {
     streetAddress: 'R-11 Welcome, Shahdara',

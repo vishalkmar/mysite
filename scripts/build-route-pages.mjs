@@ -135,6 +135,8 @@ ${site.name} is a web, app and software development company based in ${a.address
 - Phone / WhatsApp: ${site.telephone.replace(/^\+91-?(\d{5})(\d{5})$/, '+91 $1 $2')}
 - Address: ${a.streetAddress}, ${a.addressLocality}, ${a.addressRegion} ${a.postalCode}, India
 - Contact page: ${site.url}/contact
+- Office hours: ${site.openingHours.days[0]}–${site.openingHours.days.at(-1)}, ${site.openingHours.opens}–${site.openingHours.closes} IST
+- Google Maps: ${site.map}
 
 ## Official profiles
 

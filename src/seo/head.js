@@ -51,6 +51,9 @@ function organization() {
     // Local areas first (East / North East Delhi), then the whole country.
     areaServed: [...areas.map(place), { '@type': 'City', name: 'Delhi' }, { '@type': 'Country', name: site.areaServed }],
     priceRange: site.priceRange,
+    geo: { '@type': 'GeoCoordinates', ...site.geo },
+    hasMap: site.map,
+    openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: site.openingHours.days, opens: site.openingHours.opens, closes: site.openingHours.closes }],
     knowsAbout: site.knowsAbout,
     sameAs,
     founder: { '@type': 'Person', name: site.founder.name, url: site.founder.url, sameAs: site.founder.sameAs },
