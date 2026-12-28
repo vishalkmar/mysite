@@ -110,9 +110,25 @@ ${routes.filter((r) => !r.noindex).map((r) => `  <url>
 </urlset>
 `;
 await writeFile(path.join(dist, 'sitemap.xml'), sitemap);
-await writeFile(path.join(dist, 'robots.txt'), `User-agent: *
-Allow: /
-Disallow: /.netlify/
+// Search engines and AI assistants are named explicitly so there is no doubt they may
+// read the public site. A crawler that finds its own name uses only that group and ignores
+// "*", so every group repeats the same rules (including the /.netlify/ block).
+const CRAWLERS = [
+  ['Search engines', ['Googlebot', 'Bingbot', 'Applebot', 'DuckDuckBot', 'YandexBot', 'Slurp']],
+  ['OpenAI (ChatGPT search, browsing, training)', ['OAI-SearchBot', 'ChatGPT-User', 'GPTBot']],
+  ['Anthropic (Claude)', ['ClaudeBot', 'Claude-SearchBot', 'Claude-User']],
+  ['Perplexity', ['PerplexityBot', 'Perplexity-User']],
+  ['Google Gemini / Apple Intelligence', ['Google-Extended', 'Applebot-Extended']],
+  ['Other AI assistants and datasets', ['Amazonbot', 'Meta-ExternalAgent', 'CCBot', 'cohere-ai', 'MistralAI-User', 'DuckAssistBot']],
+];
+const RULES = 'Allow: /\nDisallow: /.netlify/';
+await writeFile(path.join(dist, 'robots.txt'), `# NexaTech Innovation — every search engine and AI assistant is welcome to read the public site.
+# AI summary of the site: ${site.url}/llms.txt
+
+User-agent: *
+${RULES}
+
+${CRAWLERS.map(([label, agents]) => `# ${label}\n${agents.map((a) => `User-agent: ${a}`).join('\n')}\n${RULES}`).join('\n\n')}
 
 Sitemap: ${site.url}/sitemap.xml
 `);
