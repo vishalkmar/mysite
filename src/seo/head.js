@@ -9,6 +9,7 @@ import { site, sameAs, absoluteUrl } from './site.js';
 import { notFoundRoute } from './routes.js';
 import { faqCategories } from './faqs.js';
 import { faqsByPath } from './pageFaqs.js';
+import { answersByPath } from './answers.js';
 import { areas, areaBySlug, areaPath } from './areas.js';
 
 // A locality as a schema.org Place inside Delhi.
@@ -118,8 +119,9 @@ function graph(r, canonical, image) {
     });
   }
   // The FAQ section shown on a page (home and service pages), as its own FAQPage node.
-  const pageFaqs = faqsByPath[r.path];
-  if (pageFaqs?.length) {
+  // ...plus the page's "Quick answers" (question headings with direct answers).
+  const pageFaqs = [...(faqsByPath[r.path] || []), ...(answersByPath[r.path] || []).map((a) => [a.q, a.answer])];
+  if (pageFaqs.length) {
     nodes.push({
       '@type': 'FAQPage',
       '@id': `${canonical}#faq`,

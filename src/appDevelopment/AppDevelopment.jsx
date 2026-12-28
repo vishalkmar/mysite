@@ -13,6 +13,7 @@ import AppDevelopmentShowcase from "./Appdevshowcase"
 import HeroBanner from "./banner"
 import AppWork from "./AppWork"
 import { useEffect } from "react"
+import AnswerSection from "../serviceKit/AnswerSection";
 export default function AppDevelopment(){
      useEffect(() => {
        // Title and meta tags come from src/seo (SeoManager).
@@ -39,6 +40,7 @@ export default function AppDevelopment(){
             <AppWork/>
             <AppDevelopmentFAQ/>
         </main>
+        <AnswerSection />
         <Footer/>
         </div>
      )

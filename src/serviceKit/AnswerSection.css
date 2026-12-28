@@ -1,0 +1,22 @@
+/* "Quick answers" (AEO) block — question headings, direct answers, comparison tables. */
+.sk-answers__list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; }
+/* min-width: 0 lets a wide table scroll inside its card instead of stretching the page */
+.sk-answer { min-width: 0; padding: 26px; border-radius: 20px; border: 1px solid #ffffff14; background: #ffffff05; }
+.sk-answer h3 { margin: 0 0 10px; font-size: clamp(19px, 2vw, 23px); font-weight: 600; line-height: 1.35; color: #f4f6fa; }
+.sk-answer__lead { margin: 0; max-width: 900px; color: #c5d3e6; font-size: 16px; line-height: 1.75; }
+.sk-answer__points { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; color: #e4ecf7; font-size: 15px; }
+.sk-answer__points li { display: flex; align-items: flex-start; gap: 8px; }
+.sk-answer__points svg { color: #82d8ff; flex: none; margin-top: 4px; }
+.sk-answer__table { margin-top: 18px; overflow-x: auto; border-radius: 14px; border: 1px solid #ffffff14; }
+.sk-answer__table:focus-visible { outline: 2px solid #82d8ff; outline-offset: 3px; }
+.sk-answer__table table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 14px; }
+.sk-answer__table th, .sk-answer__table td { padding: 12px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid #ffffff10; line-height: 1.55; }
+.sk-answer__table thead th { background: #82d8ff12; color: #cfe9ff; font-weight: 600; font-size: 13px; letter-spacing: .02em; }
+.sk-answer__table tbody th { color: #f4f6fa; font-weight: 600; white-space: nowrap; }
+.sk-answer__table td { color: #b9c7da; }
+.sk-answer__table tbody tr:last-child th, .sk-answer__table tbody tr:last-child td { border-bottom: 0; }
+@media (max-width: 700px) {
+  .sk-answer { padding: 20px; }
+  .sk-answer__lead { font-size: 15px; }
+  .sk-answer__table tbody th { white-space: normal; }
+}

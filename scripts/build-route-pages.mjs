@@ -6,6 +6,7 @@ import { renderHead } from '../src/seo/head.js';
 import { site } from '../src/seo/site.js';
 import { faqCategories } from '../src/seo/faqs.js';
 import { areas, areaPath } from '../src/seo/areas.js';
+import { answersByPath } from '../src/seo/answers.js';
 import { byIds, webProjects } from '../src/serviceKit/projectData.js';
 
 /*
@@ -179,6 +180,10 @@ ${indexable.filter((r) => !r.service && !['/privacy', '/termsandconditions'].inc
 ${webProjects.map((p) => `- ${p.name}: ${p.category.replace(' · ', ' — ')}`).join('\n')}
 
 Screenshots and details: ${site.url}/webdevelopment
+
+## Quick answers by service
+
+${Object.entries(answersByPath).map(([p, items]) => `### ${routes.find((r) => r.path === p)?.name || p} (${site.url}${p})\n\n${items.map((a) => `- **${a.q}** ${a.answer}`).join('\n')}`).join('\n\n')}
 
 ## Frequently asked questions
 

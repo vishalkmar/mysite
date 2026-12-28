@@ -4,6 +4,7 @@ import HeroUIUXBanner from "./heroUiUsbanner";
 import UIUXExpertise from "./uiuxexperties";
 import UIUXShowcase from "./uiusshowcase";
 import UxExperience from "./UxExperience";
+import AnswerSection from "../serviceKit/AnswerSection";
 
 export default function UiUxdDevelopment(){
      return(
@@ -13,6 +14,7 @@ export default function UiUxdDevelopment(){
         <UIUXExpertise/>
         <UIUXShowcase/>
         <UxExperience/>
+        <AnswerSection />
         <Footer/>
         </>
      )
