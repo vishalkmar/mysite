@@ -1,5 +1,5 @@
-import { useLocation } from "react-router-dom";
-import { Check } from "lucide-react";
+import { Link, useLocation } from "react-router-dom";
+import { Check, ArrowUpRight } from "lucide-react";
 import { SkSection, SkHead } from "./ServiceKit";
 import { answersByPath } from "../seo/answers";
 import "./AnswerSection.css";
@@ -9,13 +9,13 @@ import "./AnswerSection.css";
  * answer, and comparison tables / lists. Content lives in src/seo/answers.js (also used
  * for the FAQPage schema and llms.txt).
  */
-export default function AnswerSection() {
+export default function AnswerSection({ heading }) {
   const { pathname } = useLocation();
   const items = answersByPath[pathname.replace(/\/+$/, "") || "/"];
   if (!items?.length) return null;
   return (
     <SkSection className="sk-answers" label="Quick answers">
-      <SkHead eyebrow="Quick answers" index={`${String(items.length).padStart(2, "0")} questions`} title="Straight answers to" accent="the questions we hear most." />
+      <SkHead eyebrow="Quick answers" index={`${String(items.length).padStart(2, "0")} questions`} title="Straight answers to" accent="the questions we hear most." {...heading} />
       <div className="sk-answers__list">
         {items.map((item) => (
           <article key={item.q} className="sk-answer" data-nx-reveal>
@@ -41,6 +41,11 @@ export default function AnswerSection() {
                   </tbody>
                 </table>
               </div>
+            )}
+            {item.links && (
+              <p className="sk-answer__links">
+                {item.links.map(([label, to]) => <Link key={to} to={to}>{label} <ArrowUpRight size={14} aria-hidden="true" /></Link>)}
+              </p>
             )}
           </article>
         ))}

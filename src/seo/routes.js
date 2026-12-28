@@ -119,14 +119,14 @@ export const routes = [
 // (content in src/seo/areas.js, page in src/pages/AreaPage.jsx).
 routes.push({
   path: '/areas', source: 'src/pages/AreasPage.jsx', name: 'Areas We Serve', type: 'CollectionPage', priority: 0.7, changefreq: 'monthly',
-  title: 'Web & App Development in East & North East Delhi | NexaTech',
+  title: 'Web & App Development in East Delhi | NexaTech Innovation',
   description: 'NexaTech Innovation builds websites, apps and software for businesses in Shahdara, Seelampur, Welcome, Jafrabad, Krishna Nagar and across East Delhi.',
   keyword: 'web development company East Delhi', og: 'contact',
 });
 for (const a of areas) {
   routes.push({
     path: areaPath(a.slug), source: 'src/pages/AreaPage.jsx', name: a.name, type: 'WebPage', priority: 0.7, changefreq: 'monthly',
-    title: `Website & App Development in ${a.name}, Delhi | NexaTech`,
+    title: a.title || `Website & App Development in ${a.name}, Delhi | NexaTech`,
     description: `Website, app and software development in ${a.name}, Delhi by NexaTech Innovation, based nearby in Welcome. Websites from ₹6,999, ready in 2–15 days.`,
     keyword: `website development company in ${a.name}`,
     service: { serviceType: 'Website and app development', category: 'Software development' },

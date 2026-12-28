@@ -17,6 +17,7 @@ import {
   HomeTwoClosing,
 } from "./homeTwo/HomeTwoSections";
 import useHomeTwoDocument from "./homeTwo/useHomeTwoDocument";
+import AnswerSection from "./serviceKit/AnswerSection";
 
 
 
@@ -81,6 +82,8 @@ function Home() {
       </HomeTwoScope>
 
      
+      {/* Business overview as questions and direct answers (src/seo/answers.js) */}
+      <AnswerSection heading={{ eyebrow: "About NexaTech Innovation", title: "NexaTech Innovation,", accent: "in plain answers." }} />
       <Footer />
     </>
   );

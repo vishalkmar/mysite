@@ -119,7 +119,7 @@ export const areas = [
     faqs: [
       ['Is there a website development company near Krishna Nagar?', `Yes. NexaTech Innovation works from ${OFFICE}, a short trip from Krishna Nagar, and builds websites, online stores and apps for Krishna Nagar businesses.`],
       ['Can you build an online store for my boutique or jewellery shop in Krishna Nagar?', 'Yes. We build online stores with product photos, variants, prices, UPI and card payments, and order management, on Shopify, WordPress or a custom platform.'],
-      ['How much does a website cost?', 'A basic website starts at ₹6,999. Online stores and custom features depend on your requirements, and we give a fixed quote before starting.'],
+      ['How much does a website cost for a Krishna Nagar business?', 'A basic website starts at ₹6,999. Online stores and custom features depend on your requirements, and we give a fixed quote before starting.'],
       ['Do you offer SEO for Krishna Nagar businesses?', 'Yes. Our SEO covers local keywords, on-page optimisation, Google-ready business details and monthly reports, so nearby customers find you first.'],
     ],
   },
@@ -142,6 +142,8 @@ export const areas = [
   {
     slug: 'east-azad-nagar',
     name: 'East Azad Nagar',
+    // shorter title: the default pattern runs past ~60 characters for this name
+    title: 'Web & App Development in East Azad Nagar, Delhi | NexaTech',
     alsoKnownAs: ['East Azad Nagar Delhi', 'Azad Nagar'],
     district: 'Shahdara',
     lead: 'East Azad Nagar is a short trip from our office in Welcome, so businesses here can plan their website or app with us in person.',

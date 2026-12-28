@@ -98,6 +98,38 @@ for (const file of sources) {
 }
 console.log(`Link check: ${checked} internal links verified.`);
 
+// Answer-content checks (AEO): every question/answer that goes into FAQPage schema and llms.txt.
+const { answersByPath } = await import('../src/seo/answers.js');
+const { faqsByPath } = await import('../src/seo/pageFaqs.js');
+const { faqCategories } = await import('../src/seo/faqs.js');
+const qaByPath = {};
+for (const [p, list] of Object.entries(faqsByPath)) (qaByPath[p] ||= []).push(...list.map(([q, a]) => ({ q, a, from: 'pageFaqs' })));
+for (const [p, list] of Object.entries(answersByPath)) {
+  if (!pages.has(p)) errors.push(`answers.js: ${p} is not a page`);
+  for (const item of list) {
+    (qaByPath[p] ||= []).push({ q: item.q, a: item.answer, from: 'answers' });
+    for (const [, to] of item.links || []) if (!pages.has(to)) errors.push(`answers.js ${p}: link to unknown page ${to}`);
+    for (const row of item.table?.rows || []) if (row.length !== item.table.columns.length) errors.push(`answers.js ${p}: table row "${row[0]}" has ${row.length} cells, expected ${item.table.columns.length}`);
+  }
+}
+qaByPath['/faqs'] = faqCategories.flatMap((c) => c.questions).map(({ question: q, answer: a }) => ({ q, a, from: 'faqs' }));
+const pagesByQuestion = new Map();
+let qaCount = 0;
+for (const [p, list] of Object.entries(qaByPath)) {
+  const onPage = new Set();
+  for (const { q, a, from } of list) {
+    qaCount++;
+    const key = q.trim().toLowerCase();
+    if (!q.trim().endsWith('?')) warnings.push(`${p} (${from}): question should end with "?": ${q}`);
+    if (!a || a.trim().length < 40) errors.push(`${p} (${from}): answer missing or too short for "${q}"`);
+    if (onPage.has(key)) errors.push(`${p}: question appears twice on the page: ${q}`);
+    onPage.add(key);
+    pagesByQuestion.set(key, [...(pagesByQuestion.get(key) || []), p]);
+  }
+}
+for (const [q, ps] of pagesByQuestion) if (ps.length > 1) warnings.push(`same question on ${ps.length} pages (${ps.join(', ')}): ${q}`);
+console.log(`Answer check: ${qaCount} questions and answers verified across ${Object.keys(qaByPath).length} pages.`);
+
 warnings.forEach((w) => console.warn(`SEO warning: ${w}`));
 if (errors.length) {
   errors.forEach((e) => console.error(`SEO error: ${e}`));

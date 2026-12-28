@@ -49,6 +49,10 @@ footer and llms.txt follow automatically.
 - [x] AEO "Quick answers" on all 9 service pages: 26 question headings with direct answers and
       17 comparison tables; same answers in each page's FAQPage schema and in llms.txt (`f506d8d`)
       — content in `src/seo/answers.js`
+- [x] AEO round 2: homepage business overview (8 Q&A with internal links — what, services,
+      technologies, industries, Delhi, contact, custom work), 2 more page-specific questions per
+      service (what is it / who needs it, plus process, integrations or audit), internal links
+      inside answers; build now validates every Q&A (no duplicates, links resolve) — 174 Q&A on 23 pages
 
 **Baseline searches (27 Dec 2026, right after launch — pages not yet crawled):**
 

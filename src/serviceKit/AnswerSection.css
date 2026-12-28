@@ -20,3 +20,6 @@
   .sk-answer__lead { font-size: 15px; }
   .sk-answer__table tbody th { white-space: normal; }
 }
+.sk-answer__links { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; }
+.sk-answer__links a { display: inline-flex; align-items: center; gap: 4px; padding: 6px 12px; border-radius: 999px; border: 1px solid #82d8ff40; color: #cfe9ff !important; font-size: 13px; text-decoration: none; transition: border-color .2s, color .2s; }
+.sk-answer__links a:hover { border-color: #82d8ff; color: #82d8ff !important; }
