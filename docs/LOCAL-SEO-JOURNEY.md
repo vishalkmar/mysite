@@ -42,6 +42,14 @@ footer and llms.txt follow automatically.
 - [x] Footer links to all areas on every page; FAQ + llms.txt updated
 - [x] Build: 28/28 pages pre-rendered, SEO audit passed, 131 internal links verified
 
+**Round 1b — 28 Dec 2026 (done)**
+
+- [x] Schema: office geo coordinates, Google Maps link (`hasMap`), opening hours Mon–Sat 10:00–19:00 (`48dda4d`)
+- [x] robots.txt names 22 search engines / AI crawlers explicitly, all allowed (`cb1ef97`)
+- [x] AEO "Quick answers" on all 9 service pages: 26 question headings with direct answers and
+      17 comparison tables; same answers in each page's FAQPage schema and in llms.txt (`f506d8d`)
+      — content in `src/seo/answers.js`
+
 **Baseline searches (27 Dec 2026, right after launch — pages not yet crawled):**
 
 | Query | NexaTech appears? | Who appears |
